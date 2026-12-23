@@ -4,7 +4,7 @@ An interactive science learning site for exploring molecular structures, chemica
 
 ## Features
 
-- Interactive 3D molecule and cell viewers.
+- Interactive 3D molecule (water, carbon dioxide, ammonia, and methane) and cell viewers, with atom-distance and bond-angle measurements and JSON export.
 - Reaction models for water synthesis, methane combustion, neutralisation, and ammonia synthesis, including limiting-reactant and theoretical-yield estimates.
 - DNA coding-strand translation with GC-content analysis.
 - Projectile-motion simulations for Earth, Mars, and the Moon.
