@@ -193,16 +193,10 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
           <SectionHeading
             eyebrow="01 · Molecular science"
-            title="A molecule, from every angle"
-            description="Rotate the water molecule to explore its bent geometry. See how two bonds create a shape that influences water’s properties."
+            title="Compare molecules in three dimensions"
+            description="Explore water, carbon dioxide, ammonia and methane. Select atoms to measure bond distances and angles, then compare how molecular shape influences polarity."
           />
           <MoleculeViewer />
-          <div className="mt-5 flex flex-wrap gap-3 text-xs text-slate-400">
-            <span className="rounded-full border border-white/10 px-3 py-1.5">🔴 Oxygen · O</span>
-            <span className="rounded-full border border-white/10 px-3 py-1.5">⚪ Hydrogen · H</span>
-            <span className="rounded-full border border-white/10 px-3 py-1.5">Formula · H₂O</span>
-            <span className="rounded-full border border-white/10 px-3 py-1.5">Drag to rotate · scroll to zoom</span>
-          </div>
         </div>
       </section>
 
