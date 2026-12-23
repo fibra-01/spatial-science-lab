@@ -1,97 +1,350 @@
 "use client";
 
 import * as THREE from "three";
+import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Html } from "@react-three/drei";
+import { Html, OrbitControls } from "@react-three/drei";
+
+type AtomData = {
+  id: string;
+  element: "H" | "C" | "N" | "O";
+  position: [number, number, number];
+};
+
+type Molecule = {
+  id: string;
+  name: string;
+  formula: string;
+  shape: string;
+  polarity: string;
+  atoms: AtomData[];
+  bonds: [string, string][];
+};
+
+const molecules: Molecule[] = [
+  {
+    id: "water",
+    name: "Water",
+    formula: "H₂O",
+    shape: "Bent · 104.5°",
+    polarity: "Polar",
+    atoms: [
+      { id: "O1", element: "O", position: [0, 0, 0] },
+      { id: "H1", element: "H", position: [0.759, 0, 0.588] },
+      { id: "H2", element: "H", position: [-0.759, 0, 0.588] },
+    ],
+    bonds: [["O1", "H1"], ["O1", "H2"]],
+  },
+  {
+    id: "carbon-dioxide",
+    name: "Carbon dioxide",
+    formula: "CO₂",
+    shape: "Linear · 180°",
+    polarity: "Non-polar overall",
+    atoms: [
+      { id: "O1", element: "O", position: [-1.16, 0, 0] },
+      { id: "C1", element: "C", position: [0, 0, 0] },
+      { id: "O2", element: "O", position: [1.16, 0, 0] },
+    ],
+    bonds: [["C1", "O1"], ["C1", "O2"]],
+  },
+  {
+    id: "ammonia",
+    name: "Ammonia",
+    formula: "NH₃",
+    shape: "Trigonal pyramidal · 107.8°",
+    polarity: "Polar",
+    atoms: [
+      { id: "N1", element: "N", position: [0, 0, 0] },
+      { id: "H1", element: "H", position: [0.945, 0, 0.361] },
+      { id: "H2", element: "H", position: [-0.4725, 0.8185, 0.361] },
+      { id: "H3", element: "H", position: [-0.4725, -0.8185, 0.361] },
+    ],
+    bonds: [["N1", "H1"], ["N1", "H2"], ["N1", "H3"]],
+  },
+  {
+    id: "methane",
+    name: "Methane",
+    formula: "CH₄",
+    shape: "Tetrahedral · 109.5°",
+    polarity: "Non-polar overall",
+    atoms: [
+      { id: "C1", element: "C", position: [0, 0, 0] },
+      { id: "H1", element: "H", position: [0.63, 0.63, 0.63] },
+      { id: "H2", element: "H", position: [-0.63, -0.63, 0.63] },
+      { id: "H3", element: "H", position: [-0.63, 0.63, -0.63] },
+      { id: "H4", element: "H", position: [0.63, -0.63, -0.63] },
+    ],
+    bonds: [["C1", "H1"], ["C1", "H2"], ["C1", "H3"], ["C1", "H4"]],
+  },
+];
+
+const atomicMass: Record<AtomData["element"], number> = {
+  H: 1.008,
+  C: 12.011,
+  N: 14.007,
+  O: 15.999,
+};
+
+const atomColor: Record<AtomData["element"], string> = {
+  H: "#e2e8f0",
+  C: "#94a3b8",
+  N: "#60a5fa",
+  O: "#ef4444",
+};
+
+function distanceBetween(first: AtomData, second: AtomData) {
+  return Math.hypot(
+    first.position[0] - second.position[0],
+    first.position[1] - second.position[1],
+    first.position[2] - second.position[2],
+  );
+}
+
+function angleAt(first: AtomData, center: AtomData, last: AtomData) {
+  const firstVector = first.position.map((coordinate, index) => coordinate - center.position[index]);
+  const lastVector = last.position.map((coordinate, index) => coordinate - center.position[index]);
+  const dot = firstVector.reduce((sum, coordinate, index) => sum + coordinate * lastVector[index], 0);
+  const lengths = Math.hypot(...firstVector) * Math.hypot(...lastVector);
+  return (Math.acos(Math.max(-1, Math.min(1, dot / lengths))) * 180) / Math.PI;
+}
 
 function Atom({
-  position,
-  color,
-  label,
-  size,
+  atom,
+  selected,
+  onSelect,
 }: {
-  position: [number, number, number];
-  color: string;
-  label: string;
-  size: number;
+  atom: AtomData;
+  selected: boolean;
+  onSelect: () => void;
 }) {
+  const radius = atom.element === "H" ? 0.22 : 0.36;
   return (
-    <group position={position}>
+    <group position={atom.position}>
       <mesh>
-        <sphereGeometry args={[size, 32, 32]} />
-        <meshStandardMaterial color={color} roughness={0.35} />
+        <sphereGeometry args={[radius, 32, 32]} />
+        <meshStandardMaterial
+          color={atomColor[atom.element]}
+          roughness={0.35}
+          emissive={selected ? "#22d3ee" : "#000000"}
+          emissiveIntensity={selected ? 0.5 : 0}
+        />
       </mesh>
-
-      <Html distanceFactor={8} position={[0, size + 0.18, 0]}>
-        <div className="rounded bg-slate-900 px-2 py-1 text-xs text-white">
-          {label}
-        </div>
+      <Html distanceFactor={8} position={[0, radius + 0.16, 0]}>
+        <button
+          type="button"
+          aria-label={`Select atom ${atom.id}, ${atom.element}`}
+          aria-pressed={selected}
+          onClick={onSelect}
+          className={`rounded border px-2 py-1 text-xs font-semibold shadow-lg ${
+            selected
+              ? "border-cyan-200 bg-cyan-200 text-slate-950"
+              : "border-white/10 bg-slate-900 text-white"
+          }`}
+        >
+          {atom.id}
+        </button>
       </Html>
     </group>
   );
 }
 
-function Bond({
-  start,
-  end,
-}: {
-  start: [number, number, number];
-  end: [number, number, number];
-}) {
-  const midpoint = new THREE.Vector3(...start)
-    .add(new THREE.Vector3(...end))
+function Bond({ start, end }: { start: AtomData; end: AtomData }) {
+  const midpoint = new THREE.Vector3(...start.position)
+    .add(new THREE.Vector3(...end.position))
     .multiplyScalar(0.5);
-
-  const direction = new THREE.Vector3(...end)
-    .sub(new THREE.Vector3(...start));
-
-  const length = direction.length();
-
+  const direction = new THREE.Vector3(...end.position).sub(new THREE.Vector3(...start.position));
   const quaternion = new THREE.Quaternion().setFromUnitVectors(
     new THREE.Vector3(0, 1, 0),
-    direction.clone().normalize()
+    direction.clone().normalize(),
   );
 
   return (
     <mesh position={midpoint} quaternion={quaternion}>
-      <cylinderGeometry args={[0.045, 0.045, length, 16]} />
+      <cylinderGeometry args={[0.045, 0.045, direction.length(), 16]} />
       <meshStandardMaterial color="#cbd5e1" />
     </mesh>
   );
 }
 
 export default function MoleculeViewer() {
-  const oxygen: [number, number, number] = [0, 0, 0];
-  const hydrogen1: [number, number, number] = [-0.85, 0.65, 0];
-  const hydrogen2: [number, number, number] = [0.85, 0.65, 0];
+  const [moleculeId, setMoleculeId] = useState(molecules[0].id);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const molecule = molecules.find((item) => item.id === moleculeId) ?? molecules[0];
+  const selectedAtoms = selectedIds
+    .map((id) => molecule.atoms.find((atom) => atom.id === id))
+    .filter((atom): atom is AtomData => atom !== undefined);
+  const molarMass = molecule.atoms.reduce((total, atom) => total + atomicMass[atom.element], 0);
+  const atomById = new Map(molecule.atoms.map((atom) => [atom.id, atom]));
+  const dataUrl = `data:application/json;charset=utf-8,${encodeURIComponent(
+    JSON.stringify({
+      name: molecule.name,
+      formula: molecule.formula,
+      shape: molecule.shape,
+      polarity: molecule.polarity,
+      molarMass: Number(molarMass.toFixed(3)),
+      atoms: molecule.atoms,
+      bonds: molecule.bonds,
+    }, null, 2),
+  )}`;
+
+  function chooseMolecule(id: string) {
+    setMoleculeId(id);
+    setSelectedIds([]);
+  }
+
+  function toggleAtom(id: string) {
+    setSelectedIds((current) =>
+      current.includes(id)
+        ? current.filter((selectedId) => selectedId !== id)
+        : current.length < 3
+          ? [...current, id]
+          : [current[1], current[2], id],
+    );
+  }
+
+  const distance =
+    selectedAtoms.length === 2 ? distanceBetween(selectedAtoms[0], selectedAtoms[1]) : null;
+  const angle =
+    selectedAtoms.length === 3
+      ? angleAt(selectedAtoms[0], selectedAtoms[1], selectedAtoms[2])
+      : null;
 
   return (
-    <div className="h-[380px] w-full overflow-hidden rounded-2xl bg-slate-950">
-      <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-        <ambientLight intensity={1.2} />
-        <directionalLight position={[3, 4, 5]} intensity={2} />
+    <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4">
+          <label className="field-label mb-0" htmlFor="molecule-choice">
+            Explore a molecule
+          </label>
+          <select
+            id="molecule-choice"
+            className="field-control max-w-56"
+            value={molecule.id}
+            onChange={(event) => chooseMolecule(event.target.value)}
+          >
+            {molecules.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="h-[380px] w-full">
+          <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
+            <ambientLight intensity={1.2} />
+            <directionalLight position={[3, 4, 5]} intensity={2} />
+            {molecule.bonds.map(([startId, endId]) => {
+              const start = atomById.get(startId);
+              const end = atomById.get(endId);
+              return start && end ? (
+                <Bond key={`${startId}-${endId}`} start={start} end={end} />
+              ) : null;
+            })}
+            {molecule.atoms.map((atom) => (
+              <Atom
+                key={atom.id}
+                atom={atom}
+                selected={selectedIds.includes(atom.id)}
+                onSelect={() => toggleAtom(atom.id)}
+              />
+            ))}
+            <OrbitControls enableZoom enablePan />
+          </Canvas>
+        </div>
+        <p className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-slate-400">
+          Select up to three atom labels to measure. Drag to rotate; scroll to zoom.
+          Distances use idealized coordinates and are shown in Å.
+        </p>
+      </div>
 
-        <Bond start={oxygen} end={hydrogen1} />
-        <Bond start={oxygen} end={hydrogen2} />
+      <aside className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200/75">
+              Molecular profile
+            </p>
+            <h3 className="mt-2 text-2xl font-bold text-white">{molecule.formula}</h3>
+            <p className="mt-1 text-sm text-slate-400">{molecule.name}</p>
+          </div>
+          <a
+            href={dataUrl}
+            download={`${molecule.id}.json`}
+            className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-cyan-100 transition hover:border-cyan-200/40 hover:bg-cyan-200/5"
+          >
+            Export JSON
+          </a>
+        </div>
 
-        <Atom position={oxygen} color="#ef4444" label="Oxygen (O)" size={0.48} />
+        <dl className="mt-5 grid grid-cols-2 gap-3">
+          <div className="metric-tile">
+            <dt className="metric-label">Molar mass</dt>
+            <dd className="metric-value">{molarMass.toFixed(3)} g/mol</dd>
+          </div>
+          <div className="metric-tile">
+            <dt className="metric-label">Shape</dt>
+            <dd className="metric-value">{molecule.shape}</dd>
+          </div>
+          <div className="metric-tile col-span-2">
+            <dt className="metric-label">Molecular polarity</dt>
+            <dd className="metric-value">{molecule.polarity}</dd>
+          </div>
+        </dl>
 
-        <Atom
-          position={hydrogen1}
-          color="#e2e8f0"
-          label="Hydrogen (H)"
-          size={0.28}
-        />
+        <div className="mt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+            Measure atoms in order
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {molecule.atoms.map((atom) => (
+              <button
+                key={atom.id}
+                type="button"
+                aria-pressed={selectedIds.includes(atom.id)}
+                onClick={() => toggleAtom(atom.id)}
+                className={`rounded-full border px-3 py-1.5 text-sm transition ${
+                  selectedIds.includes(atom.id)
+                    ? "border-cyan-200 bg-cyan-200 text-slate-950"
+                    : "border-white/10 bg-white/[0.035] text-slate-300 hover:border-cyan-200/40"
+                }`}
+              >
+                <span className="mr-1.5" style={{ color: selectedIds.includes(atom.id) ? undefined : atomColor[atom.element] }}>
+                  {atom.element}
+                </span>
+                {atom.id}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        <Atom
-          position={hydrogen2}
-          color="#e2e8f0"
-          label="Hydrogen (H)"
-          size={0.28}
-        />
-
-        <OrbitControls enableZoom enablePan />
-      </Canvas>
+        <div className="mt-5 min-h-20 rounded-xl border border-cyan-200/10 bg-cyan-200/[0.04] p-4" aria-live="polite">
+          {distance !== null ? (
+            <>
+              <p className="text-xs uppercase tracking-wider text-slate-400">
+                Distance · {selectedAtoms[0].id} to {selectedAtoms[1].id}
+              </p>
+              <p className="mt-2 text-2xl font-semibold text-cyan-100">{distance.toFixed(3)} Å</p>
+            </>
+          ) : angle !== null ? (
+            <>
+              <p className="text-xs uppercase tracking-wider text-slate-400">
+                Angle · {selectedAtoms[0].id}–{selectedAtoms[1].id}–{selectedAtoms[2].id}
+              </p>
+              <p className="mt-2 text-2xl font-semibold text-cyan-100">{angle.toFixed(1)}°</p>
+            </>
+          ) : (
+            <p className="text-sm leading-6 text-slate-400">
+              {selectedAtoms.length === 1
+                ? "Select one more atom for a distance, or one more after that for an angle."
+                : "Select two atoms for a distance or three atoms for an angle."}
+            </p>
+          )}
+        </div>
+        <p className="mt-4 text-xs leading-5 text-slate-500">
+          Geometry is an educational model, not an experimental measurement. Polarity reflects
+          the molecule’s overall symmetry and bond arrangement.
+        </p>
+      </aside>
     </div>
   );
 }
