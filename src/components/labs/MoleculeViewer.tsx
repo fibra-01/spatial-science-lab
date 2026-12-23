@@ -1,4 +1,3 @@
-import CellViewer from "@/components/labs/biology/CellViewer";
 "use client";
 
 import * as THREE from "three";
