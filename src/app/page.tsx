@@ -72,8 +72,8 @@ function SectionHeading({
 
 export default function Home() {
   return (
-    <main id="top" className="min-h-screen overflow-hidden bg-[#050b16] text-slate-100">
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#050b16]/85 backdrop-blur-xl">
+    <main id="top" className="min-h-screen overflow-hidden bg-[#fffaf2] text-[#442f29]">
+      <header className="sticky top-0 z-30 border-b border-[#7c5c50]/10 bg-[#fffaf2]/90 backdrop-blur-xl">
         <nav
           aria-label="Main navigation"
           className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-8"
