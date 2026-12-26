@@ -219,7 +219,7 @@ export default function CellViewer() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
       {/* 3D visualization */}
-      <div className="relative h-[480px] overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#030b16]">
+      <div className="relative h-[480px] overflow-hidden rounded-2xl border border-rose-300/25 bg-[#fff5e8]">
         <div className="absolute left-5 top-5 z-10">
           <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-300">
             3D ANIMAL CELL
