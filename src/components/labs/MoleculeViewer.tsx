@@ -211,7 +211,7 @@ export default function MoleculeViewer() {
       : null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+    <div className="warm-theme grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4">
           <label className="field-label mb-0" htmlFor="molecule-choice">

@@ -1,0 +1,845 @@
+import type { LabData } from "./types";
+
+export const chemistryLab: LabData = {
+  id: "chemistry",
+  name: "Chemistry Laboratory",
+  shortName: "Chemistry",
+  code: "01",
+  tagline: "Matter, bonds and transformations.",
+  description:
+    "Explore atoms, the periodic table, bonding, equations, acids and bases, equilibrium and environmental chemistry through 3D molecules and safe virtual experiments.",
+  accent: "#9b8050",
+  accentSoft: "#f7f1e6",
+  accentDeep: "#6f5a35",
+  stageInfo: "Rwanda S1–S6 · Advanced high-school & introductory university",
+  lessons: [
+    {
+      id: "atomic-structure",
+      title: "Atomic Structure and the Mole",
+      level: "Foundation",
+      stage: "S1–S4",
+      duration: "35 min",
+      simulationId: "atom-builder",
+      summary:
+        "Build a clear picture of subatomic particles, isotopes and the mole concept that connects atoms to measurable amounts.",
+      objectives: [
+        "Describe protons, neutrons and electrons and their locations in an atom.",
+        "Use atomic number and mass number to determine particle numbers and isotopes.",
+        "Write electron configurations for the first 20 elements.",
+        "Calculate amounts in moles using mass and molar mass.",
+      ],
+      sections: [
+        {
+          heading: "Subatomic particles",
+          body: "Atoms contain a small, dense nucleus of protons and neutrons surrounded by electrons in energy levels. A proton has charge +1 and relative mass 1; a neutron has charge 0 and relative mass 1; an electron has charge −1 and negligible relative mass. In a neutral atom, the number of protons equals the number of electrons.",
+          formula: "Atomic number Z = protons; Mass number A = protons + neutrons",
+        },
+        {
+          heading: "Isotopes and electron arrangement",
+          body: "Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. They have identical chemical properties because their electron arrangements are the same, but slightly different physical properties such as mass. Electrons fill shells in order: 2, 8, 8 for the first 20 elements (with subshell refinements later).",
+          formula: "Relative atomic mass = Σ(isotope abundance × isotope mass) ÷ 100",
+        },
+        {
+          heading: "The mole and Avogadro's constant",
+          body: "One mole contains 6.02 × 10²³ particles. The molar mass of a substance is the mass of one mole in grams per mole. Amount in moles links mass to particle number and is central to stoichiometry and solution calculations.",
+          formula: "n = m ÷ M; N = n × Nₐ",
+        },
+        {
+          heading: "Ions and electronic stability",
+          body: "Atoms tend to react to achieve stable outer electron arrangements, often resembling a noble gas. Metals lose electrons to form positive ions (cations), while non-metals gain or share electrons. For example, sodium loses one electron to form Na⁺ with a stable 2,8 arrangement.",
+        },
+      ],
+      vocabulary: [
+        { term: "Atomic number", meaning: "The number of protons in the nucleus of an atom." },
+        { term: "Mass number", meaning: "The total number of protons and neutrons in an atom's nucleus." },
+        { term: "Isotope", meaning: "Atoms of the same element with different numbers of neutrons." },
+        { term: "Mole", meaning: "The amount of substance containing 6.02 × 10²³ particles." },
+        { term: "Molar mass", meaning: "The mass of one mole of a substance, measured in g/mol." },
+        { term: "Ion", meaning: "A charged particle formed when an atom gains or loses electrons." },
+      ],
+      workedExamples: [
+        {
+          title: "Counting particles in an isotope",
+          problem:
+            "An atom of chlorine-35 has atomic number 17. Determine its numbers of protons, neutrons and electrons.",
+          steps: [
+            "Atomic number = protons = 17.",
+            "Mass number = protons + neutrons, so neutrons = 35 − 17 = 18.",
+            "For a neutral atom, electrons = protons = 17.",
+          ],
+          answer: "17 protons, 18 neutrons and 17 electrons.",
+        },
+        {
+          title: "Mole calculation",
+          problem: "Calculate the amount in moles of 36 g of water, H₂O (M = 18 g/mol).",
+          steps: [
+            "Use n = m ÷ M.",
+            "n = 36 g ÷ 18 g/mol.",
+            "n = 2 mol.",
+          ],
+          answer: "2 mol of water, containing 2 × 6.02 × 10²³ = 1.204 × 10²⁴ molecules.",
+        },
+        {
+          title: "Relative atomic mass",
+          problem:
+            "Chlorine is 75% ³⁵Cl and 25% ³⁷Cl. Calculate its relative atomic mass.",
+          steps: [
+            "Multiply each isotope mass by its fractional abundance.",
+            "(0.75 × 35) + (0.25 × 37) = 26.25 + 9.25.",
+            "Sum = 35.5.",
+          ],
+          answer: "Relative atomic mass = 35.5.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "An ion has 12 protons, 12 neutrons and 10 electrons. Identify the element, its mass number and its charge.",
+          hint: "Atomic number 12 is magnesium. Compare electrons with protons for charge.",
+          solution:
+            "Magnesium (Z = 12), mass number = 12 + 12 = 24, and 10 electrons means 2 fewer than protons, so the ion is Mg²⁺.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-atom-1",
+          question: "Which particles determine the atomic number of an element?",
+          options: ["Neutrons", "Protons", "Electrons", "Photons"],
+          answer: 1,
+          explanation:
+            "Atomic number is defined as the number of protons in the nucleus, which identifies the element.",
+        },
+        {
+          id: "chem-atom-2",
+          question: "How many moles are in 44 g of carbon dioxide, CO₂ (M = 44 g/mol)?",
+          options: ["0.5 mol", "1 mol", "2 mol", "44 mol"],
+          answer: 1,
+          explanation: "n = m ÷ M = 44 g ÷ 44 g/mol = 1 mol.",
+        },
+      ],
+    },
+    {
+      id: "periodic-table",
+      title: "Periodic Table and Periodicity",
+      level: "Foundation",
+      stage: "S1–S4",
+      duration: "35 min",
+      simulationId: "atom-builder",
+      summary:
+        "Learn how the periodic table is organised and how trends in atomic radius, ionisation energy and reactivity follow from electron structure.",
+      objectives: [
+        "Describe how elements are arranged by atomic number into groups and periods.",
+        "Relate group number and period number to electron arrangement.",
+        "Explain trends in reactivity of Group 1 and Group 7 elements.",
+        "Describe periodic trends in atomic radius and ionisation energy.",
+      ],
+      sections: [
+        {
+          heading: "Organising the elements",
+          body: "The modern periodic table arranges elements by increasing atomic number. Columns are groups; elements in the same group have the same number of valence electrons and similar chemical properties. Rows are periods; elements in a period have the same number of occupied electron shells. Metals lie mainly on the left and centre, non-metals on the right, and noble gases in Group 8 (0).",
+        },
+        {
+          heading: "Groups and periods",
+          body: "Group 1 alkali metals (except hydrogen) have one valence electron and are highly reactive, decreasing in reactivity down the group as the outer electron is farther from the nucleus and more shielded. Group 7 halogens have seven valence electrons and gain one electron; reactivity decreases down the group. Group 8 noble gases have full outer shells and are unreactive.",
+          formula: "Group 1: Li, Na, K · Group 7: F, Cl, Br, I · Group 8: He, Ne, Ar",
+        },
+        {
+          heading: "Periodic trends",
+          body: "Across a period from left to right, nuclear charge increases while shielding stays roughly similar, so the nucleus pulls electrons more strongly. Atomic radius decreases, ionisation energy generally increases, and metallic character decreases. Down a group, additional shells increase shielding and distance, so atomic radius increases and ionisation energy decreases.",
+        },
+        {
+          heading: "Using the table to predict",
+          body: "The position of an element allows prediction of its formula and behaviour. For example, sodium (Group 1) forms Na⁺ ions and reacts with chlorine (Group 7) in a 1:1 ratio to form NaCl. Silicon (Group 4) forms covalent network structures, while sulfur (Group 6) tends to form two covalent bonds. Transition metals in the centre show variable oxidation states and form coloured compounds.",
+        },
+      ],
+      vocabulary: [
+        { term: "Group", meaning: "A vertical column in the periodic table; its elements have the same number of valence electrons." },
+        { term: "Period", meaning: "A horizontal row in the periodic table; its elements have the same number of occupied shells." },
+        { term: "Valence electrons", meaning: "Electrons in the outermost shell that are involved in bonding." },
+        { term: "Ionisation energy", meaning: "Energy required to remove one mole of electrons from one mole of gaseous atoms." },
+        { term: "Atomic radius", meaning: "A measure of the size of an atom, commonly half the distance between adjacent nuclei." },
+        { term: "Alkali metal", meaning: "A very reactive Group 1 metal with one valence electron." },
+      ],
+      workedExamples: [
+        {
+          title: "Predicting electron arrangement from position",
+          problem:
+            "Element X is in Group 2 and Period 3 of the periodic table. Write its electron arrangement, name it and predict its ion.",
+          steps: [
+            "Period 3 means three occupied shells.",
+            "Group 2 means two valence electrons.",
+            "Shell filling: 2, 8, 2 = 12 electrons, so Z = 12, which is magnesium.",
+            "Magnesium loses two valence electrons to form Mg²⁺.",
+          ],
+          answer: "Electron arrangement 2,8,2; element magnesium; it forms Mg²⁺ ions.",
+        },
+        {
+          title: "Explaining a trend",
+          problem:
+            "Explain why the atomic radius of sodium is larger than that of chlorine.",
+          steps: [
+            "Both are in Period 3 and have three occupied shells.",
+            "Chlorine has more protons (17) than sodium (11), so its nuclear charge is greater.",
+            "The greater nuclear attraction pulls the electron cloud closer, while shielding is similar across the period.",
+          ],
+          answer:
+            "Chlorine has a greater nuclear charge than sodium with similar shielding, so its atomic radius is smaller.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "Explain why potassium is more reactive than sodium with water.",
+          hint: "Consider the distance and shielding of the outermost electron down Group 1.",
+          solution:
+            "Potassium has one more occupied shell than sodium, so its outer electron is farther from the nucleus and more shielded. It is lost more easily, making potassium more reactive.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-periodic-1",
+          question: "Elements in the same group of the periodic table generally have the same number of:",
+          options: ["Neutrons", "Occupied shells", "Valence electrons", "Protons"],
+          answer: 2,
+          explanation:
+            "Main-group elements in the same group share the same number of valence electrons, giving them similar chemical properties.",
+        },
+        {
+          id: "chem-periodic-2",
+          question: "Which property generally increases across a period from left to right?",
+          options: ["Atomic radius", "Ionisation energy", "Number of shells", "Metallic character"],
+          answer: 1,
+          explanation:
+            "Increasing nuclear charge across a period pulls electrons closer, generally increasing ionisation energy.",
+        },
+      ],
+    },
+    {
+      id: "chemical-bonding",
+      title: "Chemical Bonding and Structure",
+      level: "Intermediate",
+      stage: "S2–S5",
+      duration: "35 min",
+      simulationId: "molecule-gallery",
+      summary:
+        "Discover how atoms bond ionically, covalently and metallically, and how structure explains melting points, conductivity and solubility.",
+      objectives: [
+        "Compare ionic, covalent and metallic bonding.",
+        "Draw dot-and-cross diagrams for simple molecules and ions.",
+        "Predict molecular shapes using electron-pair repulsion ideas.",
+        "Relate structure and bonding to physical properties of substances.",
+      ],
+      sections: [
+        {
+          heading: "Ionic bonding",
+          body: "Ionic bonding involves transfer of electrons from metal atoms to non-metal atoms, forming oppositely charged ions held by strong electrostatic attraction in a giant lattice. For example, sodium donates one electron to chlorine to form Na⁺ and Cl⁻. Ionic compounds have high melting points, often dissolve in water, and conduct electricity only when molten or aqueous because ions must be free to move.",
+        },
+        {
+          heading: "Covalent bonding and molecules",
+          body: "Covalent bonding involves sharing electron pairs between non-metal atoms. A single bond shares one pair; a double bond shares two pairs. Simple molecular substances have weak intermolecular forces between molecules, so they have low melting points, although the covalent bonds within molecules are strong. Giant covalent structures such as diamond and silicon dioxide have high melting points.",
+          formula: "H₂O · CO₂ (O=C=O) · CH₄ · NH₃",
+        },
+        {
+          heading: "Molecular shape",
+          body: "Electron pairs repel each other and adopt arrangements that minimise repulsion. Two bonding regions give linear geometry (CO₂, 180°); three give trigonal planar (120°); four give tetrahedral (CH₄, 109.5°). Lone pairs repel more strongly than bonding pairs, reducing bond angles, as in water (about 104.5°) and ammonia (about 107°).",
+        },
+        {
+          heading: "Polarity and metallic bonding",
+          body: "A bond is polar when atoms differ in electronegativity. Molecular polarity also depends on shape: CO₂ is non-polar overall despite polar bonds because the dipoles cancel, while H₂O is polar and bent. Metals consist of positive ions in a sea of delocalised electrons, giving high conductivity, malleability and lustre. Intermolecular forces include London dispersion forces, permanent dipole–dipole attractions and hydrogen bonding.",
+        },
+      ],
+      vocabulary: [
+        { term: "Ionic bond", meaning: "Strong electrostatic attraction between oppositely charged ions." },
+        { term: "Covalent bond", meaning: "A shared pair of electrons between two atoms." },
+        { term: "Electronegativity", meaning: "The tendency of an atom to attract a shared pair of electrons in a bond." },
+        { term: "Lattice", meaning: "A regular repeating arrangement of particles in a solid." },
+        { term: "Intermolecular force", meaning: "An attraction between separate molecules, weaker than a covalent bond." },
+        { term: "Delocalised electrons", meaning: "Electrons not associated with a single atom or bond, able to move through a structure." },
+      ],
+      workedExamples: [
+        {
+          title: "Explaining conductivity",
+          problem:
+            "Solid sodium chloride does not conduct electricity, but molten sodium chloride does. Explain why.",
+          steps: [
+            "In the solid lattice, Na⁺ and Cl⁻ ions are held in fixed positions and cannot move.",
+            "Melting supplies energy to break the lattice arrangement.",
+            "In the liquid, ions are free to move and carry charge.",
+          ],
+          answer:
+            "Solid NaCl has fixed ions, while molten NaCl contains mobile ions that can carry electric current.",
+        },
+        {
+          title: "Predicting molecular shape",
+          problem:
+            "Predict the shape and approximate bond angle of methane, CH₄, and ammonia, NH₃.",
+          steps: [
+            "Carbon in CH₄ has four bonding pairs and no lone pairs → tetrahedral, 109.5°.",
+            "Nitrogen in NH₃ has three bonding pairs and one lone pair → trigonal pyramidal.",
+            "The lone pair repels more strongly, reducing the H–N–H angle to about 107°.",
+          ],
+          answer: "CH₄ is tetrahedral (109.5°); NH₃ is trigonal pyramidal (about 107°).",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "Explain why carbon dioxide has a higher melting point than a simple molecular substance like neon? Compare CO₂ and neon intermolecular forces.",
+          hint: "Consider the number of electrons and strength of London dispersion forces.",
+          solution:
+            "Both are simple molecular or atomic substances with weak intermolecular forces, but CO₂ molecules have more electrons and are larger than Ne atoms, so their London dispersion forces are stronger. More energy is needed to separate CO₂ molecules, giving it a higher melting point.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-bond-1",
+          question: "Which type of bonding involves a sea of delocalised electrons?",
+          options: ["Ionic", "Covalent", "Metallic", "Hydrogen bonding"],
+          answer: 2,
+          explanation:
+            "Metals consist of positive ions surrounded by delocalised electrons that can move, explaining conductivity and malleability.",
+        },
+        {
+          id: "chem-bond-2",
+          question: "What is the approximate bond angle in a water molecule?",
+          options: ["90°", "104.5°", "120°", "180°"],
+          answer: 1,
+          explanation:
+            "Water has two bonding pairs and two lone pairs on oxygen. Lone-pair repulsion compresses the tetrahedral angle from 109.5° to about 104.5°.",
+        },
+      ],
+    },
+    {
+      id: "equations-stoichiometry",
+      title: "Chemical Equations and Stoichiometry",
+      level: "Intermediate",
+      stage: "S2–S6",
+      duration: "40 min",
+      simulationId: "mole-bench",
+      summary:
+        "Balance chemical equations and use mole ratios to calculate reacting masses, limiting reagents and percentage yield.",
+      objectives: [
+        "Write and balance chemical equations using state symbols.",
+        "Calculate reacting masses using mole ratios from balanced equations.",
+        "Identify limiting reagents and calculate theoretical and percentage yield.",
+        "Use concentration and volume relationships in solution calculations.",
+      ],
+      sections: [
+        {
+          heading: "Writing and balancing equations",
+          body: "A chemical equation shows reactants on the left and products on the right. An arrow indicates the direction of reaction, and state symbols (s, l, g, aq) show physical states. Balancing ensures the number of atoms of each element is the same on both sides, reflecting conservation of mass. Coefficients multiply whole formulae and must not be changed mid-formula.",
+          formula: "2H₂(g) + O₂(g) → 2H₂O(l)",
+        },
+        {
+          heading: "Mole ratios and reacting masses",
+          body: "Coefficients in a balanced equation give the mole ratio of reactants and products. To calculate reacting masses: write the balanced equation, convert given mass to moles, use the mole ratio, then convert back to mass using molar mass.",
+          formula: "mass A → moles A → moles B → mass B",
+        },
+        {
+          heading: "Limiting reagents and yield",
+          body: "When reactants are not in exact stoichiometric amounts, the limiting reagent is completely consumed first and determines the maximum product. The theoretical yield is the calculated maximum mass; actual yield is what is measured. Percentage yield = (actual yield ÷ theoretical yield) × 100. Some reactions also have atom economy considerations.",
+          formula: "Percentage yield = (actual ÷ theoretical) × 100%",
+        },
+        {
+          heading: "Solutions and concentration",
+          body: "Concentration in mol/dm³ (M) is amount of solute in moles divided by volume in dm³. To convert cm³ to dm³, divide by 1000. Titration calculations combine concentration and volume with equation mole ratios to find unknown concentrations.",
+          formula: "c = n ÷ V; n = c × V (V in dm³)",
+        },
+      ],
+      vocabulary: [
+        { term: "Reactant", meaning: "A substance that is consumed in a chemical reaction." },
+        { term: "Product", meaning: "A substance formed in a chemical reaction." },
+        { term: "Coefficient", meaning: "A number placed before a formula in a balanced equation showing relative amounts." },
+        { term: "Limiting reagent", meaning: "The reactant that is completely used up first and limits the amount of product." },
+        { term: "Theoretical yield", meaning: "The maximum mass of product predicted from stoichiometry." },
+        { term: "Concentration", meaning: "The amount of solute per unit volume of solution." },
+      ],
+      workedExamples: [
+        {
+          title: "Reacting mass calculation",
+          problem:
+            "Calculate the mass of water formed when 4 g of hydrogen reacts completely with oxygen. (H₂ = 2 g/mol, H₂O = 18 g/mol)",
+          steps: [
+            "Balanced equation: 2H₂ + O₂ → 2H₂O.",
+            "Moles of H₂ = 4 g ÷ 2 g/mol = 2 mol.",
+            "Mole ratio H₂ : H₂O = 2 : 2 = 1 : 1, so 2 mol H₂O forms.",
+            "Mass of water = 2 mol × 18 g/mol = 36 g.",
+          ],
+          answer: "36 g of water is produced.",
+        },
+        {
+          title: "Limiting reagent",
+          problem:
+            "In 2H₂ + O₂ → 2H₂O, 4 mol H₂ reacts with 1 mol O₂. Identify the limiting reagent and moles of water formed.",
+          steps: [
+            "Required ratio H₂ : O₂ = 2 : 1.",
+            "4 mol H₂ would need 2 mol O₂, but only 1 mol O₂ is present.",
+            "O₂ is limiting. 1 mol O₂ produces 2 mol H₂O.",
+            "Only 2 mol H₂ is used; 2 mol H₂ remains in excess.",
+          ],
+          answer: "Oxygen is limiting; 2 mol of water forms and 2 mol of hydrogen remains excess.",
+        },
+        {
+          title: "Percentage yield",
+          problem:
+            "A reaction should produce 25.0 g of product, but only 20.0 g is collected. Calculate the percentage yield.",
+          steps: [
+            "Percentage yield = (actual ÷ theoretical) × 100%.",
+            "= (20.0 ÷ 25.0) × 100%.",
+            "= 0.80 × 100% = 80%.",
+          ],
+          answer: "The percentage yield is 80%.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "Calcium carbonate decomposes: CaCO₃ → CaO + CO₂. Calculate the mass of CaO formed from 50 g CaCO₃ (CaCO₃ = 100 g/mol, CaO = 56 g/mol).",
+          hint: "Find moles of CaCO₃, apply the 1:1 ratio, then convert to mass of CaO.",
+          solution:
+            "n(CaCO₃) = 50 ÷ 100 = 0.5 mol. Ratio 1:1 gives 0.5 mol CaO. Mass = 0.5 × 56 = 28 g CaO.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-eq-1",
+          question: "Why must a chemical equation be balanced?",
+          options: [
+            "To make the reaction faster",
+            "To conserve atoms of each element",
+            "To change reactants into products",
+            "To remove state symbols",
+          ],
+          answer: 1,
+          explanation:
+            "Atoms are neither created nor destroyed in ordinary chemical reactions, so each element must have equal numbers of atoms on both sides.",
+        },
+        {
+          id: "chem-eq-2",
+          question:
+            "What volume of 0.5 mol/dm³ solution contains 0.25 mol of solute?",
+          options: ["0.125 dm³", "0.5 dm³", "1.0 dm³", "2.0 dm³"],
+          answer: 1,
+          explanation: "V = n ÷ c = 0.25 mol ÷ 0.5 mol/dm³ = 0.5 dm³ (500 cm³).",
+        },
+      ],
+    },
+    {
+      id: "acids-bases-ph",
+      title: "Acids, Bases and pH",
+      level: "Intermediate",
+      stage: "S2–S5",
+      duration: "35 min",
+      simulationId: "ph-lab",
+      summary:
+        "Understand acids and bases using proton transfer, explore the pH scale, and model neutralisation and titration safely.",
+      objectives: [
+        "Define acids and bases using Brønsted–Lowry proton transfer.",
+        "Relate pH to hydrogen ion concentration and describe indicators.",
+        "Write equations for neutralisation and acid–metal reactions.",
+        "Explain the principles of titration and buffer solutions.",
+      ],
+      sections: [
+        {
+          heading: "Acids, bases and conjugate pairs",
+          body: "A Brønsted–Lowry acid donates a proton (H⁺), and a base accepts a proton. When an acid donates a proton it becomes its conjugate base; when a base accepts one it becomes its conjugate acid. Strong acids such as HCl dissociate almost completely in water, while weak acids such as ethanoic acid partially dissociate in a reversible equilibrium.",
+          formula: "HCl(aq) → H⁺(aq) + Cl⁻(aq)",
+        },
+        {
+          heading: "The pH scale",
+          body: "pH is defined as −log₁₀[H⁺] for dilute aqueous solutions at a given temperature. At 25°C, pH 7 is neutral, below 7 acidic and above 7 alkaline. Each pH unit represents a tenfold change in hydrogen ion concentration. Universal indicator gives approximate colours, while phenolphthalein and methyl orange give sharper colour changes in titrations.",
+          formula: "pH = −log₁₀[H⁺]; [H⁺] = 10^(−pH)",
+        },
+        {
+          heading: "Neutralisation and reactions",
+          body: "An acid reacts with a base to form a salt and water. Metal oxides and hydroxides are bases; alkalis are soluble bases. Acids also react with reactive metals to produce a salt and hydrogen gas, and with carbonates to produce salt, water and carbon dioxide. These reactions are widely used in treating acidic soils, indigestion remedies and water treatment.",
+          formula: "HCl + NaOH → NaCl + H₂O",
+        },
+        {
+          heading: "Titrations",
+          body: "A titration determines the concentration of an acid or base by reacting it with a solution of known concentration. A measured volume from a burette is added to a known volume in a conical flask until the indicator changes colour at the end point. Calculation uses c₁V₁ ÷ mole ratio. Safety: virtual simulation only in this lab; real experiments require goggles, careful handling and teacher supervision.",
+        },
+      ],
+      vocabulary: [
+        { term: "Acid", meaning: "A proton donor in the Brønsted–Lowry model." },
+        { term: "Base", meaning: "A proton acceptor in the Brønsted–Lowry model." },
+        { term: "Alkali", meaning: "A base that is soluble in water and produces hydroxide ions." },
+        { term: "Neutralisation", meaning: "Reaction of an acid and a base to form a salt and water." },
+        { term: "pH", meaning: "A logarithmic measure of hydrogen ion concentration in a solution." },
+        { term: "Titration", meaning: "A quantitative procedure to find concentration by measuring reacting volumes." },
+      ],
+      workedExamples: [
+        {
+          title: "Calculating pH",
+          problem: "A solution has [H⁺] = 1 × 10⁻³ mol/dm³. Calculate its pH and state whether it is acidic or alkaline.",
+          steps: [
+            "Use pH = −log₁₀[H⁺].",
+            "pH = −log₁₀(10⁻³) = 3.",
+            "pH 3 is below 7 at 25°C, so the solution is acidic.",
+          ],
+          answer: "pH = 3, acidic.",
+        },
+        {
+          title: "Neutralisation stoichiometry",
+          problem:
+            "25.0 cm³ of HCl is neutralised by 20.0 cm³ of 0.10 mol/dm³ NaOH. Calculate the concentration of the HCl.",
+          steps: [
+            "Equation: HCl + NaOH → NaCl + H₂O, ratio 1:1.",
+            "Moles NaOH = c × V = 0.10 × (20.0 ÷ 1000) = 0.0020 mol.",
+            "Moles HCl = 0.0020 mol.",
+            "Concentration HCl = n ÷ V = 0.0020 ÷ 0.0250 = 0.080 mol/dm³.",
+          ],
+          answer: "[HCl] = 0.080 mol/dm³.",
+        },
+        {
+          title: "Identifying a salt",
+          problem: "Name the salt formed when sulfuric acid reacts with copper(II) oxide and write the equation.",
+          steps: [
+            "Sulfuric acid provides sulfate ions; copper(II) oxide provides Cu²⁺ ions.",
+            "Salt is copper(II) sulfate, plus water.",
+            "CuO(s) + H₂SO₄(aq) → CuSO₄(aq) + H₂O(l).",
+          ],
+          answer: "Copper(II) sulfate: CuO + H₂SO₄ → CuSO₄ + H₂O.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "A solution has pH 5. Another has pH 2. How many times more concentrated in H⁺ is the pH 2 solution?",
+          hint: "Each pH unit is a factor of 10.",
+          solution:
+            "pH 2 is 3 units lower than pH 5, so [H⁺] is 10³ = 1000 times greater in the pH 2 solution.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-acid-1",
+          question: "At approximately 25°C, what is the pH of a neutral aqueous solution?",
+          options: ["0", "3", "7", "14"],
+          answer: 2,
+          explanation:
+            "At 25°C, pure water has [H⁺] = 10⁻⁷ mol/dm³ and pH = 7, which is neutral.",
+        },
+        {
+          id: "chem-acid-2",
+          question: "Which reaction produces a salt, water and carbon dioxide?",
+          options: [
+            "Acid + metal",
+            "Acid + carbonate",
+            "Acid + base",
+            "Metal + oxygen",
+          ],
+          answer: 1,
+          explanation:
+            "Acids react with carbonates to form a salt, water and carbon dioxide gas.",
+        },
+      ],
+    },
+    {
+      id: "rates-equilibrium",
+      title: "Reaction Rates and Chemical Equilibrium",
+      level: "Advanced",
+      stage: "S4–S6",
+      duration: "40 min",
+      simulationId: "equilibrium",
+      summary:
+        "Investigate collision theory, factors that change reaction rate, reversible reactions and Le Chatelier's principle.",
+      objectives: [
+        "Explain reaction rate using collision theory and activation energy.",
+        "Describe how concentration, temperature, surface area, pressure and catalysts affect rate.",
+        "Distinguish complete reactions from reversible reactions at dynamic equilibrium.",
+        "Apply Le Chatelier's principle to predict shifts in equilibrium position.",
+      ],
+      sections: [
+        {
+          heading: "Collision theory and rate",
+          body: "Reactions occur when particles collide with sufficient energy, equal to or greater than the activation energy, and with the correct orientation. Increasing concentration or pressure brings particles closer so collisions are more frequent. Increasing temperature gives particles more kinetic energy, so more collisions exceed the activation energy. Increasing surface area exposes more particles to collisions. Catalysts provide an alternative pathway with lower activation energy without being consumed.",
+          formula: "Rate = change in amount of reactant or product ÷ time",
+        },
+        {
+          heading: "Measuring rate",
+          body: "Rate can be measured by the change in mass as gas escapes, volume of gas collected over time, colour intensity or pH changes. On a concentration–time graph, the gradient gives the reaction rate; the curve becomes steeper with higher temperature or concentration, and flattens as reactants are used up.",
+        },
+        {
+          heading: "Reversible reactions and equilibrium",
+          body: "Some reactions are reversible: as products form, they can react to reform reactants. In a closed system, dynamic equilibrium is reached when the forward and reverse reaction rates are equal. Concentrations of reactants and products remain constant, although reaction continues in both directions. The position of equilibrium describes the relative amounts of products and reactants.",
+          formula: "aA + bB ⇌ cC + dD",
+        },
+        {
+          heading: "Le Chatelier's principle",
+          body: "If a change is imposed on a system at equilibrium, the position of equilibrium shifts in the direction that opposes the change. Increasing concentration of a reactant shifts towards products; increasing pressure shifts towards the side with fewer gas molecules; increasing temperature shifts in the endothermic direction. A catalyst speeds both forward and reverse reactions equally and does not change the equilibrium position or yield, only how quickly equilibrium is reached. For the Haber process, N₂ + 3H₂ ⇌ 2NH₃, moderate temperature and high pressure balance yield, rate and energy costs.",
+        },
+      ],
+      vocabulary: [
+        { term: "Activation energy", meaning: "The minimum energy colliding particles need for a successful reaction." },
+        { term: "Catalyst", meaning: "A substance that increases reaction rate by providing a lower-energy pathway without being used up." },
+        { term: "Dynamic equilibrium", meaning: "A state in a closed system where forward and reverse rates are equal and concentrations stay constant." },
+        { term: "Le Chatelier's principle", meaning: "A system at equilibrium shifts to oppose changes imposed on it." },
+        { term: "Reversible reaction", meaning: "A reaction in which products can react to reform reactants." },
+      ],
+      workedExamples: [
+        {
+          title: "Predicting an equilibrium shift",
+          problem:
+            "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (forward reaction exothermic), predict the effect of increasing pressure and increasing temperature on the amount of ammonia at equilibrium.",
+          steps: [
+            "Count gas moles: 4 mol on left, 2 mol on right. Increasing pressure shifts to the side with fewer gas molecules, so towards ammonia.",
+            "The forward reaction is exothermic, so increasing temperature shifts equilibrium in the endothermic (reverse) direction.",
+            "Therefore, higher pressure increases NH₃ yield; higher temperature decreases NH₃ yield but speeds reaching equilibrium.",
+          ],
+          answer:
+            "Increasing pressure shifts equilibrium towards NH₃ (higher yield); increasing temperature shifts it away from NH₃ (lower yield).",
+        },
+        {
+          title: "Explaining rate increase",
+          problem:
+            "Marble chips react with hydrochloric acid. Explain why powdered marble reacts faster than the same mass of large chips at the same temperature and acid concentration.",
+          steps: [
+            "Powder has a much larger surface area for the same mass.",
+            "More acid particles can collide with exposed calcium carbonate particles per second.",
+            "Collision frequency increases, so the rate increases.",
+          ],
+          answer:
+            "Powdering increases surface area, increasing the frequency of successful collisions and therefore the reaction rate.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "A catalyst is added to a reversible reaction at equilibrium. Explain what happens to the rate of the forward reaction, the position of equilibrium and the final yield.",
+          hint: "A catalyst lowers activation energy for both directions equally.",
+          solution:
+            "The forward and reverse rates both increase and equilibrium is reached sooner. Because both rates increase equally, the equilibrium position and final yield are unchanged.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-rate-1",
+          question: "What does a catalyst do to a chemical reaction?",
+          options: [
+            "Increases the equilibrium yield",
+            "Lowers the activation energy",
+            "Changes the enthalpy change",
+            "Stops reverse reactions",
+          ],
+          answer: 1,
+          explanation:
+            "A catalyst provides an alternative reaction pathway with a lower activation energy, increasing the rate of both forward and reverse reactions without changing equilibrium position.",
+        },
+        {
+          id: "chem-rate-2",
+          question:
+            "At dynamic equilibrium in a closed system, which statement is true?",
+          options: [
+            "Forward and reverse reactions have stopped",
+            "Forward and reverse reaction rates are equal",
+            "Reactants are completely used up",
+            "Product concentration keeps increasing",
+          ],
+          answer: 1,
+          explanation:
+            "Dynamic equilibrium means both reactions continue at equal rates, so concentrations remain constant.",
+        },
+      ],
+    },
+    {
+      id: "organic-chemistry",
+      title: "Organic Chemistry and Functional Groups",
+      level: "Advanced",
+      stage: "S4–S6",
+      duration: "35 min",
+      simulationId: "molecule-gallery",
+      summary:
+        "Explore carbon's versatility, homologous series, functional groups, polymers and the chemistry of fuels and everyday materials.",
+      objectives: [
+        "Explain why carbon forms so many compounds and describe alkanes, alkenes and alcohols.",
+        "Identify functional groups including hydroxyl, carboxyl, amino and carbonyl.",
+        "Describe addition and condensation polymerisation with examples.",
+        "Relate organic chemistry to fuels, medicines, plastics and sustainability.",
+      ],
+      sections: [
+        {
+          heading: "Carbon chemistry and homologous series",
+          body: "Carbon forms four covalent bonds and can bond to other carbon atoms in chains and rings, creating millions of organic compounds. A homologous series is a family of organic compounds with the same general formula and functional group, where successive members differ by CH₂ and show gradual trends in physical properties. Alkanes (CₙH₂ₙ₊₂) are saturated hydrocarbons with single bonds; alkenes (CₙH₂ₙ) contain a C=C double bond and are more reactive.",
+          formula: "Alkane: CₙH₂ₙ₊₂ · Alkene: CₙH₂ₙ · Alcohol: CₙH₂ₙ₊₁OH",
+        },
+        {
+          heading: "Functional groups and reactions",
+          body: "Functional groups give molecules characteristic reactions. Alcohols contain –OH; carboxylic acids contain –COOH; amines contain –NH₂; aldehydes and ketones contain C=O. Alkenes undergo addition reactions with hydrogen, halogens and water. Alcohols can be oxidised to carboxylic acids; esters form from alcohols and carboxylic acids with an acid catalyst. Ethene can be hydrated to ethanol or polymerised to poly(ethene).",
+        },
+        {
+          heading: "Polymers and materials",
+          body: "Addition polymers form when unsaturated monomers join without losing atoms, for example ethene → poly(ethene). Condensation polymers form when monomers join and eliminate small molecules such as water, as in nylon and PET. Polymers are useful in packaging, clothing and medicine, but their persistence in the environment creates waste problems, motivating recycling, biodegradable alternatives and responsible design.",
+        },
+        {
+          heading: "Organic chemistry in daily life",
+          body: "Combustion of hydrocarbons releases carbon dioxide and water; incomplete combustion produces carbon monoxide and soot, which are harmful. Bioethanol and biogas are renewable fuels. Soaps and detergents are designed using organic chemistry; medicines are synthesised through multi-step organic routes. Green chemistry aims to reduce waste, use safer solvents and design efficient syntheses.",
+        },
+      ],
+      vocabulary: [
+        { term: "Hydrocarbon", meaning: "A compound containing only hydrogen and carbon." },
+        { term: "Homologous series", meaning: "A family of organic compounds with the same general formula and functional group." },
+        { term: "Functional group", meaning: "An atom or group of atoms that gives an organic compound characteristic reactions." },
+        { term: "Isomer", meaning: "Compounds with the same molecular formula but different structural arrangements." },
+        { term: "Addition polymer", meaning: "A polymer formed when unsaturated monomers join without eliminating atoms." },
+        { term: "Condensation polymer", meaning: "A polymer formed when monomers join with elimination of a small molecule such as water." },
+      ],
+      workedExamples: [
+        {
+          title: "Writing a combustion equation",
+          problem: "Write the balanced equation for complete combustion of methane, CH₄.",
+          steps: [
+            "Reactants: CH₄ + O₂; products: CO₂ + H₂O.",
+            "Carbon is balanced (1 each); hydrogen 4 on left needs 2 H₂O.",
+            "Oxygen needed: 2 (CO₂) + 2 (H₂O) = 4 atoms = 2 O₂.",
+            "CH₄ + 2O₂ → CO₂ + 2H₂O.",
+          ],
+          answer: "CH₄ + 2O₂ → CO₂ + 2H₂O.",
+        },
+        {
+          title: "Identifying functional groups",
+          problem:
+            "Identify the functional group in ethanol (CH₃CH₂OH), ethanoic acid (CH₃COOH) and propanal (CH₃CH₂CHO).",
+          steps: [
+            "Ethanol contains –OH → alcohol (hydroxyl group).",
+            "Ethanoic acid contains –COOH → carboxylic acid (carboxyl group).",
+            "Propanal contains an aldehyde group –CHO (carbonyl at the end of the chain).",
+          ],
+          answer: "Ethanol: hydroxyl; ethanoic acid: carboxyl; propanal: aldehyde carbonyl.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "Explain why ethene can form an addition polymer but ethane cannot.",
+          hint: "Compare the C=C double bond with single bonds in saturated alkanes.",
+          solution:
+            "Ethene has a C=C double bond that can open to form new bonds with neighbouring monomers without removing any atoms. Ethane is saturated with only single bonds, so it cannot undergo addition polymerisation.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-org-1",
+          question: "Which functional group characterises alcohols?",
+          options: ["Carboxyl –COOH", "Hydroxyl –OH", "Amino –NH₂", "Carbonyl C=O only"],
+          answer: 1,
+          explanation: "Alcohols contain a hydroxyl group, –OH, attached to a carbon chain.",
+        },
+        {
+          id: "chem-org-2",
+          question: "What is an addition polymer?",
+          options: [
+            "A polymer formed by removing water between monomers",
+            "A polymer formed when unsaturated monomers join without losing atoms",
+            "A small molecule with two functional groups",
+            "A hydrocarbon with only single bonds",
+          ],
+          answer: 1,
+          explanation:
+            "In addition polymerisation, unsaturated monomers such as ethene join through their double bonds without eliminating any atoms.",
+        },
+      ],
+    },
+    {
+      id: "environmental-chemistry",
+      title: "Environmental Chemistry and Sustainability",
+      level: "Advanced",
+      stage: "S4–S6 & introductory university",
+      duration: "35 min",
+      simulationId: "carbon",
+      summary:
+        "Examine air and water chemistry, greenhouse gases, pollution, and how green chemistry and sustainable choices reduce environmental impact.",
+      objectives: [
+        "Identify major air pollutants and describe their sources and effects.",
+        "Explain the greenhouse effect and how human activities intensify it.",
+        "Describe water treatment and factors affecting water quality.",
+        "Apply green-chemistry principles to evaluate sustainable choices.",
+      ],
+      sections: [
+        {
+          heading: "Air chemistry and pollution",
+          body: "Clean dry air is mainly nitrogen (about 78%) and oxygen (about 21%), with small amounts of argon and carbon dioxide. Pollutants include carbon monoxide from incomplete combustion, sulfur dioxide from burning sulfur-containing fuels, nitrogen oxides from high-temperature engines, and particulates. Sulfur dioxide and nitrogen oxides dissolve in rain to form acid rain, which damages vegetation, soils, buildings and aquatic life.",
+          formula: "SO₂ + H₂O → H₂SO₃ (acid rain pathway)",
+        },
+        {
+          heading: "Greenhouse gases and climate",
+          body: "Greenhouse gases such as carbon dioxide, methane, water vapour and nitrous oxide absorb infrared radiation emitted by Earth's surface and re-emit some back, warming the lower atmosphere. This natural greenhouse effect makes Earth habitable, but burning fossil fuels, deforestation and agriculture increase greenhouse gas concentrations and intensify warming. Chemistry helps develop renewable energy, carbon capture and more efficient materials.",
+        },
+        {
+          heading: "Water quality and treatment",
+          body: "Water for drinking must be treated to remove suspended solids, harmful microorganisms and dissolved contaminants. Treatment commonly includes screening, coagulation and settling, filtration, and disinfection with chlorine or ultraviolet light. pH and dissolved oxygen are important indicators of water quality. Eutrophication occurs when excess nitrates and phosphates from fertilisers enter water, causing algal blooms that deplete oxygen when they decay.",
+          formula: "Eutrophication: excess nutrients → algae bloom → oxygen depletion",
+        },
+        {
+          heading: "Green chemistry and sustainability",
+          body: "Green chemistry designs processes that reduce or eliminate hazardous substances, use renewable feedstocks, improve atom economy, save energy and minimise waste. Life-cycle thinking considers extraction, manufacture, use and disposal. Examples include catalysts that reduce energy demand, biodegradable polymers, safer solvents and efficient water recycling.",
+        },
+      ],
+      vocabulary: [
+        { term: "Greenhouse gas", meaning: "A gas that absorbs and re-emits infrared radiation, contributing to atmospheric warming." },
+        { term: "Acid rain", meaning: "Rain made acidic by dissolved sulfur and nitrogen oxides." },
+        { term: "Eutrophication", meaning: "Nutrient enrichment of water that causes excessive plant or algal growth and oxygen depletion." },
+        { term: "Atom economy", meaning: "The proportion of reactant atoms incorporated into the desired product." },
+        { term: "Carbon footprint", meaning: "The total greenhouse gas emissions caused directly or indirectly by an activity." },
+        { term: "Green chemistry", meaning: "The design of chemical products and processes that reduce hazardous substances and waste." },
+      ],
+      workedExamples: [
+        {
+          title: "Comparing atom economy",
+          problem:
+            "For a reaction with desired product mass 44 g and total reactant mass 80 g, calculate atom economy.",
+          steps: [
+            "Atom economy = (mass of desired product ÷ total mass of reactants) × 100%.",
+            "= (44 ÷ 80) × 100%.",
+            "= 55%.",
+          ],
+          answer: "Atom economy = 55%, meaning 45% of reactant mass becomes by-products.",
+        },
+        {
+          title: "Explaining acid rain formation",
+          problem:
+            "Explain how burning coal containing sulfur can lead to acid rain and name one effect on a lake.",
+          steps: [
+            "Sulfur in coal burns in oxygen to form sulfur dioxide gas.",
+            "SO₂ dissolves in atmospheric water and is oxidised to sulfurous/sulfuric acid.",
+            "Acidic rain lowers lake pH, harming fish and other aquatic organisms and leaching aluminium from soil.",
+          ],
+          answer:
+            "Sulfur dioxide forms acidic solutions in clouds, producing acid rain that acidifies lakes and damages aquatic ecosystems.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "A factory can use either a process with 95% atom economy at 200°C or one with 60% atom economy at 60°C. Discuss factors a green chemist should weigh.",
+          hint: "Consider waste, energy use, safety and overall life-cycle impact, not just one number.",
+          solution:
+            "High atom economy reduces by-product waste, but the higher temperature may require more energy and increase emissions. The lower-temperature process saves energy but produces more waste that must be treated. A green chemist would compare total energy, waste treatment, catalyst use, safety and life-cycle emissions before deciding.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-env-1",
+          question: "Which gas is mainly responsible for acid rain when released from burning sulfur-containing fuels?",
+          options: ["Carbon dioxide", "Sulfur dioxide", "Methane", "Nitrogen"],
+          answer: 1,
+          explanation:
+            "Sulfur dioxide dissolves in atmospheric water and forms acidic solutions, contributing to acid rain.",
+        },
+        {
+          id: "chem-env-2",
+          question: "What is eutrophication?",
+          options: [
+            "An increase in atmospheric ozone",
+            "Nutrient enrichment of water causing algal growth and oxygen depletion",
+            "The removal of salt from seawater",
+            "The reaction of acids with metals",
+          ],
+          answer: 1,
+          explanation:
+            "Excess nutrients such as nitrates and phosphates cause rapid algal growth; when algae decay, bacteria use up dissolved oxygen, harming aquatic life.",
+        },
+      ],
+    },
+  ],
+};

@@ -1,0 +1,956 @@
+import type { LabData } from "./types";
+
+export const mathematicsLab: LabData = {
+  id: "mathematics",
+  name: "Mathematics & Computational Science",
+  shortName: "Mathematics",
+  code: "04",
+  tagline: "Patterns, proof and problem-solving.",
+  description:
+    "Build fluency in algebra, geometry, trigonometry, functions, statistics, probability and calculus, and see mathematics come alive through interactive graphs and numerical experiments.",
+  accent: "#7a6a94",
+  accentSoft: "#f2eff7",
+  accentDeep: "#574b6d",
+  stageInfo: "Rwanda S1–S6 · Advanced high-school & introductory university",
+  lessons: [
+    {
+      id: "algebra-equations",
+      title: "Algebra and Equations",
+      level: "Foundation",
+      stage: "S1–S4",
+      duration: "35 min",
+      simulationId: "function-graph",
+      summary:
+        "Manipulate algebraic expressions, solve linear and quadratic equations, and model real situations with formulas.",
+      objectives: [
+        "Simplify expressions and expand or factorise algebraic brackets.",
+        "Solve linear equations and inequalities using inverse operations.",
+        "Solve quadratic equations by factorising and using the quadratic formula.",
+        "Form equations to model word problems and check solutions.",
+      ],
+      sections: [
+        {
+          heading: "Expressions, terms and factorising",
+          body: "An algebraic expression combines numbers, variables and operations. Like terms have the same variables raised to the same powers and can be collected. Expanding removes brackets using the distributive law; factorising reverses this. Common factorising patterns include taking out common factors, difference of two squares (a² − b² = (a − b)(a + b)) and trinomials.",
+          formula: "a(b + c) = ab + ac; a² − b² = (a − b)(a + b)",
+        },
+        {
+          heading: "Linear equations and inequalities",
+          body: "An equation states that two expressions are equal. To solve, apply the same operation to both sides until the variable is isolated. For inequalities, the same operations apply, but multiplying or dividing by a negative number reverses the inequality sign. Always substitute your answer back to check.",
+          formula: "If ax + b = c (a ≠ 0), then x = (c − b) ÷ a",
+        },
+        {
+          heading: "Quadratic equations",
+          body: "A quadratic equation has the form ax² + bx + c = 0 with a ≠ 0. Solutions are the x-intercepts of y = ax² + bx + c. Factorising works when factors are integers; completing the square reveals the vertex; the quadratic formula always works, and the discriminant b² − 4ac tells how many real roots exist (>0 two, =0 one repeated, <0 none).",
+          formula: "x = [−b ± √(b² − 4ac)] ÷ 2a",
+        },
+        {
+          heading: "Modelling with algebra",
+          body: "Word problems become easier when you define a variable, translate relationships into an equation, solve, and interpret the answer in context. Check units and whether the answer makes sense; for example, a length cannot be negative.",
+        },
+      ],
+      vocabulary: [
+        { term: "Variable", meaning: "A symbol representing an unknown or changing value." },
+        { term: "Coefficient", meaning: "The number multiplying a variable in a term." },
+        { term: "Equation", meaning: "A statement that two expressions are equal." },
+        { term: "Quadratic equation", meaning: "An equation of degree two, ax² + bx + c = 0." },
+        { term: "Discriminant", meaning: "The value b² − 4ac, indicating the number and type of roots of a quadratic." },
+        { term: "Factorise", meaning: "To write an expression as a product of factors." },
+      ],
+      workedExamples: [
+        {
+          title: "Solving a linear equation",
+          problem: "Solve 5x − 7 = 2x + 11.",
+          steps: [
+            "Subtract 2x from both sides: 3x − 7 = 11.",
+            "Add 7 to both sides: 3x = 18.",
+            "Divide by 3: x = 6.",
+            "Check: 5(6) − 7 = 23 and 2(6) + 11 = 23.",
+          ],
+          answer: "x = 6.",
+        },
+        {
+          title: "Solving a quadratic",
+          problem: "Solve x² − 5x + 6 = 0.",
+          steps: [
+            "Find two numbers that multiply to 6 and add to −5: −2 and −3.",
+            "Factorise: (x − 2)(x − 3) = 0.",
+            "Set each factor to zero: x − 2 = 0 or x − 3 = 0.",
+            "Solutions: x = 2 or x = 3.",
+          ],
+          answer: "x = 2 or x = 3.",
+        },
+        {
+          title: "Using the quadratic formula",
+          problem: "Solve 2x² + 3x − 2 = 0 using the quadratic formula.",
+          steps: [
+            "a = 2, b = 3, c = −2.",
+            "Discriminant = b² − 4ac = 9 − 4(2)(−2) = 9 + 16 = 25.",
+            "x = (−3 ± √25) ÷ (2 × 2) = (−3 ± 5) ÷ 4.",
+            "x = 2/4 = 0.5 or x = −8/4 = −2.",
+          ],
+          answer: "x = 0.5 or x = −2.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "Expand and simplify (x + 3)(x − 5).",
+          hint: "Multiply each term in the first bracket by each term in the second.",
+          solution:
+            "x² − 5x + 3x − 15 = x² − 2x − 15.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-alg-1",
+          question: "Solve 3x + 4 = 19.",
+          options: ["x = 3", "x = 4", "x = 5", "x = 6"],
+          answer: 2,
+          explanation: "3x = 15, so x = 5.",
+        },
+        {
+          id: "math-alg-2",
+          question: "How many real solutions does x² + 4x + 4 = 0 have?",
+          options: ["No real solutions", "One repeated real solution", "Two distinct real solutions", "Infinitely many"],
+          answer: 1,
+          explanation:
+            "The discriminant is b² − 4ac = 16 − 16 = 0, so there is one repeated real root (x = −2).",
+        },
+      ],
+    },
+    {
+      id: "geometry",
+      title: "Geometry: Shapes, Angles and Proof",
+      level: "Foundation",
+      stage: "S1–S4",
+      duration: "35 min",
+      simulationId: "triangle",
+      summary:
+        "Use angle facts, congruence and similarity, and area and volume formulas to solve geometric problems and justify reasoning.",
+      objectives: [
+        "Apply angle facts for lines, triangles and polygons.",
+        "Prove triangles congruent using SSS, SAS, ASA or RHS.",
+        "Use similarity and scale factors to find unknown lengths and areas.",
+        "Calculate perimeter, area, surface area and volume of common shapes.",
+      ],
+      sections: [
+        {
+          heading: "Angles and polygons",
+          body: "Angles on a straight line sum to 180°, angles around a point sum to 360°, and vertically opposite angles are equal. In a triangle, angles sum to 180°; in any n-sided polygon, interior angles sum to (n − 2) × 180°. Parallel lines create equal corresponding and alternate angles and supplementary co-interior angles.",
+          formula: "Triangle sum = 180°; polygon interior sum = (n − 2) × 180°",
+        },
+        {
+          heading: "Congruence and similarity",
+          body: "Congruent shapes are identical in shape and size; triangles are congruent by SSS, SAS, ASA/AAS or RHS. Similar shapes have the same shape but may differ in size; corresponding angles are equal and corresponding sides are in the same ratio (scale factor k). If lengths scale by k, areas scale by k² and volumes by k³.",
+          formula: "Area ratio = k²; Volume ratio = k³",
+        },
+        {
+          heading: "Perimeter, area and circles",
+          body: "Area formulas include rectangle lw, triangle ½bh, parallelogram bh and trapezium ½(a + b)h. A circle has circumference 2πr and area πr². Arc length and sector area are fractions of the full circumference or area based on the central angle.",
+          formula: "Circle: C = 2πr, A = πr²",
+        },
+        {
+          heading: "Surface area and volume",
+          body: "Volume measures three-dimensional space. Common formulas: cuboid lwh, cylinder πr²h, cone ⅓πr²h, sphere 4/3πr³. Surface area is the total area of all faces or curved surfaces. Pythagoras' theorem links the sides of right triangles: a² + b² = c².",
+          formula: "Cylinder V = πr²h; Sphere V = 4/3 πr³; a² + b² = c²",
+        },
+      ],
+      vocabulary: [
+        { term: "Congruent", meaning: "Exactly equal in shape and size." },
+        { term: "Similar", meaning: "Having the same shape with corresponding angles equal and sides in proportion." },
+        { term: "Scale factor", meaning: "The ratio of corresponding lengths in similar shapes." },
+        { term: "Polygon", meaning: "A closed plane shape made of straight sides." },
+        { term: "Pythagoras' theorem", meaning: "In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides." },
+        { term: "Sector", meaning: "A region bounded by two radii and an arc of a circle." },
+      ],
+      workedExamples: [
+        {
+          title: "Interior angles of a polygon",
+          problem: "Find the sum of the interior angles of a hexagon and the size of each interior angle if it is regular.",
+          steps: [
+            "A hexagon has n = 6 sides.",
+            "Interior angle sum = (6 − 2) × 180° = 4 × 180° = 720°.",
+            "For a regular hexagon, each angle = 720° ÷ 6 = 120°.",
+          ],
+          answer: "Sum = 720°; each interior angle = 120°.",
+        },
+        {
+          title: "Similar shapes",
+          problem:
+            "Two similar triangles have corresponding sides 4 cm and 10 cm. If the smaller triangle has area 12 cm², find the larger area.",
+          steps: [
+            "Scale factor k = 10 ÷ 4 = 2.5.",
+            "Area scale factor = k² = 2.5² = 6.25.",
+            "Larger area = 12 × 6.25 = 75 cm².",
+          ],
+          answer: "75 cm².",
+        },
+        {
+          title: "Circle sector",
+          problem: "Find the area of a sector of radius 6 cm with central angle 60° (leave answer in terms of π).",
+          steps: [
+            "Full circle area = πr² = 36π cm².",
+            "Fraction of circle = 60° ÷ 360° = 1/6.",
+            "Sector area = 36π × 1/6 = 6π cm².",
+          ],
+          answer: "6π cm² (≈ 18.85 cm²).",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "A right triangle has legs 6 cm and 8 cm. Find the hypotenuse and the area.",
+          hint: "Use Pythagoras for the hypotenuse; area = ½ × base × height.",
+          solution:
+            "Hypotenuse = √(6² + 8²) = √(36 + 64) = √100 = 10 cm. Area = ½ × 6 × 8 = 24 cm².",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-geo-1",
+          question: "What is the sum of the interior angles of a pentagon?",
+          options: ["360°", "540°", "720°", "900°"],
+          answer: 1,
+          explanation: "For n = 5, sum = (5 − 2) × 180° = 3 × 180° = 540°.",
+        },
+        {
+          id: "math-geo-2",
+          question:
+            "If the sides of a cube are doubled, by what factor does its volume increase?",
+          options: ["2", "4", "6", "8"],
+          answer: 3,
+          explanation: "Volume scales by the cube of the scale factor: 2³ = 8.",
+        },
+      ],
+    },
+    {
+      id: "trigonometry",
+      title: "Trigonometry: Angles and Triangles",
+      level: "Intermediate",
+      stage: "S2–S5",
+      duration: "35 min",
+      simulationId: "triangle",
+      summary:
+        "Connect angles and side ratios in right triangles, use sine and cosine rules, and explore the unit circle and trigonometric graphs.",
+      objectives: [
+        "Define sine, cosine and tangent ratios in right triangles.",
+        "Solve right triangles and real-world problems involving angles of elevation and depression.",
+        "Apply the sine rule and cosine rule to non-right triangles.",
+        "Use the unit circle and sketch sine, cosine and tangent graphs.",
+      ],
+      sections: [
+        {
+          heading: "Right-triangle ratios",
+          body: "In a right triangle, for angle θ: sin θ = opposite ÷ hypotenuse, cos θ = adjacent ÷ hypotenuse, and tan θ = opposite ÷ adjacent. Remember SOH-CAH-TOA. The inverse functions sin⁻¹, cos⁻¹ and tan⁻¹ find an angle from a ratio. These ratios depend only on the angle, not the size of the triangle.",
+          formula: "sin θ = O/H, cos θ = A/H, tan θ = O/A",
+        },
+        {
+          heading: "Angles in real contexts",
+          body: "An angle of elevation is measured upward from the horizontal to an object; an angle of depression is measured downward from the horizontal. Drawing a clear right triangle and labelling known sides and angles turns a word problem into a trigonometric equation. Bearings are measured clockwise from north.",
+        },
+        {
+          heading: "Sine and cosine rules",
+          body: "For any triangle with sides a, b, c opposite angles A, B, C: the sine rule states a/sin A = b/sin B = c/sin C. The cosine rule states c² = a² + b² − 2ab cos C. Area can be found with ½ab sin C. Use the sine rule when you know a matching side–angle pair; use the cosine rule for SAS or SSS.",
+          formula: "a/sin A = b/sin B = c/sin C; c² = a² + b² − 2ab cos C",
+        },
+        {
+          heading: "Unit circle and periodic graphs",
+          body: "On a unit circle, the coordinates of a point at angle θ are (cos θ, sin θ). Sine and cosine repeat every 360° (period 360°); tangent repeats every 180°. Sine and cosine graphs oscillate between −1 and 1, while tangent has asymptotes. These periodic patterns model waves, tides and circular motion.",
+        },
+      ],
+      vocabulary: [
+        { term: "Hypotenuse", meaning: "The longest side of a right triangle, opposite the right angle." },
+        { term: "Sine ratio", meaning: "Opposite side divided by hypotenuse." },
+        { term: "Angle of elevation", meaning: "The angle above the horizontal from the observer to an object." },
+        { term: "Sine rule", meaning: "A ratio relationship between sides and opposite angles in any triangle." },
+        { term: "Cosine rule", meaning: "A generalisation of Pythagoras' theorem to any triangle." },
+        { term: "Period", meaning: "The interval over which a periodic function repeats." },
+      ],
+      workedExamples: [
+        {
+          title: "Finding a missing side",
+          problem:
+            "A ladder leans against a wall at 65° to the ground. If the ladder is 4.0 m long, how high up the wall does it reach?",
+          steps: [
+            "The wall height is opposite the 65° angle; the ladder is the hypotenuse.",
+            "sin 65° = height ÷ 4.0.",
+            "height = 4.0 × sin 65° ≈ 4.0 × 0.906 = 3.62 m.",
+          ],
+          answer: "About 3.62 m up the wall.",
+        },
+        {
+          title: "Using the cosine rule",
+          problem:
+            "In a triangle, a = 5 cm, b = 7 cm and the included angle C = 60°. Find side c.",
+          steps: [
+            "Use c² = a² + b² − 2ab cos C.",
+            "c² = 5² + 7² − 2(5)(7) cos 60°.",
+            "c² = 25 + 49 − 70 × 0.5 = 74 − 35 = 39.",
+            "c = √39 ≈ 6.24 cm.",
+          ],
+          answer: "c ≈ 6.24 cm.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "From a point 30 m from the base of a flagpole, the angle of elevation to the top is 40°. Find the height of the flagpole.",
+          hint: "Height is opposite 40°; distance 30 m is adjacent. Use tan.",
+          solution: "tan 40° = h ÷ 30 → h = 30 tan 40° ≈ 30 × 0.839 = 25.2 m.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-trig-1",
+          question: "Which ratio defines cosine in a right triangle?",
+          options: ["Opposite/hypotenuse", "Adjacent/hypotenuse", "Opposite/adjacent", "Hypotenuse/adjacent"],
+          answer: 1,
+          explanation: "cos θ = adjacent ÷ hypotenuse (the CAH part of SOH-CAH-TOA).",
+        },
+        {
+          id: "math-trig-2",
+          question: "What is the exact value of sin 30°?",
+          options: ["0", "0.5", "√3/2", "1"],
+          answer: 1,
+          explanation: "sin 30° = 1/2 = 0.5, from the standard 30–60–90 triangle.",
+        },
+      ],
+    },
+    {
+      id: "functions-graphs",
+      title: "Functions, Graphs and Transformations",
+      level: "Intermediate",
+      stage: "S3–S5",
+      duration: "35 min",
+      simulationId: "function-graph",
+      summary:
+        "Understand domain, range, composite and inverse functions, and connect algebraic equations to graphs of linear, quadratic, exponential and trigonometric functions.",
+      objectives: [
+        "Define a function and determine its domain and range.",
+        "Recognise and sketch common function families.",
+        "Find composite and inverse functions.",
+        "Describe graph transformations and interpret gradients and intercepts.",
+      ],
+      sections: [
+        {
+          heading: "Functions, domain and range",
+          body: "A function maps each input in its domain to exactly one output. The domain is the set of allowed inputs; the range is the set of possible outputs. For example, f(x) = √x has domain x ≥ 0 and range y ≥ 0. A vertical line test on a graph checks whether a relation is a function.",
+        },
+        {
+          heading: "Common functions and graphs",
+          body: "Linear functions y = mx + c have constant gradient m and y-intercept c. Quadratics y = ax² + bx + c form parabolas with vertex and line of symmetry; the sign of a determines whether the parabola opens up or down. y = k/x forms a hyperbola, and y = aˣ (a > 0) is an exponential curve. Understanding these shapes lets you match equations to graphs.",
+          formula: "Linear y = mx + c; quadratic y = ax² + bx + c; power y = axⁿ",
+        },
+        {
+          heading: "Composition and inverses",
+          body: "Composite functions apply one function after another: (f ∘ g)(x) = f(g(x)). The inner function is evaluated first. An inverse function f⁻¹ reverses f, so f(f⁻¹(x)) = x. To find an inverse, swap x and y in y = f(x), then rearrange for y. The graph of an inverse is the reflection of the original graph in the line y = x.",
+        },
+        {
+          heading: "Transformations",
+          body: "For y = f(x): y = f(x) + k translates vertically by k; y = f(x − h) translates horizontally by h; y = af(x) stretches vertically by factor a; y = f(bx) stretches horizontally by factor 1/b; y = −f(x) reflects in the x-axis. Inside-bracket changes affect x and work in the opposite direction to intuition.",
+          formula: "y = a f(b(x − h)) + k",
+        },
+      ],
+      vocabulary: [
+        { term: "Domain", meaning: "The set of valid input values for a function." },
+        { term: "Range", meaning: "The set of output values produced by a function." },
+        { term: "Gradient", meaning: "The rate of change of y with respect to x; slope of a line." },
+        { term: "Composite function", meaning: "A function formed by applying one function to the result of another." },
+        { term: "Inverse function", meaning: "The function that reverses the operation of the original function." },
+        { term: "Asymptote", meaning: "A line that a curve approaches but does not cross." },
+      ],
+      workedExamples: [
+        {
+          title: "Interpreting a linear graph",
+          problem:
+            "A taxi charges a fixed base fee of 2000 RWF plus 500 RWF per kilometre. Write a function for cost C(d) and find the cost for 8 km.",
+          steps: [
+            "Fixed fee is the y-intercept: c = 2000.",
+            "Rate per km is the gradient: m = 500.",
+            "C(d) = 500d + 2000.",
+            "C(8) = 500 × 8 + 2000 = 4000 + 2000 = 6000 RWF.",
+          ],
+          answer: "C(d) = 500d + 2000; cost for 8 km = 6000 RWF.",
+        },
+        {
+          title: "Composite and inverse functions",
+          problem: "Given f(x) = 2x + 3 and g(x) = x², find f(g(2)) and f⁻¹(x).",
+          steps: [
+            "g(2) = 2² = 4.",
+            "f(g(2)) = f(4) = 2(4) + 3 = 11.",
+            "For inverse: y = 2x + 3 → swap x and y: x = 2y + 3.",
+            "Solve for y: y = (x − 3) ÷ 2, so f⁻¹(x) = (x − 3) ÷ 2.",
+          ],
+          answer: "f(g(2)) = 11; f⁻¹(x) = (x − 3)/2.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "The graph of y = x² is translated 3 units right and 2 units up. Write the new equation and state its vertex.",
+          hint: "Right translation replaces x with x − 3; up adds 2 outside.",
+          solution:
+            "y = (x − 3)² + 2. Vertex is at (3, 2).",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-fn-1",
+          question: "What is the gradient of the line y = 2x + 1?",
+          options: ["1", "2", "−1", "−2"],
+          answer: 1,
+          explanation: "In y = mx + c, the coefficient of x is the gradient m = 2.",
+        },
+        {
+          id: "math-fn-2",
+          question: "If f(x) = 3x − 1, what is f⁻¹(x)?",
+          options: ["(x + 1)/3", "3x + 1", "(x − 1)/3", "1/(3x − 1)"],
+          answer: 0,
+          explanation:
+            "Set y = 3x − 1, swap x and y: x = 3y − 1, so 3y = x + 1 and y = (x + 1)/3.",
+        },
+      ],
+    },
+    {
+      id: "statistics",
+      title: "Statistics and Data Analysis",
+      level: "Intermediate",
+      stage: "S2–S5",
+      duration: "35 min",
+      simulationId: "probability",
+      summary:
+        "Summarise data with measures of centre and spread, display distributions appropriately and interpret correlation responsibly.",
+      objectives: [
+        "Calculate mean, median, mode, range and interquartile range.",
+        "Construct and interpret frequency tables, histograms and box plots.",
+        "Understand standard deviation as a measure of spread.",
+        "Distinguish correlation from causation when interpreting data.",
+      ],
+      sections: [
+        {
+          heading: "Measures of centre and spread",
+          body: "The mean is the sum of values divided by the number of values; the median is the middle value when data are ordered; the mode is the most frequent value. Range = maximum − minimum. The interquartile range (IQR = Q3 − Q1) measures the spread of the middle 50% and is resistant to outliers. Mean is affected by extreme values, while median is more robust.",
+          formula: "Mean = Σx ÷ n; IQR = Q3 − Q1",
+        },
+        {
+          heading: "Displaying data",
+          body: "Bar charts compare categories; histograms show continuous grouped data with bars touching; pie charts show proportions; scatter graphs show relationships between two numerical variables; box plots display median, quartiles and outliers. Choosing the right display depends on the data type and the question being asked.",
+        },
+        {
+          heading: "Standard deviation and spread",
+          body: "Standard deviation measures typical distance of values from the mean. A small standard deviation means data cluster tightly around the mean; a large one means greater spread. For a population, variance is the mean of squared deviations; standard deviation is its square root.",
+          formula: "σ = √(Σ(x − μ)² ÷ N)",
+        },
+        {
+          heading: "Correlation and critical thinking",
+          body: "Correlation describes the strength and direction of a linear association between two variables, measured by the correlation coefficient r between −1 and 1. A strong correlation does not prove causation: a lurking third variable may influence both. Always inspect scatter plots for outliers and non-linear patterns, and consider how data were collected and sampled.",
+        },
+      ],
+      vocabulary: [
+        { term: "Mean", meaning: "The arithmetic average, sum of values divided by count." },
+        { term: "Median", meaning: "The middle value of an ordered data set." },
+        { term: "Interquartile range", meaning: "The difference between the upper and lower quartiles." },
+        { term: "Standard deviation", meaning: "A measure of how spread out values are from the mean." },
+        { term: "Outlier", meaning: "A value that lies unusually far from the rest of the data." },
+        { term: "Correlation", meaning: "A statistical measure of the strength and direction of association between two variables." },
+      ],
+      workedExamples: [
+        {
+          title: "Comparing mean and median",
+          problem:
+            "The daily wages (in thousands of RWF) of seven workers are 3, 4, 4, 5, 6, 7, 27. Find the mean and median and explain which better represents typical pay.",
+          steps: [
+            "Sum = 3 + 4 + 4 + 5 + 6 + 7 + 27 = 56; mean = 56 ÷ 7 = 8 thousand RWF.",
+            "Ordered data median is the 4th value = 5 thousand RWF.",
+            "The value 27 is an outlier that raises the mean above all but one worker's pay.",
+          ],
+          answer:
+            "Mean = 8 thousand RWF, median = 5 thousand RWF. The median better represents typical pay because the outlier pulls the mean upward.",
+        },
+        {
+          title: "Interquartile range",
+          problem: "For the ordered data 12, 15, 18, 20, 24, 27, 31, 35, find the median and IQR.",
+          steps: [
+            "There are 8 values, so median is average of 4th and 5th: (20 + 24) ÷ 2 = 22.",
+            "Lower half: 12, 15, 18, 20 → Q1 = (15 + 18) ÷ 2 = 16.5.",
+            "Upper half: 24, 27, 31, 35 → Q3 = (27 + 31) ÷ 2 = 29.",
+            "IQR = Q3 − Q1 = 29 − 16.5 = 12.5.",
+          ],
+          answer: "Median = 22; IQR = 12.5.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "A survey finds that students who eat breakfast score higher on tests. Explain why this does not prove that eating breakfast causes higher scores.",
+          hint: "Think of possible confounding variables and study design.",
+          solution:
+            "A lurking variable such as family income, sleep habits or motivation could influence both breakfast habits and test performance. Observational correlation alone cannot establish causation; a controlled or randomised study would be needed to test cause.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-stat-1",
+          question: "Which measure is least affected by an extreme outlier?",
+          options: ["Mean", "Median", "Range", "Sum"],
+          answer: 1,
+          explanation:
+            "The median depends on position in ordered data, so extreme values have little effect, whereas the mean and range are strongly affected.",
+        },
+        {
+          id: "math-stat-2",
+          question: "What does a small standard deviation indicate?",
+          options: [
+            "Data are tightly clustered around the mean",
+            "The mean is zero",
+            "There are no outliers",
+            "The data are always normally distributed",
+          ],
+          answer: 0,
+          explanation:
+            "Standard deviation measures typical distance from the mean; a small value means values are close to the mean.",
+        },
+      ],
+    },
+    {
+      id: "probability",
+      title: "Probability and Randomness",
+      level: "Intermediate",
+      stage: "S2–S5",
+      duration: "35 min",
+      simulationId: "probability",
+      summary:
+        "Quantify uncertainty with probability rules, tree diagrams and conditional probability, and explore expected value and simulation.",
+      objectives: [
+        "Calculate experimental and theoretical probabilities.",
+        "Use the addition and multiplication rules for combined events.",
+        "Use tree diagrams and Venn diagrams to organise outcomes.",
+        "Apply conditional probability and expected value to real problems.",
+      ],
+      sections: [
+        {
+          heading: "Basic probability",
+          body: "For equally likely outcomes, probability = number of favourable outcomes ÷ total number of outcomes. Probability is always between 0 and 1; an impossible event has probability 0 and a certain event probability 1. The complement rule states P(not A) = 1 − P(A). Experimental probability from trials approaches theoretical probability as the number of trials increases (the law of large numbers).",
+          formula: "P(A) = favourable ÷ total; P(A′) = 1 − P(A)",
+        },
+        {
+          heading: "Combined events",
+          body: "For mutually exclusive events, P(A or B) = P(A) + P(B). For independent events, P(A and B) = P(A) × P(B). For non-mutually-exclusive events, subtract the overlap: P(A or B) = P(A) + P(B) − P(A and B). Tree diagrams show outcomes of successive events, multiplying along branches and adding across branches for alternative outcomes.",
+          formula: "Independent: P(A ∩ B) = P(A)P(B)",
+        },
+        {
+          heading: "Conditional probability",
+          body: "Conditional probability P(B|A) is the probability of B given that A has occurred. It is defined as P(A and B) ÷ P(A) for P(A) > 0. Conditional probability is essential in medical testing, quality control and understanding base rates; a highly accurate test can still give many false positives when a condition is rare.",
+          formula: "P(B|A) = P(A ∩ B) ÷ P(A)",
+        },
+        {
+          heading: "Expected value and simulation",
+          body: "Expected value is the long-run average outcome: E(X) = Σ x·P(x). It helps evaluate insurance, games and decisions. Random numbers and simulations can estimate probabilities for complex situations, such as a queue or a game, by repeating many trials and observing relative frequencies.",
+          formula: "E(X) = Σ x P(x)",
+        },
+      ],
+      vocabulary: [
+        { term: "Sample space", meaning: "The set of all possible outcomes of an experiment." },
+        { term: "Mutually exclusive", meaning: "Events that cannot both occur at the same time." },
+        { term: "Independent events", meaning: "Events where one occurring does not change the probability of the other." },
+        { term: "Conditional probability", meaning: "The probability of an event given that another event has occurred." },
+        { term: "Expected value", meaning: "The long-run average outcome of a random variable." },
+        { term: "Complement", meaning: "The event that A does not occur, with probability 1 − P(A)." },
+      ],
+      workedExamples: [
+        {
+          title: "Two independent events",
+          problem:
+            "A fair coin is flipped and a fair six-sided die is rolled. Find the probability of getting a head and an even number.",
+          steps: [
+            "P(head) = 1/2.",
+            "Even numbers on a die: 2, 4, 6 → P(even) = 3/6 = 1/2.",
+            "Events are independent, so multiply: P = 1/2 × 1/2 = 1/4.",
+          ],
+          answer: "Probability = 1/4 (25%).",
+        },
+        {
+          title: "Probability without replacement",
+          problem:
+            "A bag has 4 red and 6 blue balls. Two balls are drawn without replacement. Find the probability both are red.",
+          steps: [
+            "First red: 4/10.",
+            "Second red given first was red: 3/9 (one red removed).",
+            "Multiply: (4/10) × (3/9) = 12/90 = 2/15.",
+          ],
+          answer: "Probability = 2/15 ≈ 0.133.",
+        },
+        {
+          title: "Expected value",
+          problem:
+            "A game costs 500 RWF to play. You win 2000 RWF with probability 1/10 and otherwise win nothing. Calculate expected net gain per game.",
+          steps: [
+            "Expected winnings = (1/10) × 2000 + (9/10) × 0 = 200 RWF.",
+            "Expected net gain = 200 − 500 = −300 RWF.",
+            "On average a player loses 300 RWF per game; the game is not fair to the player.",
+          ],
+          answer: "Expected net gain = −300 RWF per game.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "Two fair dice are rolled. Find the probability that the sum is 7.",
+          hint: "List pairs that sum to 7 out of 36 total outcomes.",
+          solution:
+            "Favourable pairs: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 outcomes. P = 6/36 = 1/6.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-prob-1",
+          question: "A fair six-sided die is rolled. What is the probability of rolling an even number?",
+          options: ["1/6", "1/3", "1/2", "2/3"],
+          answer: 2,
+          explanation: "Three of six outcomes (2, 4, 6) are even, so P = 3/6 = 1/2.",
+        },
+        {
+          id: "math-prob-2",
+          question:
+            "Two independent fair coins are flipped. What is the probability of getting two heads?",
+          options: ["1/4", "1/3", "1/2", "3/4"],
+          answer: 0,
+          explanation: "P(head) = 1/2 for each coin; independent events multiply: 1/2 × 1/2 = 1/4.",
+        },
+      ],
+    },
+    {
+      id: "differentiation",
+      title: "Calculus: Differentiation",
+      level: "Advanced",
+      stage: "S5–S6",
+      duration: "40 min",
+      simulationId: "calculus",
+      summary:
+        "Understand the derivative as a rate of change and gradient of a tangent, master differentiation rules and apply them to optimisation and kinematics.",
+      objectives: [
+        "Interpret the derivative as a limit of gradient and instantaneous rate of change.",
+        "Differentiate powers, polynomials, trigonometric and exponential functions.",
+        "Apply the chain, product and quotient rules.",
+        "Use derivatives to find gradients, tangents, maxima and minima.",
+      ],
+      sections: [
+        {
+          heading: "Derivative as a limit",
+          body: "The derivative f′(x) measures how quickly f changes as x changes. Geometrically it is the gradient of the tangent to y = f(x) at a point. It is defined as the limit of the gradient of a chord as the two points get closer: f′(x) = lim(h→0) [f(x + h) − f(x)] ÷ h. If the derivative is positive, the function is increasing; negative, decreasing; zero, the tangent is horizontal.",
+          formula: "f′(x) = limₕ→₀ [f(x+h) − f(x)] ÷ h",
+        },
+        {
+          heading: "Rules for differentiation",
+          body: "For powers, d/dx(xⁿ) = nxⁿ⁻¹. The derivative of a constant is zero, and the derivative of a sum is the sum of derivatives. The chain rule handles composite functions: dy/dx = dy/du × du/dx. The product rule: (uv)′ = u′v + uv′. The quotient rule: (u/v)′ = (u′v − uv′) ÷ v². Standard derivatives include d/dx(sin x) = cos x, d/dx(cos x) = −sin x and d/dx(eˣ) = eˣ.",
+          formula: "d/dx(xⁿ) = nxⁿ⁻¹; chain: d/dx f(g(x)) = f′(g(x))·g′(x)",
+        },
+        {
+          heading: "Tangents and optimisation",
+          body: "The gradient of the tangent at x = a is f′(a). The tangent line is y − f(a) = f′(a)(x − a); the normal is perpendicular with gradient −1/f′(a). Stationary points occur where f′(x) = 0. The second derivative f″(x) classifies them: f″ > 0 gives a local minimum, f″ < 0 gives a local maximum, and f″ = 0 may be a point of inflexion. Optimisation problems use these ideas to maximise or minimise quantities such as area, cost or profit.",
+        },
+        {
+          heading: "Rates of change",
+          body: "If displacement is s(t), velocity is v(t) = s′(t) and acceleration is a(t) = v′(t) = s″(t). More generally, the derivative of any quantity with respect to time is its rate of change. Related rates problems connect two changing quantities through an equation; differentiate both sides with respect to time using the chain rule.",
+        },
+      ],
+      vocabulary: [
+        { term: "Derivative", meaning: "The instantaneous rate of change of a function; gradient of its tangent." },
+        { term: "Tangent", meaning: "A straight line touching a curve with the same gradient at that point." },
+        { term: "Chain rule", meaning: "Differentiation rule for composite functions." },
+        { term: "Stationary point", meaning: "A point where the derivative is zero and the tangent is horizontal." },
+        { term: "Second derivative", meaning: "The derivative of the derivative, used to classify stationary points and measure acceleration." },
+        { term: "Rate of change", meaning: "How one quantity changes with respect to another, often time." },
+      ],
+      workedExamples: [
+        {
+          title: "Power rule",
+          problem: "Differentiate y = 4x³ − 2x² + 7x − 5.",
+          steps: [
+            "Differentiate each term using d/dx(xⁿ) = nxⁿ⁻¹.",
+            "d/dx(4x³) = 12x².",
+            "d/dx(−2x²) = −4x.",
+            "d/dx(7x) = 7; d/dx(−5) = 0.",
+            "dy/dx = 12x² − 4x + 7.",
+          ],
+          answer: "dy/dx = 12x² − 4x + 7.",
+        },
+        {
+          title: "Tangent and stationary point",
+          problem:
+            "For f(x) = x² − 4x + 1, find the stationary point, classify it, and find the equation of the tangent at x = 3.",
+          steps: [
+            "f′(x) = 2x − 4. Set 0: 2x − 4 = 0 → x = 2.",
+            "f(2) = 4 − 8 + 1 = −3, so stationary point is (2, −3).",
+            "f″(x) = 2 > 0, so it is a local minimum.",
+            "At x = 3: f(3) = 9 − 12 + 1 = −2; f′(3) = 2. Tangent: y − (−2) = 2(x − 3) → y = 2x − 8.",
+          ],
+          answer: "Minimum at (2, −3); tangent at x = 3 is y = 2x − 8.",
+        },
+        {
+          title: "Chain rule",
+          problem: "Differentiate y = (3x + 2)⁵.",
+          steps: [
+            "Let u = 3x + 2, so y = u⁵.",
+            "dy/du = 5u⁴ and du/dx = 3.",
+            "dy/dx = dy/du × du/dx = 5u⁴ × 3 = 15(3x + 2)⁴.",
+          ],
+          answer: "dy/dx = 15(3x + 2)⁴.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "A rectangle has perimeter 20 cm. Let width be x. Write its area A(x) and use differentiation to find dimensions that maximise area.",
+          hint: "Length = 10 − x; A = x(10 − x). Find A′ and set to zero.",
+          solution:
+            "A(x) = 10x − x². A′(x) = 10 − 2x = 0 → x = 5. Then length = 5 cm, so a 5 cm × 5 cm square maximises area at 25 cm². A″ = −2 < 0 confirms maximum.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-diff-1",
+          question: "What is the derivative of f(x) = x³?",
+          options: ["x²", "2x", "3x²", "3x"],
+          answer: 2,
+          explanation: "Power rule: d/dx(xⁿ) = nxⁿ⁻¹ with n = 3 gives 3x².",
+        },
+        {
+          id: "math-diff-2",
+          question: "At a local maximum of a smooth function, what are the values of f′(x) and f″(x)?",
+          options: [
+            "f′ = 0 and f″ > 0",
+            "f′ = 0 and f″ < 0",
+            "f′ > 0 and f″ = 0",
+            "f′ < 0 and f″ > 0",
+          ],
+          answer: 1,
+          explanation:
+            "At a stationary point f′ = 0; a negative second derivative means the curve is concave down, giving a local maximum.",
+        },
+      ],
+    },
+    {
+      id: "integration",
+      title: "Calculus: Integration",
+      level: "Advanced",
+      stage: "S5–S6",
+      duration: "40 min",
+      simulationId: "calculus",
+      summary:
+        "Reverse differentiation to find antiderivatives, evaluate definite integrals as signed areas, and apply integration to motion and accumulation.",
+      objectives: [
+        "Find indefinite integrals using the power rule and standard forms.",
+        "Evaluate definite integrals and interpret them as area under a curve.",
+        "Use integration to solve motion and accumulation problems.",
+        "Approximate areas numerically using trapezoids or rectangles.",
+      ],
+      sections: [
+        {
+          heading: "Antiderivatives",
+          body: "Integration reverses differentiation. If F′(x) = f(x), then F is an antiderivative of f. The indefinite integral ∫f(x) dx = F(x) + C includes an arbitrary constant. The power rule is ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C for n ≠ −1. Standard forms include ∫eˣ dx = eˣ + C, ∫(1/x) dx = ln|x| + C, ∫sin x dx = −cos x + C and ∫cos x dx = sin x + C.",
+          formula: "∫xⁿ dx = xⁿ⁺¹ ÷ (n+1) + C (n ≠ −1)",
+        },
+        {
+          heading: "Definite integrals and area",
+          body: "The definite integral ∫ₐᵇ f(x) dx is evaluated as F(b) − F(a), where F is any antiderivative of f. It represents the signed area between the curve and the x-axis from a to b: area above the axis is positive and below is negative. For total geometric area, split where the curve crosses the axis and integrate absolute values or subtract negative regions.",
+          formula: "∫ₐᵇ f(x) dx = F(b) − F(a)",
+        },
+        {
+          heading: "Applications",
+          body: "If velocity v(t) is the derivative of displacement s(t), then displacement over an interval is ∫v(t) dt. Total distance is ∫|v(t)| dt. Integration also finds accumulated change: total water flowing into a tank, total energy from power over time, or average value of a function over an interval.",
+          formula: "Displacement = ∫ₐᵇ v(t) dt; Average value = 1/(b−a) ∫ₐᵇ f(x) dx",
+        },
+        {
+          heading: "Numerical integration",
+          body: "When a function has no simple antiderivative, approximate the area under the curve with rectangles (Riemann sums), trapezoids or Simpson's rule. Increasing the number of strips usually improves accuracy. The definite integral is the limit of the Riemann sum as strip width tends to zero.",
+          formula: "Trapezoid rule: Area ≈ ½h[y₀ + 2(y₁ + ... + yₙ₋₁) + yₙ]",
+        },
+      ],
+      vocabulary: [
+        { term: "Antiderivative", meaning: "A function whose derivative is the given function." },
+        { term: "Indefinite integral", meaning: "The family of all antiderivatives, including the constant of integration." },
+        { term: "Definite integral", meaning: "The signed area under a curve between two limits." },
+        { term: "Constant of integration", meaning: "The arbitrary constant C added to an indefinite integral." },
+        { term: "Riemann sum", meaning: "An approximation of an integral using the sum of rectangle areas." },
+        { term: "Trapezoid rule", meaning: "A numerical integration method approximating area with trapezoids." },
+      ],
+      workedExamples: [
+        {
+          title: "Indefinite integral",
+          problem: "Find ∫(6x² − 4x + 3) dx.",
+          steps: [
+            "Integrate each term using the power rule.",
+            "∫6x² dx = 6x³/3 = 2x³.",
+            "∫−4x dx = −4x²/2 = −2x².",
+            "∫3 dx = 3x + C.",
+          ],
+          answer: "2x³ − 2x² + 3x + C.",
+        },
+        {
+          title: "Definite integral",
+          problem: "Evaluate ∫₀² (x² + 1) dx.",
+          steps: [
+            "Antiderivative: x³/3 + x.",
+            "Evaluate at 2: 8/3 + 2 = 14/3.",
+            "Evaluate at 0: 0.",
+            "Subtract: 14/3 − 0 = 14/3.",
+          ],
+          answer: "14/3 ≈ 4.67 square units.",
+        },
+        {
+          title: "Displacement from velocity",
+          problem:
+            "A particle moves with velocity v(t) = 4t − 2 m/s. Find its displacement from t = 0 to t = 3 s.",
+          steps: [
+            "s = ∫₀³ (4t − 2) dt.",
+            "Antiderivative: 2t² − 2t.",
+            "At t = 3: 2(9) − 6 = 12.",
+            "At t = 0: 0. Displacement = 12 m.",
+          ],
+          answer: "Displacement = 12 m.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "Find the area between y = x², the x-axis, and the lines x = 1 and x = 3.",
+          hint: "The function is positive on [1, 3], so integrate directly.",
+          solution:
+            "∫₁³ x² dx = [x³/3]₁³ = 27/3 − 1/3 = 26/3 ≈ 8.67 square units.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-int-1",
+          question: "What is ∫ 2x dx?",
+          options: ["x² + C", "2 + C", "2x² + C", "x²/2 + C"],
+          answer: 0,
+          explanation:
+            "Using ∫xⁿ dx = xⁿ⁺¹/(n + 1) with n = 1: 2 × x²/2 = x² + C.",
+        },
+        {
+          id: "math-int-2",
+          question: "What does the definite integral ∫ₐᵇ f(x) dx represent geometrically?",
+          options: [
+            "The gradient of the curve at x = a",
+            "The signed area between the curve and the x-axis from a to b",
+            "The length of the curve from a to b",
+            "The average of f(a) and f(b)",
+          ],
+          answer: 1,
+          explanation:
+            "A definite integral gives the signed area under the curve between the two limits; areas below the x-axis are negative.",
+        },
+      ],
+    },
+    {
+      id: "numerical-methods",
+      title: "Numerical and Computational Methods",
+      level: "Advanced",
+      stage: "S5–S6 & introductory university",
+      duration: "40 min",
+      simulationId: "root-finder",
+      summary:
+        "Turn mathematical problems into algorithms, approximate solutions iteratively and understand numerical error using safe, interactive methods.",
+      objectives: [
+        "Describe an algorithm as a precise finite sequence of steps.",
+        "Use iteration and bisection to approximate solutions of equations.",
+        "Explain sources of numerical error and convergence.",
+        "Interpret flowcharts and pseudocode for simple numerical algorithms.",
+      ],
+      sections: [
+        {
+          heading: "Algorithms and computational thinking",
+          body: "An algorithm is a finite, ordered set of unambiguous steps that solves a problem. Good algorithms are correct, efficient and terminate. Decomposition breaks a problem into smaller parts; pattern recognition finds regularities; abstraction hides unnecessary detail. Pseudocode and flowcharts communicate algorithms before coding.",
+        },
+        {
+          heading: "Iteration and numerical root finding",
+          body: "Many equations cannot be solved algebraically. Numerical methods start with an estimate and improve it repeatedly. The bisection method requires a continuous function with a sign change on an interval [a, b]. Evaluate the midpoint, check the sign, and replace the half that does not contain the root. Each step halves the interval, so the error shrinks predictably.",
+          formula: "Midpoint m = (a + b) ÷ 2; update interval containing sign change",
+        },
+        {
+          heading: "Fixed-point and Newton methods",
+          body: "Fixed-point iteration rewrites f(x) = 0 as x = g(x) and repeatedly substitutes xₙ₊₁ = g(xₙ); it converges when g′(x) is small near the root. Newton's method uses the tangent: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ), converging quickly when the initial guess is close to the root. Both can diverge or fail if conditions are poor.",
+          formula: "Newton: xₙ₊₁ = xₙ − f(xₙ) ÷ f′(xₙ)",
+        },
+        {
+          heading: "Error, precision and good practice",
+          body: "Rounding errors arise from representing numbers with limited digits; truncation errors arise when infinite processes are stopped early. Comparing successive approximations and using tolerance stopping criteria help control error. Test algorithms on simple cases, check units and reasonableness, and document assumptions. In scientific computing, visualising results helps detect mistakes.",
+        },
+      ],
+      vocabulary: [
+        { term: "Algorithm", meaning: "A defined sequence of steps for solving a problem." },
+        { term: "Iteration", meaning: "Repeating a procedure, often using the previous result to get a better approximation." },
+        { term: "Bisection method", meaning: "A root-finding method that repeatedly halves an interval containing a sign change." },
+        { term: "Convergence", meaning: "The tendency of a numerical method to approach the true solution." },
+        { term: "Tolerance", meaning: "An acceptable limit of error used to stop an iterative method." },
+        { term: "Rounding error", meaning: "Error caused by approximating numbers to limited precision." },
+      ],
+      workedExamples: [
+        {
+          title: "One step of bisection",
+          problem:
+            "Use the bisection method to approximate a root of f(x) = x² − 2 on the interval [1, 2]. Perform one iteration and state the new interval.",
+          steps: [
+            "Check signs: f(1) = 1 − 2 = −1 < 0; f(2) = 4 − 2 = 2 > 0, so a root lies in [1, 2].",
+            "Midpoint m = (1 + 2) ÷ 2 = 1.5.",
+            "f(1.5) = 2.25 − 2 = 0.25 > 0.",
+            "The sign change is between 1 and 1.5, so the new interval is [1, 1.5].",
+          ],
+          answer: "After one step, root lies in [1, 1.5]; midpoint 1.5 (true √2 ≈ 1.4142).",
+        },
+        {
+          title: "Newton's method step",
+          problem:
+            "Approximate a root of f(x) = x² − 2 using Newton's method starting at x₀ = 2.",
+          steps: [
+            "f′(x) = 2x.",
+            "x₁ = x₀ − f(x₀)/f′(x₀) = 2 − (4 − 2)/(4).",
+            "x₁ = 2 − 0.5 = 1.5.",
+            "Next step: f(1.5) = 0.25, f′(1.5) = 3 → x₂ = 1.5 − 0.25/3 ≈ 1.4167.",
+          ],
+          answer: "x₁ = 1.5, x₂ ≈ 1.4167, rapidly approaching √2 ≈ 1.4142.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt:
+            "A function satisfies f(0) = −4 and f(2) = 6 and is continuous. After one bisection step, which half-interval contains a root?",
+          hint: "Evaluate sign at midpoint x = 1 if f(1) is given, otherwise describe the procedure.",
+          solution:
+            "The sign change between 0 and 2 guarantees at least one root. Compute f(1). If f(1) < 0, the root lies in [1, 2]; if f(1) > 0, it lies in [0, 1]; if f(1) = 0, x = 1 is a root.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-num-1",
+          question: "What is an algorithm?",
+          options: [
+            "A computer brand",
+            "A finite sequence of clear steps to solve a problem",
+            "A type of graph only",
+            "A programming language",
+          ],
+          answer: 1,
+          explanation:
+            "An algorithm is a defined, finite sequence of unambiguous instructions for solving a problem or performing a computation.",
+        },
+        {
+          id: "math-num-2",
+          question:
+            "What condition is needed to start the bisection method on an interval [a, b]?",
+          options: [
+            "f(a) and f(b) must both be positive",
+            "f(a) and f(b) must have opposite signs (or one is zero)",
+            "The derivative must be zero at both ends",
+            "The function must be linear",
+          ],
+          answer: 1,
+          explanation:
+            "By the intermediate value theorem, a continuous function with opposite signs at a and b must have at least one root in (a, b).",
+        },
+      ],
+    },
+  ],
+};

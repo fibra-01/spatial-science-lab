@@ -1,30 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffaf2;
-  --foreground: #442f29;
+  --background: #F7F5F0;
+  --foreground: #242722;
+  --primary: #A58A55;
+  --secondary: #879783;
+  --surface: #FFFFFF;
+  --muted: #77766F;
+
+  /* Warm cream-and-coral tokens used by the GitHub lab components. */
+  --warm-background: #fffaf2;
+  --warm-foreground: #442f29;
+  --warm-accent: #c44f6d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 html {
+  background: var(--background);
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
 }
 
 ::selection {
-  color: #442f29;
-  background: #fecaca;
+  color: #242722;
+  background: #e8dcc3;
+}
+
+button,
+a {
+  transition: all 0.2s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5b99f;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9b8050;
 }
 
 .science-grid {
@@ -56,7 +103,7 @@ body {
   border-radius: 0.75rem;
   background: rgb(255 255 255 / 72%);
   padding: 0.75rem 0.875rem;
-  color: #442f29;
+  color: var(--warm-foreground);
   outline: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -71,8 +118,8 @@ body {
 }
 
 .field-control option {
-  background: #fffaf2;
-  color: #442f29;
+  background: var(--warm-background);
+  color: var(--warm-foreground);
 }
 
 .metric-tile {
@@ -96,7 +143,7 @@ body {
 
 .metric-value {
   overflow-wrap: anywhere;
-  color: #c44f6d;
+  color: var(--warm-accent);
   font-size: clamp(0.9rem, 2vw, 1.15rem);
 }
 
@@ -176,72 +223,81 @@ body {
   }
 }
 
-/* Warm cream-and-coral theme overrides for existing utility classes. */
-[class~="text-white"] {
-  color: #442f29 !important;
+/*
+ * Warm cream-and-coral theme overrides for GitHub's existing utility classes.
+ * Scoped to `.warm-theme` so local dark-themed laboratory panels, buttons and
+ * footers keep their original high-contrast styling.
+ */
+.warm-theme {
+  color: var(--warm-foreground);
 }
 
-[class~="text-slate-100"],
-[class~="text-slate-200"],
-[class~="text-slate-300"] {
+.warm-theme [class~="text-white"],
+.warm-theme[class~="text-white"] {
+  color: var(--warm-foreground) !important;
+}
+
+.warm-theme [class~="text-slate-100"],
+.warm-theme [class~="text-slate-200"],
+.warm-theme [class~="text-slate-300"] {
   color: #5f463d !important;
 }
 
-[class~="text-slate-400"],
-[class~="text-slate-500"],
-[class~="text-slate-600"] {
+.warm-theme [class~="text-slate-400"],
+.warm-theme [class~="text-slate-500"],
+.warm-theme [class~="text-slate-600"] {
   color: #967768 !important;
 }
 
-[class~="text-slate-950"] {
-  color: #442f29 !important;
+.warm-theme [class~="text-slate-950"] {
+  color: var(--warm-foreground) !important;
 }
 
-[class~="text-cyan-100"],
-[class~="text-cyan-200"],
-[class~="text-cyan-300"],
-[class~="text-sky-200"],
-[class~="text-violet-200"],
-[class~="text-emerald-200"],
-[class~="text-amber-200"] {
-  color: #c44f6d !important;
+.warm-theme [class~="text-cyan-100"],
+.warm-theme [class~="text-cyan-200"],
+.warm-theme [class~="text-cyan-300"],
+.warm-theme [class~="text-sky-200"],
+.warm-theme [class~="text-violet-200"],
+.warm-theme [class~="text-emerald-200"],
+.warm-theme [class~="text-amber-200"] {
+  color: var(--warm-accent) !important;
 }
 
-[class*="border-white"] {
+.warm-theme [class*="border-white"] {
   border-color: rgb(124 92 80 / 14%) !important;
 }
 
-[class*="border-cyan"],
-[class*="border-sky"] {
+.warm-theme [class*="border-cyan"],
+.warm-theme [class*="border-sky"] {
   border-color: rgb(244 114 182 / 24%) !important;
 }
 
-[class*="bg-white"] {
+.warm-theme [class*="bg-white"] {
   background-color: rgb(255 255 255 / 58%) !important;
 }
 
-[class*="bg-slate-950"] {
+.warm-theme [class*="bg-slate-950"] {
   background-color: rgb(255 248 238 / 88%) !important;
 }
 
-[class*="from-cyan"],
-[class*="via-cyan"],
-[class*="to-cyan"],
-[class*="from-sky"],
-[class*="via-sky"],
-[class*="to-sky"],
-[class*="from-violet"],
-[class*="via-violet"],
-[class*="to-violet"],
-[class*="from-blue"],
-[class*="via-blue"],
-[class*="to-blue"] {
+.warm-theme [class*="from-cyan"],
+.warm-theme [class*="via-cyan"],
+.warm-theme [class*="to-cyan"],
+.warm-theme [class*="from-sky"],
+.warm-theme [class*="via-sky"],
+.warm-theme [class*="to-sky"],
+.warm-theme [class*="from-violet"],
+.warm-theme [class*="via-violet"],
+.warm-theme [class*="to-violet"],
+.warm-theme [class*="from-blue"],
+.warm-theme [class*="via-blue"],
+.warm-theme [class*="to-blue"] {
   --tw-gradient-from: rgb(251 113 133 / 12%) var(--tw-gradient-from-position);
   --tw-gradient-to: rgb(251 113 133 / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
-[class*="bg-cyan"],
-[class*="bg-sky"] {
+.warm-theme [class*="bg-cyan"],
+.warm-theme [class*="bg-sky"] {
   background-color: #fb7185 !important;
 }
