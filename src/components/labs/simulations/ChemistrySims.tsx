@@ -728,10 +728,6 @@ function EquilibriumLab() {
   const deltaH = -92_220; // J per reaction as written
   const deltaS = -198.1; // J K−1 per reaction as written
   const standardPressureBar = 1;
-  const temperatureK = temperature + 273.15;
-  const deltaG = deltaH - temperatureK * deltaS;
-  const kp = Math.exp(-deltaG / (R * temperatureK));
-
   // Ideal-gas equilibrium for a stoichiometric 1:3 N2:H2 feed.
   // Extent ξ ranges from 0 to 1 mol N2 reacted. Pressure is converted
   // from atm to bar so activities are dimensionless relative to 1 bar.
