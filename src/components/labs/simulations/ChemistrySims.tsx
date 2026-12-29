@@ -721,24 +721,50 @@ function EquilibriumLab() {
   const [pressure, setPressure] = useState(200);
   const [catalyst, setCatalyst] = useState(true);
 
-  const tempFactor = 1 / (1 + Math.exp((temperature - 450) / 60));
-  const yieldPercent = Math.max(
-    1,
-    Math.min(95, tempFactor * (pressure / (pressure + 150)) * 0.72 * 100)
-  );
-  const ratePercent = Math.max(
-    5,
-    Math.min(
-      100,
-      (30 + ((temperature - 200) / 400) * 55) * (0.55 + (pressure / 300) * 0.45) * (catalyst ? 2.1 : 1)
-    )
-  );
+  // Haber reaction: N2(g) + 3H2(g) ⇌ 2NH3(g)
+  // Standard reaction data at 298.15 K; ΔH and ΔS are treated as constant
+  // over this teaching model's temperature range.
+  const R = 8.314462618;
+  const deltaH = -92_220; // J per reaction as written
+  const deltaS = -198.1; // J K−1 per reaction as written
+  const standardPressureBar = 1;
+  const temperatureK = temperature + 273.15;
+  const deltaG = deltaH - temperatureK * deltaS;
+  const kp = Math.exp(-deltaG / (R * temperatureK));
 
+  // Ideal-gas equilibrium for a stoichiometric 1:3 N2:H2 feed.
+  // Extent ξ ranges from 0 to 1 mol N2 reacted. Pressure is converted
+  // from atm to bar so activities are dimensionless relative to 1 bar.
+  function equilibriumConversion(tempC: number, pressureAtm: number) {
+    const tempK = tempC + 273.15;
+    const standardDeltaG = deltaH - tempK * deltaS;
+    const equilibriumK = Math.exp(-standardDeltaG / (R * tempK));
+    const totalPressureRatio = (pressureAtm * 1.01325) / standardPressureBar;
+
+    function logReactionQuotient(extent: number) {
+      const totalMoles = 4 - 2 * extent;
+      const aN2 = ((1 - extent) / totalMoles) * totalPressureRatio;
+      const aH2 = ((3 - 3 * extent) / totalMoles) * totalPressureRatio;
+      const aNH3 = ((2 * extent) / totalMoles) * totalPressureRatio;
+      return 2 * Math.log(aNH3) - Math.log(aN2) - 3 * Math.log(aH2);
+    }
+
+    const logK = Math.log(equilibriumK);
+    let low = 1e-9;
+    let high = 1 - 1e-9;
+    for (let i = 0; i < 90; i += 1) {
+      const mid = (low + high) / 2;
+      if (logReactionQuotient(mid) < logK) low = mid;
+      else high = mid;
+    }
+    return { conversion: ((low + high) / 2) * 100, equilibriumK };
+  }
+
+  const equilibrium = equilibriumConversion(temperature, pressure);
+  const yieldPercent = equilibrium.conversion;
   const curve = Array.from({ length: 41 }, (_, index) => {
     const t = 200 + index * 10;
-    const tf = 1 / (1 + Math.exp((t - 450) / 60));
-    const y = Math.max(1, Math.min(95, tf * (pressure / (pressure + 150)) * 0.72 * 100));
-    return { t, y };
+    return { t, y: equilibriumConversion(t, pressure).conversion };
   });
   const curvePath = curve
     .map((point, index) => {
@@ -753,7 +779,7 @@ function EquilibriumLab() {
   return (
     <SimCard
       title="Reaction rate and equilibrium (Haber process)"
-      subtitle="For N₂ + 3H₂ ⇌ 2NH₃ (forward reaction exothermic), explore the trade-off between equilibrium yield and rate as you change temperature, pressure and catalyst."
+      subtitle="Explore the equilibrium of N₂ + 3H₂ ⇌ 2NH₃. The model estimates ammonia formation as temperature and pressure change; the catalyst affects rate, not equilibrium."
       accent={accent}
     >
       <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
@@ -764,32 +790,28 @@ function EquilibriumLab() {
             type="button"
             onClick={() => setCatalyst((value) => !value)}
             className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition ${
-              catalyst
-                ? "border-[#cddcc9] bg-[#eef4ec]"
-                : "border-[#eee9df] bg-[#fbfaf7]"
+              catalyst ? "border-[#cddcc9] bg-[#eef4ec]" : "border-[#eee9df] bg-[#fbfaf7]"
             }`}
           >
             <span>
               <span className="block text-sm font-medium text-[#41443e]">Iron catalyst</span>
               <span className="mt-1 block text-xs text-[#83817a]">
-                Speeds up both forward and reverse reactions; does not change equilibrium yield.
+                Speeds up forward and reverse reactions; it does not change Kp or equilibrium composition.
               </span>
             </span>
-            <span
-              className={`ml-4 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition ${
-                catalyst ? "bg-[#5f7c5d]" : "bg-[#d7d2c7]"
-              }`}
-            >
-              <span
-                className={`h-4 w-4 rounded-full bg-white transition ${catalyst ? "translate-x-5" : ""}`}
-              />
+            <span className={`ml-4 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition ${catalyst ? "bg-[#5f7c5d]" : "bg-[#d7d2c7]"}`}>
+              <span className={`h-4 w-4 rounded-full bg-white transition ${catalyst ? "translate-x-5" : ""}`} />
             </span>
           </button>
-          <FormulaBox>Le Chatelier: increase pressure → shifts to fewer gas molecules (NH₃ side)</FormulaBox>
+          <FormulaBox>
+            N₂ + 3H₂ ⇌ 2NH₃ · ΔH° = −92.2 kJ mol⁻¹
+            <br />
+            Higher pressure favours the side with fewer gas molecules.
+          </FormulaBox>
         </div>
 
         <div className="rounded-2xl border border-[#e8e2d7] bg-[#fbfaf7] p-4">
-          <svg viewBox="0 0 360 200" className="h-auto w-full" role="img" aria-label="Equilibrium yield against temperature">
+          <svg viewBox="0 0 360 200" className="h-auto w-full" role="img" aria-label="Calculated equilibrium ammonia conversion against temperature">
             <rect x="8" y="8" width="344" height="184" rx="16" fill="#ffffff" stroke="#ebe5da" />
             {[0, 25, 50, 75, 100].map((tick) => {
               const y = 170 - (tick / 100) * 140;
@@ -805,33 +827,33 @@ function EquilibriumLab() {
             <path d={curvePath} fill="none" stroke={accent} strokeWidth="2.5" />
             <circle cx={pointX} cy={pointY} r="5" fill="#242722" stroke="#ffffff" strokeWidth="2" />
             <text x="180" y="187" textAnchor="middle" fontSize="8" fill="#8a887f">Temperature (°C) · 200 to 600</text>
-            <text x="48" y="24" fontSize="8" fill="#8b754d" fontWeight="700">
-              Equilibrium NH₃ yield at {pressure} atm
-            </text>
+            <text x="48" y="24" fontSize="8" fill="#8b754d" fontWeight="700">Equilibrium conversion at {pressure} atm</text>
           </svg>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <Stat label="Equilibrium yield" value={`${yieldPercent.toFixed(1)}%`} accent={accent} />
-            <Stat label="Relative rate" value={`${Math.min(100, ratePercent).toFixed(0)}%`} accent={accent} />
+            <Stat label="NH₃ yield" value={`${yieldPercent.toFixed(1)}%`} accent={accent} />
+            <Stat label="Equilibrium Kp" value={equilibrium.equilibriumK.toExponential(2)} accent={accent} />
             <Stat label="Catalyst" value={catalyst ? "Present" : "None"} accent={accent} />
           </div>
           <div className="mt-4 space-y-2">
             <div className="flex items-center justify-between text-xs text-[#77766f]">
-              <span>Yield (thermodynamic)</span>
+              <span>Calculated equilibrium conversion</span>
               <span>{yieldPercent.toFixed(1)}%</span>
             </div>
             <MeterBar value={yieldPercent} color={accent} />
-            <div className="flex items-center justify-between text-xs text-[#77766f]">
-              <span>Rate (kinetic)</span>
-              <span>{Math.min(100, ratePercent).toFixed(0)}%</span>
-            </div>
-            <MeterBar value={Math.min(100, ratePercent)} color="#5f7c5d" />
           </div>
           <div className="mt-4">
             <Note tone="gold">
-              Industry uses a compromise near 450°C and 200 atm with an iron catalyst: high enough pressure for good yield, high enough temperature for a practical rate, and a catalyst to reach equilibrium faster. Lower temperature increases equilibrium yield but makes the reaction too slow.
+              {temperature < 450
+                ? "Lower temperature favours ammonia at equilibrium for this exothermic reaction, but the reaction proceeds more slowly. An iron catalyst improves the rate without changing the equilibrium position."
+                : temperature > 450
+                  ? "Higher temperature makes the reaction faster but reduces the equilibrium amount of ammonia for this exothermic reaction. Higher pressure favours ammonia because the product side has fewer gas molecules."
+                  : "This illustrates the industrial compromise: moderate temperature, elevated pressure and an iron catalyst balance equilibrium yield with a practical reaction rate."}
             </Note>
           </div>
+          <p className="mt-3 text-xs leading-5 text-[#8d8a81]">
+            Model assumptions: ideal gases, an initial 1:3 N₂:H₂ feed, and standard reaction enthalpy and entropy treated as constant with temperature. This is an educational approximation, not an industrial process simulator. The catalyst does not change the calculated equilibrium yield.
+          </p>
         </div>
       </div>
     </SimCard>
