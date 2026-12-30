@@ -12,17 +12,33 @@ export type SimulationItem = {
   element: React.ReactNode;
 };
 
+export type SimulationSelectionProps = {
+  selectedSimulationId?: string | null;
+  onSimulationSelect?: (simulationId: string) => void;
+};
+
 export default function SimulationWorkbench({
   items,
   accent = "#9b8050",
   note,
+  activeId,
+  onActiveChange,
 }: {
   items: SimulationItem[];
   accent?: string;
   note?: string;
+  activeId?: string | null;
+  onActiveChange?: (simulationId: string) => void;
 }) {
-  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
-  const active = items.find((item) => item.id === activeId) ?? items[0];
+  const [internalActiveId, setInternalActiveId] = useState(items[0]?.id ?? "");
+  const requestedId = activeId ?? internalActiveId;
+  const active = items.find((item) => item.id === requestedId) ?? items[0];
+
+  function selectItem(id: string) {
+    if (!items.some((item) => item.id === id)) return;
+    if (activeId === undefined) setInternalActiveId(id);
+    onActiveChange?.(id);
+  }
 
   if (!active) return null;
 
@@ -52,7 +68,8 @@ export default function SimulationWorkbench({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveId(item.id)}
+                onClick={() => selectItem(item.id)}
+                aria-pressed={selected}
                 className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
                   selected
                     ? "border-transparent bg-[#242722] text-white shadow-sm"

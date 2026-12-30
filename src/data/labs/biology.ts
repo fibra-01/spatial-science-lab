@@ -1,4 +1,5 @@
 import type { LabData } from "./types";
+import { enrichLessons } from "./enrichment";
 
 export const biologyLab: LabData = {
   id: "biology",
@@ -12,14 +13,14 @@ export const biologyLab: LabData = {
   accentSoft: "#eef3ec",
   accentDeep: "#42583e",
   stageInfo: "Rwanda S1–S6 · Advanced high-school & introductory university",
-  lessons: [
+  lessons: enrichLessons([
     {
       id: "cell-biology",
       title: "Cell Biology and Cell Division",
       level: "Foundation",
       stage: "S1–S4",
       duration: "35 min",
-      simulationId: "osmosis",
+      simulationId: "cell-division",
       summary:
         "Cells are the basic structural and functional units of life. Learn how cell structure supports transport, energy release and controlled division.",
       objectives: [
@@ -119,7 +120,7 @@ export const biologyLab: LabData = {
       level: "Intermediate",
       stage: "S1–S4",
       duration: "35 min",
-      simulationId: "osmosis",
+      simulationId: "body-explorer",
       summary:
         "Examine how organ systems work together to obtain nutrients, exchange gases, transport materials and keep the internal environment stable.",
       objectives: [
@@ -321,7 +322,7 @@ export const biologyLab: LabData = {
       level: "Advanced",
       stage: "S4–S6",
       duration: "40 min",
-      simulationId: "punnett",
+      simulationId: "dna",
       summary:
         "From DNA structure to Punnett squares, learn how hereditary information is stored, expressed and passed to offspring.",
       objectives: [
@@ -417,7 +418,7 @@ export const biologyLab: LabData = {
       level: "Intermediate",
       stage: "S2–S5",
       duration: "35 min",
-      simulationId: "selection",
+      simulationId: "ecosystem",
       summary:
         "Study how organisms interact with each other and their environment, how energy flows through ecosystems, and how biodiversity can be conserved.",
       objectives: [
@@ -725,7 +726,7 @@ export const biologyLab: LabData = {
       level: "Intermediate",
       stage: "S1–S5",
       duration: "30 min",
-      simulationId: "punnett",
+      simulationId: "cell-division",
       summary:
         "Compare asexual and sexual reproduction, explore flowering plant reproduction, and understand human fertilisation, gestation and development.",
       objectives: [
@@ -826,7 +827,7 @@ export const biologyLab: LabData = {
       level: "Advanced",
       stage: "S5–S6 & introductory university",
       duration: "40 min",
-      simulationId: "photosynthesis",
+      simulationId: "dna",
       summary:
         "Discover how biological systems are used to make useful products and solve problems, from fermentation and tissue culture to modern gene editing, and consider the ethical questions they raise.",
       objectives: [
@@ -1029,5 +1030,5 @@ export const biologyLab: LabData = {
         },
       ],
     },
-  ],
+  ]),
 };

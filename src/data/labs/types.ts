@@ -24,12 +24,19 @@ export type QuizQuestion = {
   options: string[];
   answer: number;
   explanation: string;
+  /** Optional explicit difficulty; when omitted, the lesson level is used. */
+  difficulty?: LessonLevel;
 };
 
 export type LessonSection = {
   heading: string;
   body: string;
   formula?: string;
+};
+
+export type Misconception = {
+  claim: string;
+  correction: string;
 };
 
 export type Lesson = {
@@ -45,8 +52,16 @@ export type Lesson = {
   workedExamples: WorkedExample[];
   guidedPractice: GuidedPractice[];
   quiz: QuizQuestion[];
+  realWorldApplications: string[];
+  misconceptions: Misconception[];
   simulationId?: string;
 };
+
+/** Lesson data before the shared enrichment step adds applications and misconceptions. */
+export type LessonDraft = Omit<
+  Lesson,
+  "realWorldApplications" | "misconceptions"
+>;
 
 export type LabId = "biology" | "chemistry" | "physics" | "mathematics" | "ai";
 

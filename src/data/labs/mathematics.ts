@@ -1,4 +1,5 @@
 import type { LabData } from "./types";
+import { enrichLessons } from "./enrichment";
 
 export const mathematicsLab: LabData = {
   id: "mathematics",
@@ -12,14 +13,14 @@ export const mathematicsLab: LabData = {
   accentSoft: "#f2eff7",
   accentDeep: "#574b6d",
   stageInfo: "Rwanda S1–S6 · Advanced high-school & introductory university",
-  lessons: [
+  lessons: enrichLessons([
     {
       id: "algebra-equations",
       title: "Algebra and Equations",
       level: "Foundation",
       stage: "S1–S4",
       duration: "35 min",
-      simulationId: "function-graph",
+      simulationId: "equation-solver",
       summary:
         "Manipulate algebraic expressions, solve linear and quadratic equations, and model real situations with formulas.",
       objectives: [
@@ -124,7 +125,7 @@ export const mathematicsLab: LabData = {
       level: "Foundation",
       stage: "S1–S4",
       duration: "35 min",
-      simulationId: "triangle",
+      simulationId: "geometry",
       summary:
         "Use angle facts, congruence and similarity, and area and volume formulas to solve geometric problems and justify reasoning.",
       objectives: [
@@ -417,7 +418,7 @@ export const mathematicsLab: LabData = {
       level: "Intermediate",
       stage: "S2–S5",
       duration: "35 min",
-      simulationId: "probability",
+      simulationId: "statistics",
       summary:
         "Summarise data with measures of centre and spread, display distributions appropriately and interpret correlation responsibly.",
       objectives: [
@@ -952,5 +953,214 @@ export const mathematicsLab: LabData = {
         },
       ],
     },
-  ],
+    {
+      id: "vectors-matrices",
+      title: "Vectors and Matrices",
+      level: "Advanced",
+      stage: "S4–S6 & introductory university",
+      duration: "40 min",
+      simulationId: "vector-matrix",
+      summary:
+        "Represent quantities with magnitude and direction as vectors, describe transformations with matrices, and compute dot products, determinants and inverses accurately.",
+      objectives: [
+        "Represent 2D and 3D vectors in component form and compute magnitude and direction.",
+        "Add vectors, multiply by scalars and calculate dot and cross products.",
+        "Multiply matrices and interpret a matrix as a linear transformation.",
+        "Compute 2×2 determinants and inverses and use them to solve linear systems.",
+      ],
+      sections: [
+        {
+          heading: "Vectors as magnitude and direction",
+          body: "A scalar has magnitude only, such as mass or temperature. A vector has both magnitude and direction, such as displacement or force. In a coordinate system a vector is written as components: v = (x, y) in 2D or (x, y, z) in 3D. Its magnitude is the square root of the sum of squared components. Equality of vectors requires both magnitude and direction to match, so component form is ideal for algebra.",
+          formula: "v = (x, y); |v| = √(x² + y²); unit vector = v ÷ |v|",
+        },
+        {
+          heading: "Vector operations and the dot product",
+          body: "Vector addition combines components separately and corresponds to placing arrows tip-to-tail. Scalar multiplication changes length and may reverse direction. The dot product of a = (a₁, a₂) and b = (b₁, b₂) is a₁b₁ + a₂b₂ = |a||b|cos θ. It measures how much one vector points along another and is zero for perpendicular vectors. In 3D the cross product produces a vector perpendicular to both inputs.",
+          formula: "a · b = a₁b₁ + a₂b₂ = |a||b| cos θ",
+        },
+        {
+          heading: "Matrices and linear transformations",
+          body: "A matrix is a rectangular array of numbers. An m × n matrix has m rows and n columns; multiplication is defined only when the inner dimensions match. A 2 × 2 matrix can be viewed as a transformation that sends the unit basis vectors to its columns, scaling, rotating, reflecting or shearing the plane. The determinant gives the signed area scale factor: a negative determinant indicates a reflection and a zero determinant means the transformation collapses area and has no inverse.",
+          formula: "For A = [[a, b], [c, d]], det(A) = ad − bc; A⁻¹ = (1/det A)[[d, −b], [−c, a]]",
+        },
+        {
+          heading: "Solving systems and geometric applications",
+          body: "A system of linear equations can be written as AX = B. When det(A) ≠ 0, the unique solution is X = A⁻¹B. Geometrically, two equations in two unknowns describe two lines: intersecting lines give one solution, parallel distinct lines give none and coincident lines give infinitely many. Vectors and matrices are used throughout physics, computer graphics, data science and optimisation.",
+          formula: "AX = B  ⇒  X = A⁻¹B when det(A) ≠ 0",
+        },
+      ],
+      vocabulary: [
+        { term: "Vector", meaning: "A quantity with both magnitude and direction." },
+        { term: "Component", meaning: "The projection of a vector along a coordinate axis." },
+        { term: "Dot product", meaning: "A scalar product a·b = |a||b|cos θ, zero for perpendicular vectors." },
+        { term: "Matrix", meaning: "A rectangular array of numbers arranged in rows and columns." },
+        { term: "Determinant", meaning: "For a square matrix, a scalar encoding area/volume scaling and invertibility." },
+        { term: "Inverse matrix", meaning: "The matrix A⁻¹ satisfying A⁻¹A = AA⁻¹ = I when det(A) ≠ 0." },
+      ],
+      workedExamples: [
+        {
+          title: "Magnitude and direction of a vector",
+          problem: "Find the magnitude and direction of v = (3, 4) measured from the positive x-axis.",
+          steps: [
+            "Use |v| = √(x² + y²).",
+            "|v| = √(3² + 4²) = √(9 + 16) = √25 = 5.",
+            "The angle satisfies tan θ = y/x = 4/3, so θ = tan⁻¹(4/3) ≈ 53.1°.",
+          ],
+          answer: "Magnitude 5 units, direction approximately 53.1° above the positive x-axis.",
+        },
+        {
+          title: "Dot product and perpendicularity",
+          problem: "Given a = (2, −1) and b = (3, k), find k so that a and b are perpendicular.",
+          steps: [
+            "Perpendicular vectors have dot product zero.",
+            "a · b = 2(3) + (−1)(k) = 6 − k.",
+            "Set 6 − k = 0, giving k = 6.",
+          ],
+          answer: "k = 6, so b = (3, 6).",
+        },
+        {
+          title: "Solving a 2×2 system with an inverse",
+          problem: "Solve 2x + y = 5 and x − y = 1 using matrices.",
+          steps: [
+            "Write A = [[2, 1], [1, −1]] and B = [5, 1].",
+            "det(A) = (2)(−1) − (1)(1) = −3, which is non-zero so the inverse exists.",
+            "A⁻¹ = (1/−3)[[−1, −1], [−1, 2]] = [[1/3, 1/3], [1/3, −2/3]].",
+            "X = A⁻¹B = [(5/3 + 1/3), (5/3 − 2/3)] = [2, 1].",
+            "Check: 2(2) + 1 = 5 and 2 − 1 = 1.",
+          ],
+          answer: "x = 2, y = 1.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "Compute the dot product of u = (1, 2, −1) and w = (3, 0, 2) and state whether they are perpendicular.",
+          hint: "Multiply matching components and add the three products.",
+          solution: "u · w = (1)(3) + (2)(0) + (−1)(2) = 3 + 0 − 2 = 1. Since the dot product is not zero, the vectors are not perpendicular.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-vec-1",
+          question: "What is the magnitude of the vector (6, 8)?",
+          options: ["10", "14", "48", "√14"],
+          answer: 0,
+          explanation: "|v| = √(6² + 8²) = √(36 + 64) = √100 = 10.",
+        },
+        {
+          id: "math-vec-2",
+          question: "A 2×2 matrix A has det(A) = 0. What does this imply about the linear transformation?",
+          options: [
+            "It has a unique inverse",
+            "It collapses area and is not invertible",
+            "It is always a rotation of 90°",
+            "It doubles every area",
+          ],
+          answer: 1,
+          explanation: "A zero determinant means the columns are linearly dependent, so area is collapsed and no inverse exists.",
+        },
+      ],
+    },
+    {
+      id: "sequences-series",
+      title: "Sequences and Series",
+      level: "Intermediate",
+      stage: "S4–S6",
+      duration: "35 min",
+      simulationId: "sequences",
+      summary:
+        "Recognise arithmetic and geometric patterns, use recurrence and closed forms, and sum finite and infinite series with clear convergence conditions.",
+      objectives: [
+        "Distinguish arithmetic and geometric sequences and find their nth terms.",
+        "Use sigma notation and sum arithmetic and geometric series.",
+        "Determine when an infinite geometric series converges and calculate its sum.",
+        "Apply sequences and series to growth, finance and science models.",
+      ],
+      sections: [
+        {
+          heading: "Patterns, sequences and notation",
+          body: "A sequence is an ordered list of numbers, often defined by a formula for the nth term uₙ or by a recurrence such as uₙ₊₁ = f(uₙ). A series is the sum of the terms of a sequence. Sigma notation compactly writes sums: Σ from k=1 to n of uₖ. Always state the starting index, because changing it changes the sum.",
+          formula: "Σₖ₌₁ⁿ uₖ = u₁ + u₂ + … + uₙ",
+        },
+        {
+          heading: "Arithmetic sequences and series",
+          body: "An arithmetic sequence has a constant common difference d, so uₙ = a + (n − 1)d where a is the first term. Its graph is a straight line because terms change by a fixed amount each step. The sum of the first n terms is n/2 times the sum of the first and last terms, or n/2[2a + (n − 1)d].",
+          formula: "uₙ = a + (n − 1)d; Sₙ = n/2 [2a + (n − 1)d]",
+        },
+        {
+          heading: "Geometric sequences and series",
+          body: "A geometric sequence has a constant ratio r, so uₙ = a·rⁿ⁻¹. Population growth, compound interest and radioactive decay are geometric models. The sum of the first n terms is Sₙ = a(1 − rⁿ)/(1 − r) for r ≠ 1. When |r| < 1, the infinite sum converges to S∞ = a/(1 − r); when |r| ≥ 1, the terms do not tend to zero and the infinite series diverges.",
+          formula: "uₙ = a rⁿ⁻¹; S∞ = a/(1 − r) for |r| < 1",
+        },
+        {
+          heading: "Modelling and checking",
+          body: "Before applying a formula, identify whether the pattern is arithmetic, geometric or neither. Check the first few terms by hand and consider the domain: sequence indices are positive whole numbers. In applied problems, state what n represents and whether a discrete or continuous model is appropriate; for example, annual compound interest uses r = 1 + rate/100.",
+        },
+      ],
+      vocabulary: [
+        { term: "Sequence", meaning: "An ordered list of terms, often indexed by positive integers." },
+        { term: "Series", meaning: "The sum of the terms of a sequence." },
+        { term: "Common difference", meaning: "The constant difference between consecutive terms of an arithmetic sequence." },
+        { term: "Common ratio", meaning: "The constant multiplier between consecutive terms of a geometric sequence." },
+        { term: "Convergence", meaning: "A series converges when its partial sums approach a finite limit." },
+        { term: "Sigma notation", meaning: "Compact notation Σ for summing terms over an index range." },
+      ],
+      workedExamples: [
+        {
+          title: "Sum of an arithmetic series",
+          problem: "Find the 12th term and the sum of the first 12 terms of 7, 11, 15, …",
+          steps: [
+            "First term a = 7 and common difference d = 4.",
+            "u₁₂ = a + 11d = 7 + 11(4) = 51.",
+            "S₁₂ = 12/2 (7 + 51) = 6 × 58 = 348.",
+          ],
+          answer: "The 12th term is 51 and the sum of the first 12 terms is 348.",
+        },
+        {
+          title: "Infinite geometric series",
+          problem: "Find the sum to infinity of 18 + 6 + 2 + … and explain why it converges.",
+          steps: [
+            "The ratio r = 6/18 = 1/3, so |r| < 1 and the series converges.",
+            "Use S∞ = a/(1 − r) with a = 18.",
+            "S∞ = 18/(1 − 1/3) = 18/(2/3) = 27.",
+          ],
+          answer: "S∞ = 27.",
+        },
+        {
+          title: "Compound growth as a geometric sequence",
+          problem: "A town of 12,000 people grows by 3% each year. Find its population after 5 years.",
+          steps: [
+            "Each year multiplies by 1 + 3/100 = 1.03.",
+            "This is a geometric sequence with a = 12,000 and r = 1.03.",
+            "After 5 years: 12,000 × 1.03⁵.",
+            "1.03⁵ ≈ 1.159274, so population ≈ 13,911.",
+          ],
+          answer: "Approximately 13,911 people after 5 years.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "A geometric series has first term 8 and common ratio −1/2. Does the infinite series converge, and if so what is its sum?",
+          hint: "Check |r| < 1, then substitute into a/(1 − r).",
+          solution: "Here |−1/2| = 1/2 < 1, so it converges. S∞ = 8/(1 − (−1/2)) = 8/(3/2) = 16/3 ≈ 5.33.",
+        },
+      ],
+      quiz: [
+        {
+          id: "math-seq-1",
+          question: "What is the 10th term of the arithmetic sequence 4, 9, 14, …?",
+          options: ["49", "50", "54", "44"],
+          answer: 0,
+          explanation: "a = 4, d = 5, so u₁₀ = 4 + (10 − 1)5 = 4 + 45 = 49.",
+        },
+        {
+          id: "math-seq-2",
+          question: "For which common ratios does the infinite geometric series Σ a rⁿ converge?",
+          options: ["|r| > 1", "|r| = 1 only", "|r| < 1", "Every real r"],
+          answer: 2,
+          explanation: "The terms a rⁿ must tend to zero, which happens for geometric sequences exactly when |r| < 1.",
+        },
+      ],
+    },
+  ]),
 };

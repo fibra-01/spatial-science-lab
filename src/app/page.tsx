@@ -23,6 +23,7 @@ import ReactionLab from "@/components/labs/chemistry/ReactionLab";
 import ProjectileLab from "@/components/labs/physics/ProjectileLab";
 import ScienceTutor from "@/components/labs/ScienceTutor";
 import LearningHub from "@/components/LearningHub";
+import { curriculum } from "@/data/curriculum";
 
 const labs = [
   {
@@ -82,14 +83,14 @@ export default function Home() {
     <main className="min-h-screen bg-[#F7F5F0] text-[#242722]">
       <header className="sticky top-0 z-50 border-b border-[#e8e4da] bg-[#F7F5F0]/95 backdrop-blur-md">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#242722] text-[#d9c59a]">
               <Atom size={23} strokeWidth={1.7} />
             </span>
             <span className="text-sm font-bold tracking-[0.12em]">
               SPATIAL <span className="font-normal text-[#8c806b]">SCIENCE LAB</span>
             </span>
-          </a>
+          </Link>
 
           <div className="hidden items-center gap-7 text-sm font-medium text-[#66675f] lg:flex">
             <a href="#laboratories" className="transition hover:text-[#a58a55]">Laboratories</a>
@@ -97,6 +98,7 @@ export default function Home() {
             <a href="#biology" className="transition hover:text-[#a58a55]">Biology</a>
             <a href="#physics" className="transition hover:text-[#a58a55]">Physics</a>
             <Link href="/labs" className="transition hover:text-[#a58a55]">All labs</Link>
+            <Link href="/dashboard" className="transition hover:text-[#a58a55]">Dashboard</Link>
             <Link href="/tutor" className="transition hover:text-[#a58a55]">AI Tutor</Link>
             <a href="#about" className="transition hover:text-[#a58a55]">About</a>
           </div>
@@ -406,7 +408,7 @@ export default function Home() {
                 Ask questions. Get explanations, examples and quick quizzes.
               </h3>
               <p className="mt-3 text-sm leading-7 text-[#c9c7be]">
-                The study tutor searches all 44 curated lessons, cites the
+                The study tutor searches all {curriculum.length} curated lessons, cites the
                 lessons behind each answer, recommends safe virtual experiments
                 and stays on topic for follow-up questions.
               </p>
@@ -444,9 +446,10 @@ export default function Home() {
             </h2>
             <p className="mt-4 leading-7 text-[#77766f]">
               Ask a focused question and get a clear, step-by-step explanation
-              through the secure Science Tutor API. The OpenAI-backed tutor is
-              available when the server has an API key configured; the local
-              curriculum tutor at the link above works without one.
+              through the secure Science Tutor API. The local curriculum tutor
+              answers without an API key or internet connection; if a
+              server-side OpenAI key is configured, the route can optionally
+              use the external model instead.
             </p>
           </div>
 

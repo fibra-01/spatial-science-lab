@@ -28,6 +28,7 @@ export default function SiteFooter() {
             <Link href="/labs/mathematics" className="transition hover:text-white">Mathematics</Link>
             <Link href="/labs/ai" className="transition hover:text-white">AI Science</Link>
             <Link href="/tutor" className="transition hover:text-white">AI Tutor</Link>
+            <Link href="/dashboard" className="transition hover:text-white">Dashboard</Link>
             <Link href="/#learning-hub" className="transition hover:text-white">Learning Hub</Link>
             <Link href="/labs" className="transition hover:text-white">All labs</Link>
             <a href="#top" className="transition hover:text-white">Back to top</a>

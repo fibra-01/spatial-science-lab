@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   BookOpen,
@@ -32,6 +33,27 @@ import {
   RefreshCw,
 } from "lucide-react";
 import type { LabData, Lesson, QuizQuestion } from "@/data/labs/types";
+import { hasSimulation } from "@/data/labs/simulationCatalog";
+import {
+  parseLabHash,
+  VIRTUAL_TAB_ID,
+  virtualLabHash,
+} from "@/lib/lab-navigation";
+import {
+  computeLabSummary,
+  getLessonCompletion,
+  getQuestionDifficulty,
+  getRecentQuizAttempts,
+  getResumeTarget,
+} from "@/lib/progress";
+import {
+  markLessonComplete,
+  markLessonViewed,
+  resetProgressForLab,
+  saveQuestionResult,
+  saveQuizAttempt,
+  useProgress,
+} from "@/lib/progress-store";
 
 type ExtraTab = {
   id: string;
@@ -50,88 +72,69 @@ const labIcons: Record<string, LucideIcon> = {
 
 const levels = ["All levels", "Foundation", "Intermediate", "Advanced"] as const;
 
+export type VirtualLabRenderContext = {
+  selectedSimulationId: string | null;
+  onSimulationSelect: (simulationId: string) => void;
+};
+
+export type VirtualLabContent = ReactNode | ((context: VirtualLabRenderContext) => ReactNode);
+
 export default function LabWorkspace({
   lab,
   virtualLab,
   extraTabs = [],
 }: {
   lab: LabData;
-  virtualLab: ReactNode;
+  virtualLab: VirtualLabContent;
   extraTabs?: ExtraTab[];
 }) {
-  const progressKey = `ssl-lab-${lab.id}-lessons-v1`;
-  const quizKey = `ssl-lab-${lab.id}-quiz-best-v1`;
+  const progress = useProgress();
+  const completed = lab.lessons
+    .filter((lesson) => Boolean(getLessonCompletion(progress, lab.id, lesson.id)))
+    .map((lesson) => lesson.id);
+  const quizBest = progress.bestScores[lab.id] ?? null;
+  const labSummary = computeLabSummary(progress, lab.id, lab.lessons);
+  const recentAttempts = getRecentQuizAttempts(progress, lab.id, 6);
+  const resumeTarget = getResumeTarget(progress);
 
-  const [ready, setReady] = useState(false);
   const [activeTab, setActiveTab] = useState("lessons");
   const [activeLessonId, setActiveLessonId] = useState(lab.lessons[0]?.id ?? "");
-  const [completed, setCompleted] = useState<string[]>([]);
-  const [quizBest, setQuizBest] = useState<number | null>(null);
+  const [selectedSimulationId, setSelectedSimulationId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState("All levels");
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(progressKey);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setCompleted(
-            parsed.filter(
-              (id): id is string =>
-                typeof id === "string" && lab.lessons.some((lesson) => lesson.id === id)
-            )
-          );
+    const applyHash = () => {
+      const parsed = parseLabHash(window.location.hash, {
+        labId: lab.id,
+        lessonIds: lab.lessons.map((lesson) => lesson.id),
+        extraTabIds: extraTabs.map((tab) => tab.id),
+      });
+      if (parsed.type === "empty") {
+        setActiveTab("lessons");
+        setSelectedSimulationId(null);
+      } else if (parsed.type === "lesson") {
+        setActiveLessonId(parsed.lessonId);
+        setActiveTab("lessons");
+        markLessonViewed(lab.id, parsed.lessonId);
+      } else if (parsed.type === "tab") {
+        setActiveTab(parsed.tabId);
+        if (parsed.tabId === VIRTUAL_TAB_ID) {
+          setSelectedSimulationId(parsed.simulationId ?? null);
         }
       }
-      const savedQuiz = window.localStorage.getItem(quizKey);
-      if (savedQuiz) {
-        const parsed = Number(savedQuiz);
-        if (Number.isFinite(parsed)) setQuizBest(parsed);
-      }
-    } catch {
-      // Progress remains usable even if storage is blocked.
-    }
-
-    const applyHash = () => {
-      const hash = decodeURIComponent(window.location.hash.replace("#", ""));
-      if (!hash) return;
-      if (lab.lessons.some((lesson) => lesson.id === hash)) {
-        setActiveLessonId(hash);
-        setActiveTab("lessons");
-      } else if (
-        ["lessons", "virtual", "quiz", "progress"].includes(hash) ||
-        extraTabs.some((tab) => tab.id === hash)
-      ) {
-        setActiveTab(hash);
-      }
     };
-    applyHash();
-    setReady(true);
+    const timer = window.setTimeout(applyHash, 0);
     window.addEventListener("hashchange", applyHash);
-    return () => window.removeEventListener("hashchange", applyHash);
+    window.addEventListener("popstate", applyHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", applyHash);
+      window.removeEventListener("popstate", applyHash);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    if (!ready) return;
-    try {
-      window.localStorage.setItem(progressKey, JSON.stringify(completed));
-    } catch {
-      // Ignore storage failures.
-    }
-  }, [completed, ready, progressKey]);
-
-  useEffect(() => {
-    if (!ready) return;
-    try {
-      if (quizBest === null) window.localStorage.removeItem(quizKey);
-      else window.localStorage.setItem(quizKey, String(quizBest));
-    } catch {
-      // Ignore storage failures.
-    }
-  }, [quizBest, ready, quizKey]);
 
   const filteredLessons = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -154,22 +157,62 @@ export default function LabWorkspace({
     : 0;
   const HeroIcon = labIcons[lab.id] ?? FlaskConical;
 
+  function updateHash(hash: string, mode: "push" | "replace" = "push") {
+    if (typeof window === "undefined") return;
+    const normalized = hash.startsWith("#") ? hash : `#${hash}`;
+    if (window.location.hash === normalized) return;
+    const nextUrl = `${window.location.pathname}${window.location.search}${normalized}`;
+    if (mode === "replace") {
+      window.history.replaceState(null, "", nextUrl);
+    } else {
+      window.history.pushState(null, "", nextUrl);
+    }
+  }
+
+  function scrollToTabs() {
+    window.setTimeout(() => {
+      document.getElementById("lab-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 30);
+  }
+
   function openLesson(id: string) {
     setActiveLessonId(id);
     setActiveTab("lessons");
     setRevealed({});
+    markLessonViewed(lab.id, id);
+    updateHash(`#${id}`, "replace");
     window.setTimeout(() => {
       document.getElementById("lesson-content")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 30);
   }
 
+  function openVirtualLab(simulationId?: string) {
+    const validSimulationId =
+      simulationId && hasSimulation(lab.id, simulationId) ? simulationId : null;
+    setSelectedSimulationId(validSimulationId);
+    setActiveTab(VIRTUAL_TAB_ID);
+    updateHash(virtualLabHash(validSimulationId), "push");
+    scrollToTabs();
+  }
+
+  function selectSimulation(simulationId: string) {
+    if (!hasSimulation(lab.id, simulationId)) return;
+    setSelectedSimulationId(simulationId);
+    if (activeTab === VIRTUAL_TAB_ID) {
+      updateHash(virtualLabHash(simulationId), "replace");
+    }
+  }
+
   function toggleComplete(id: string) {
-    setCompleted((old) => (old.includes(id) ? old.filter((item) => item !== id) : [...old, id]));
+    markLessonComplete(lab.id, id, !completed.includes(id));
   }
 
   function resetProgress() {
-    setCompleted([]);
-    setQuizBest(null);
+    resetProgressForLab(
+      lab.id,
+      lab.lessons.map((lesson) => lesson.id),
+      lab.lessons.flatMap((lesson) => lesson.quiz.map((question) => question.id)),
+    );
   }
 
   function stepLesson(direction: number) {
@@ -185,9 +228,12 @@ export default function LabWorkspace({
 
   function openTab(id: string) {
     setActiveTab(id);
-    window.setTimeout(() => {
-      document.getElementById("lab-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 30);
+    const targetHash =
+      id === VIRTUAL_TAB_ID
+        ? virtualLabHash(selectedSimulationId)
+        : `#${encodeURIComponent(id)}`;
+    updateHash(targetHash, "push");
+    scrollToTabs();
   }
 
   const tabs: { id: string; label: string; icon: LucideIcon }[] = [
@@ -259,7 +305,7 @@ export default function LabWorkspace({
           <div className="w-full shrink-0 rounded-2xl border border-[#e9e4d9] bg-white/85 p-5 shadow-sm backdrop-blur lg:w-64">
             <div className="flex items-center justify-between text-sm">
               <span className="text-[#77766f]">Course progress</span>
-              <strong style={{ color: lab.accentDeep }}>{ready ? `${percent}%` : "…"}</strong>
+              <strong style={{ color: lab.accentDeep }}>{percent}%</strong>
             </div>
             <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#eeeae2]">
               <div
@@ -456,7 +502,7 @@ export default function LabWorkspace({
                   </div>
                   <button
                     type="button"
-                    onClick={() => openTab("virtual")}
+                    onClick={() => openVirtualLab(activeLesson.simulationId)}
                     className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
                     style={{ backgroundColor: lab.accentDeep }}
                   >
@@ -591,7 +637,13 @@ export default function LabWorkspace({
                 </div>
               </div>
 
-              <LessonQuizBlock lesson={activeLesson} accent={lab.accent} accentSoft={lab.accentSoft} accentDeep={lab.accentDeep} />
+              <LessonQuizBlock
+                labId={lab.id}
+                lesson={activeLesson}
+                accent={lab.accent}
+                accentSoft={lab.accentSoft}
+                accentDeep={lab.accentDeep}
+              />
 
               <div className="mt-8 space-y-3 rounded-2xl border border-[#e6e0d3] bg-[#f7f4ee] p-5">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8b754d]">
@@ -643,15 +695,20 @@ export default function LabWorkspace({
       )}
 
       {/* Virtual lab */}
-      {activeTab === "virtual" && <div>{virtualLab}</div>}
+      {activeTab === VIRTUAL_TAB_ID && (
+        <div>
+          {typeof virtualLab === "function"
+            ? virtualLab({
+                selectedSimulationId,
+                onSimulationSelect: selectSimulation,
+              })
+            : virtualLab}
+        </div>
+      )}
 
       {/* Quiz arena */}
       {activeTab === "quiz" && (
-        <QuizArena
-          lab={lab}
-          best={quizBest}
-          onBest={(score) => setQuizBest((old) => (old === null ? score : Math.max(old, score)))}
-        />
+        <QuizArena lab={lab} best={quizBest} />
       )}
 
       {/* Progress */}
@@ -679,7 +736,7 @@ export default function LabWorkspace({
               </button>
             </div>
 
-            <div className="mt-7 grid gap-4 sm:grid-cols-3">
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-2xl border border-[#ece7dc] bg-[#fbfaf7] p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8d8a81]">Lessons completed</p>
                 <p className="mt-2 text-4xl font-semibold tabular-nums" style={{ color: lab.accentDeep }}>
@@ -701,7 +758,7 @@ export default function LabWorkspace({
                 <p className="mt-2 text-xs leading-5 text-[#77766f]">
                   {quizBest === null
                     ? "Try the Quiz Arena to set your first score."
-                    : "Your highest recorded score so far."}
+                    : `${labSummary.quizAttempts} recorded ${labSummary.quizAttempts === 1 ? "attempt" : "attempts"} · average ${labSummary.averageQuizPercent ?? "—"}%`}
                 </p>
               </div>
               <div className="rounded-2xl border border-[#ece7dc] bg-[#fbfaf7] p-5">
@@ -721,7 +778,122 @@ export default function LabWorkspace({
                   Complete lessons to unlock badges as you go.
                 </p>
               </div>
+              <div className="rounded-2xl border border-[#ece7dc] bg-[#fbfaf7] p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8d8a81]">Resume learning</p>
+                {resumeTarget ? (
+                  resumeTarget.labId === lab.id && lab.lessons.some((lesson) => lesson.id === resumeTarget.lessonId) ? (
+                    <button
+                      type="button"
+                      onClick={() => openLesson(resumeTarget.lessonId)}
+                      className="mt-2 inline-flex items-center gap-2 text-sm font-semibold"
+                      style={{ color: lab.accentDeep }}
+                    >
+                      <Play size={15} />
+                      {lab.lessons.find((lesson) => lesson.id === resumeTarget.lessonId)?.title}
+                    </button>
+                  ) : (
+                    <Link
+                      href={`/labs/${resumeTarget.labId}#${resumeTarget.lessonId}`}
+                      className="mt-2 inline-flex items-center gap-2 text-sm font-semibold"
+                      style={{ color: lab.accentDeep }}
+                    >
+                      <Play size={15} /> Continue in {resumeTarget.labId}
+                    </Link>
+                  )
+                ) : (
+                  <p className="mt-2 text-xs leading-5 text-[#77766f]">
+                    Open a lesson to set a resume point. Your progress is saved in this browser.
+                  </p>
+                )}
+              </div>
             </div>
+          </div>
+
+          <div className="rounded-3xl border border-[#e8e2d7] bg-white p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-lg font-semibold text-[#2b2e29]">Topic mastery</h3>
+                <p className="mt-1 text-xs leading-5 text-[#77766f]">
+                  Mastery combines lesson completion (40%) with your recorded quiz accuracy (60%). No activity is shown as “Not started” rather than estimated.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              {labSummary.topics.map((topic) => (
+                <button
+                  key={topic.lessonId}
+                  type="button"
+                  onClick={() => openLesson(topic.lessonId)}
+                  className="rounded-2xl border border-[#eee9df] bg-[#fcfbf8] p-4 text-left transition hover:border-[#cbbd9f]"
+                >
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-medium text-[#30332d]">{topic.title}</span>
+                    <span className="shrink-0 text-xs font-semibold" style={{ color: lab.accentDeep }}>
+                      {topic.mastery}% · {topic.label}
+                    </span>
+                  </span>
+                  <span className="mt-2 block h-2 overflow-hidden rounded-full bg-[#eeeae2]">
+                    <span
+                      className="block h-full rounded-full transition-all"
+                      style={{ width: `${topic.mastery}%`, backgroundColor: lab.accent }}
+                    />
+                  </span>
+                  <span className="mt-2 block text-[11px] text-[#8a887f]">
+                    {topic.attempts > 0
+                      ? `${topic.attempts} quiz ${topic.attempts === 1 ? "attempt" : "attempts"} · ${Math.round((topic.accuracy ?? 0) * 100)}% accuracy`
+                      : topic.completed
+                        ? "Lesson completed; no quiz evidence yet"
+                        : "Not started"}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-[#e8e2d7] bg-white p-6 sm:p-8">
+            <h3 className="text-lg font-semibold text-[#2b2e29]">Recent quiz history</h3>
+            {recentAttempts.length === 0 ? (
+              <p className="mt-3 rounded-2xl border border-dashed border-[#ddd5c7] p-5 text-sm leading-6 text-[#77766f]">
+                No quiz attempts have been recorded for this laboratory yet. Complete a lesson knowledge check or start the Quiz Arena; scores are recorded only after you check answers.
+              </p>
+            ) : (
+              <div className="mt-4 overflow-x-auto rounded-2xl border border-[#eee9df]">
+                <table className="w-full min-w-[520px] text-left text-sm">
+                  <thead className="bg-[#fbfaf7] text-xs uppercase tracking-wider text-[#8d8a81]">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">When</th>
+                      <th className="px-4 py-3 font-semibold">Mode</th>
+                      <th className="px-4 py-3 font-semibold">Score</th>
+                      <th className="px-4 py-3 font-semibold">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {recentAttempts.map((attempt) => (
+                      <tr key={attempt.id} className="border-t border-[#f0ece4]">
+                        <td className="px-4 py-3 text-xs text-[#6f7068]">
+                          {new Date(attempt.completedAt).toLocaleString()}
+                        </td>
+                        <td className="px-4 py-3 text-xs text-[#55564f]">
+                          {attempt.mode === "arena"
+                            ? "Quiz Arena"
+                            : attempt.lessonId
+                              ? `Lesson: ${lab.lessons.find((lesson) => lesson.id === attempt.lessonId)?.title ?? attempt.lessonId}`
+                              : "Lesson quiz"}
+                        </td>
+                        <td className="px-4 py-3 font-semibold text-[#33352f]">
+                          {attempt.score}/{attempt.total} ({attempt.percent}%)
+                        </td>
+                        <td className="px-4 py-3 text-xs text-[#77766f]">
+                          {attempt.answers.filter((answer) => !answer.correct).length === 0
+                            ? "All checked answers correct"
+                            : `${attempt.answers.filter((answer) => !answer.correct).length} to review`}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
 
           <div className="rounded-3xl border border-[#e8e2d7] bg-white p-6 sm:p-8">
@@ -769,11 +941,13 @@ export default function LabWorkspace({
 }
 
 function LessonQuizBlock({
+  labId,
   lesson,
   accent,
   accentSoft,
   accentDeep,
 }: {
+  labId: string;
   lesson: Lesson;
   accent: string;
   accentSoft: string;
@@ -781,6 +955,49 @@ function LessonQuizBlock({
 }) {
   const [selected, setSelected] = useState<Record<string, number | null>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [attemptRecorded, setAttemptRecorded] = useState(false);
+
+  function checkQuestion(question: QuizQuestion, choice: number | null) {
+    if (choice === null) return;
+    const correct = choice === question.answer;
+    const difficulty = getQuestionDifficulty(question, lesson.level);
+    saveQuestionResult({
+      labId,
+      lessonId: lesson.id,
+      questionId: question.id,
+      chosen: choice,
+      correct,
+      difficulty,
+    });
+    const nextChecked = { ...checked, [question.id]: true };
+    setChecked(nextChecked);
+    if (!attemptRecorded && lesson.quiz.every((item) => nextChecked[item.id])) {
+      setAttemptRecorded(true);
+      const answers = lesson.quiz.map((item) => {
+        const chosen = selected[item.id];
+        const chosenIndex = typeof chosen === "number" ? chosen : item.answer;
+        return {
+          questionId: item.id,
+          lessonId: lesson.id,
+          chosen: chosenIndex,
+          correct: chosenIndex === item.answer,
+          difficulty: getQuestionDifficulty(item, lesson.level),
+        };
+      });
+      saveQuizAttempt(
+        {
+          labId,
+          mode: "lesson",
+          lessonId: lesson.id,
+          score: answers.filter((answer) => answer.correct).length,
+          total: lesson.quiz.length,
+          completedAt: new Date().toISOString(),
+          answers,
+        },
+        { updateQuestionStats: false },
+      );
+    }
+  }
 
   return (
     <div className="mt-9 rounded-2xl border border-[#e8e2d7] bg-white p-5 sm:p-6">
@@ -796,6 +1013,7 @@ function LessonQuizBlock({
           onClick={() => {
             setSelected({});
             setChecked({});
+            setAttemptRecorded(false);
           }}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8b7043]"
         >
@@ -809,9 +1027,14 @@ function LessonQuizBlock({
           const isChecked = Boolean(checked[question.id]);
           return (
             <div key={question.id} className="rounded-2xl border border-[#eee9df] bg-[#fcfbf8] p-4 sm:p-5">
-              <p className="text-sm font-semibold leading-6 text-[#30332d]">
-                {qIndex + 1}. {question.question}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-semibold leading-6 text-[#30332d]">
+                  {qIndex + 1}. {question.question}
+                </p>
+                <span className="rounded-full bg-[#f1ede4] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#7d745f]">
+                  {getQuestionDifficulty(question, lesson.level)}
+                </span>
+              </div>
               <div className="mt-3 grid gap-2">
                 {question.options.map((option, index) => {
                   const right = isChecked && index === question.answer;
@@ -846,7 +1069,7 @@ function LessonQuizBlock({
                 <button
                   type="button"
                   disabled={choice === null}
-                  onClick={() => setChecked((old) => ({ ...old, [question.id]: true }))}
+                  onClick={() => checkQuestion(question, choice)}
                   className="mt-3 rounded-lg px-4 py-2.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
                   style={{ backgroundColor: accentDeep }}
                 >
@@ -863,6 +1086,7 @@ function LessonQuizBlock({
                     onClick={() => {
                       setChecked((old) => ({ ...old, [question.id]: false }));
                       setSelected((old) => ({ ...old, [question.id]: null }));
+                      setAttemptRecorded(false);
                     }}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold"
                     style={{ color: accent }}
@@ -884,17 +1108,13 @@ function LessonQuizBlock({
   );
 }
 
-type BankQuestion = QuizQuestion & { lessonTitle: string; lessonId: string };
+type BankQuestion = QuizQuestion & {
+  lessonTitle: string;
+  lessonId: string;
+  difficulty: ReturnType<typeof getQuestionDifficulty>;
+};
 
-function QuizArena({
-  lab,
-  best,
-  onBest,
-}: {
-  lab: LabData;
-  best: number | null;
-  onBest: (score: number) => void;
-}) {
+function QuizArena({ lab, best }: { lab: LabData; best: number | null }) {
   const bank = useMemo<BankQuestion[]>(
     () =>
       lab.lessons.flatMap((lesson) =>
@@ -902,6 +1122,7 @@ function QuizArena({
           ...question,
           lessonTitle: lesson.title,
           lessonId: lesson.id,
+          difficulty: getQuestionDifficulty(question, lesson.level),
         }))
       ),
     [lab.lessons]
@@ -941,8 +1162,21 @@ function QuizArena({
       setChoice(null);
       setChecked(false);
     } else {
-      const finalPercent = Math.round((score / questions.length) * 100);
-      onBest(finalPercent);
+      const answers = review.map((item) => ({
+        questionId: item.question.id,
+        lessonId: item.question.lessonId,
+        chosen: item.chosen,
+        correct: item.correct,
+        difficulty: item.question.difficulty,
+      }));
+      saveQuizAttempt({
+        labId: lab.id,
+        mode: "arena",
+        score,
+        total: questions.length,
+        completedAt: new Date().toISOString(),
+        answers,
+      });
       setPhase("done");
     }
   }
@@ -993,7 +1227,7 @@ function QuizArena({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: lab.accent }}>
-              {question.lessonTitle}
+              {question.lessonTitle} · {question.difficulty}
             </p>
             <p className="mt-1 text-sm text-[#77766f]">
               Question {current + 1} of {questions.length}
@@ -1103,7 +1337,7 @@ function QuizArena({
             }`}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8d8a81]">
-              {item.question.lessonTitle}
+              {item.question.lessonTitle} · {item.question.difficulty}
             </p>
             <p className="mt-1.5 text-sm font-medium text-[#30332d]">{item.question.question}</p>
             <p className="mt-2 text-sm leading-6 text-[#62635c]">

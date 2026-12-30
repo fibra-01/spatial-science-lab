@@ -1,4 +1,5 @@
 import type { LabData } from "./types";
+import { enrichLessons } from "./enrichment";
 
 export const chemistryLab: LabData = {
   id: "chemistry",
@@ -12,7 +13,7 @@ export const chemistryLab: LabData = {
   accentSoft: "#f7f1e6",
   accentDeep: "#6f5a35",
   stageInfo: "Rwanda S1–S6 · Advanced high-school & introductory university",
-  lessons: [
+  lessons: enrichLessons([
     {
       id: "atomic-structure",
       title: "Atomic Structure and the Mole",
@@ -124,7 +125,7 @@ export const chemistryLab: LabData = {
       level: "Foundation",
       stage: "S1–S4",
       duration: "35 min",
-      simulationId: "atom-builder",
+      simulationId: "periodic-table",
       summary:
         "Learn how the periodic table is organised and how trends in atomic radius, ionisation energy and reactivity follow from electron structure.",
       objectives: [
@@ -315,7 +316,7 @@ export const chemistryLab: LabData = {
       level: "Intermediate",
       stage: "S2–S6",
       duration: "40 min",
-      simulationId: "mole-bench",
+      simulationId: "equation-balancer",
       summary:
         "Balance chemical equations and use mole ratios to calculate reacting masses, limiting reagents and percentage yield.",
       objectives: [
@@ -841,5 +842,5 @@ export const chemistryLab: LabData = {
         },
       ],
     },
-  ],
+  ]),
 };

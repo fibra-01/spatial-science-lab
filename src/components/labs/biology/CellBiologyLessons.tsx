@@ -339,20 +339,23 @@ export default function CellBiologyLessons() {
   const [answerSubmitted, setAnswerSubmitted] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("spatial-science-cell-biology-progress");
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setCompleted(parsed.filter((id): id is string =>
-            typeof id === "string" && lessons.some((lesson) => lesson.id === id)
-          ));
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = window.localStorage.getItem("spatial-science-cell-biology-progress");
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setCompleted(parsed.filter((id): id is string =>
+              typeof id === "string" && lessons.some((lesson) => lesson.id === id)
+            ));
+          }
         }
+      } catch {
+        // Ignore unavailable or invalid saved progress.
       }
-    } catch {
-      // Ignore unavailable or invalid saved progress.
-    }
-    setProgressLoaded(true);
+      setProgressLoaded(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -367,10 +370,11 @@ export default function CellBiologyLessons() {
     }
   }, [completed, progressLoaded]);
 
-  useEffect(() => {
+  function selectLesson(id: string) {
+    setActiveId(id);
     setSelectedAnswer(null);
     setAnswerSubmitted(false);
-  }, [activeId]);
+  }
 
   const activeLesson =
     lessons.find((lesson) => lesson.id === activeId) ?? lessons[0];
@@ -428,7 +432,7 @@ export default function CellBiologyLessons() {
           {lessons.map((lesson) => (
             <button
               key={lesson.id}
-              onClick={() => setActiveId(lesson.id)}
+              onClick={() => selectLesson(lesson.id)}
               className={`w-full rounded-xl border p-4 text-left transition ${
                 activeId === lesson.id
                   ? "border-emerald-400 bg-emerald-400/10"

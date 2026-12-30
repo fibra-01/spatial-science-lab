@@ -1,18 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   BrainCircuit,
   Network,
   MessageSquareText,
   Scale,
   Scan,
-  Play,
   RotateCcw,
   Sparkles,
+  type LucideIcon,
 } from "lucide-react";
-import SimulationWorkbench, { type SimulationItem } from "../SimulationWorkbench";
+import { SIMULATION_CATALOG } from "@/data/labs/simulationCatalog";
+import SimulationWorkbench, {
+  type SimulationItem,
+  type SimulationSelectionProps,
+} from "../SimulationWorkbench";
 import { Control, FormulaBox, MeterBar, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import {
+  DatasetLab,
+  ExperimentsLab,
+  MlPlaygroundLab,
+} from "./AiExtraLabs";
 
 const accent = "#4f7c78";
 
@@ -348,6 +357,8 @@ function PerceptronTrainer() {
 
 type BigramCandidate = { token: string; logit: number };
 
+const NO_CANDIDATES: BigramCandidate[] = [];
+
 const BIGRAM_TABLE: Record<string, BigramCandidate[]> = {
   the: [
     { token: "cat", logit: 2.1 },
@@ -499,8 +510,10 @@ function LanguageModelLab() {
   const baseTokens = useMemo(() => tokenise(prompt.text), [prompt]);
   const allTokens = [...baseTokens, ...generated];
   const contextWord = (allTokens[allTokens.length - 1] ?? "").toLowerCase().replace(/[^a-z']/g, "");
-  const candidates = BIGRAM_TABLE[contextWord] ?? [];
-  const distribution = useMemo(() => softmax(candidates, temperature), [candidates, temperature]);
+  const distribution = softmax(
+    BIGRAM_TABLE[contextWord] ?? NO_CANDIDATES,
+    temperature,
+  );
   const topCandidate = distribution.length > 0 ? [...distribution].sort((x, y) => y.probability - x.probability)[0] : null;
 
   function changePrompt(id: string) {
@@ -831,24 +844,37 @@ const KERNELS: Record<KernelId, { label: string; values: number[][] }> = {
   sharpen: { label: "Sharpen", values: [[0, -1, 0], [-1, 5, -1], [0, -1, 0]] },
 };
 
+const GRID_INDICES = [0, 1, 2, 3, 4, 5, 6];
+
 const PATTERNS: Record<PatternId, { label: string; build: () => number[][] }> = {
   vertical: {
     label: "Vertical edge",
-    build: () => Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 }, (_, c) => (c < 3 ? 0.15 : 0.85))),
+    build: () =>
+      GRID_INDICES.map(() =>
+        GRID_INDICES.map((c) => (c < 3 ? 0.15 : 0.85)),
+      ),
   },
   horizontal: {
     label: "Horizontal edge",
-    build: () => Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 }, (_, c) => (r < 3 ? 0.15 : 0.85))),
+    build: () =>
+      GRID_INDICES.map((r) =>
+        GRID_INDICES.map(() => (r < 3 ? 0.15 : 0.85)),
+      ),
   },
   diagonal: {
     label: "Diagonal boundary",
-    build: () => Array.from({ length: 7 }, (_, r) => Array.from({ length: 7 }, (_, c) => (c > r + 0.5 ? 0.85 : 0.15))),
+    build: () =>
+      GRID_INDICES.map((r) =>
+        GRID_INDICES.map((c) => (c > r + 0.5 ? 0.85 : 0.15)),
+      ),
   },
   blob: {
     label: "Bright blob",
     build: () =>
-      Array.from({ length: 7 }, (_, r) =>
-        Array.from({ length: 7 }, (_, c) => Math.exp(-((r - 3) ** 2 + (c - 3) ** 2) / 3.2))
+      GRID_INDICES.map((r) =>
+        GRID_INDICES.map((c) =>
+          Math.exp(-((r - 3) ** 2 + (c - 3) ** 2) / 3.2),
+        ),
       ),
   },
 };
@@ -1025,44 +1051,37 @@ function ConvolutionLab() {
   );
 }
 
-export default function AiSimulations() {
-  const items: SimulationItem[] = [
-    {
-      id: "neuron",
-      label: "Neuron explorer",
-      blurb: "Weights, bias and activation functions.",
-      icon: BrainCircuit,
-      element: <NeuronLab />,
-    },
-    {
-      id: "classifier",
-      label: "Perceptron trainer",
-      blurb: "Train a linear classifier step by step.",
-      icon: Network,
-      element: <PerceptronTrainer />,
-    },
-    {
-      id: "nlp",
-      label: "Next-token lab",
-      blurb: "Tokenisation, softmax and temperature.",
-      icon: MessageSquareText,
-      element: <LanguageModelLab />,
-    },
-    {
-      id: "fairness",
-      label: "Fairness evaluator",
-      blurb: "Confusion matrix and group metrics.",
-      icon: Scale,
-      element: <FairnessLab />,
-    },
-    {
-      id: "vision",
-      label: "Convolution lab",
-      blurb: "Filters, edges and feature maps.",
-      icon: Scan,
-      element: <ConvolutionLab />,
-    },
-  ];
+type AiSimulationId = (typeof SIMULATION_CATALOG)["ai"][number]["id"];
 
-  return <SimulationWorkbench items={items} accent={accent} />;
+const SIMULATION_CONTENT: Record<
+  AiSimulationId,
+  { icon: LucideIcon; element: ReactNode }
+> = {
+  neuron: { icon: BrainCircuit, element: <NeuronLab /> },
+  classifier: { icon: Network, element: <PerceptronTrainer /> },
+  nlp: { icon: MessageSquareText, element: <LanguageModelLab /> },
+  fairness: { icon: Scale, element: <FairnessLab /> },
+  vision: { icon: Scan, element: <ConvolutionLab /> },
+  dataset: { icon: Network, element: <DatasetLab /> },
+  "ml-playground": { icon: Sparkles, element: <MlPlaygroundLab /> },
+  experiments: { icon: Scale, element: <ExperimentsLab /> },
+};
+
+export default function AiSimulations({
+  selectedSimulationId,
+  onSimulationSelect,
+}: SimulationSelectionProps) {
+  const items: SimulationItem[] = SIMULATION_CATALOG.ai.map((simulation) => ({
+    ...simulation,
+    ...SIMULATION_CONTENT[simulation.id],
+  }));
+
+  return (
+    <SimulationWorkbench
+      items={items}
+      accent={accent}
+      activeId={selectedSimulationId}
+      onActiveChange={onSimulationSelect}
+    />
+  );
 }

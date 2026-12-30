@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Preserved user backup snapshots, kept on disk but not part of the app:
+    "**/*.before-*",
+    "**/*.backup.*",
+    "**/*.bak",
   ]),
 ]);
 

@@ -4,6 +4,9 @@ import { chemistryLab } from "@/data/labs/chemistry";
 import { mathematicsLab } from "@/data/labs/mathematics";
 import { physicsLab } from "@/data/labs/physics";
 import type { LabData, Lesson } from "@/data/labs/types";
+import { balanceEquation } from "@/lib/chemistry/balance";
+import { parseFormula } from "@/lib/chemistry/formula";
+import { strongAcidPH, strongBasePH } from "@/lib/chemistry/ph";
 
 export type TutorSource = {
   labId: LabData["id"];
@@ -85,10 +88,19 @@ const SIMULATION_LABELS: Record<string, string> = {
   photosynthesis: "Photosynthesis limiting-factors lab",
   punnett: "Punnett square genetics lab",
   selection: "Natural selection allele-frequency lab",
+  "cell-division": "Mitosis and meiosis stage explorer",
+  dna: "DNA transcription and translation lab",
+  "body-explorer": "Human body organ-system explorer",
+  ecosystem: "Ecosystem energy pyramid",
   "atom-builder": "Atom builder",
+  "periodic-table": "Periodic table explorer",
   "molecule-gallery": "3D molecular shapes gallery",
+  "reaction-library": "Balanced reaction library",
+  "formula-lab": "Formula, molar mass and composition lab",
+  "equation-balancer": "Molecular and ionic equation balancer",
   "mole-bench": "Stoichiometry bench",
   "ph-lab": "pH and titration lab",
+  "reaction-energy": "Reaction energy and enthalpy explorer",
   equilibrium: "Rates and equilibrium (Haber process)",
   carbon: "Everyday carbon footprint explorer",
   projectile: "Projectile motion lab",
@@ -97,24 +109,92 @@ const SIMULATION_LABELS: Record<string, string> = {
   optics: "Refraction and Snell's law bench",
   thermal: "Specific heat capacity lab",
   magnet: "Magnetism and motor effect lab",
+  forces: "Forces, friction and Newton's second law bench",
+  energy: "Mechanical energy explorer",
+  collisions: "Collisions and conservation laws bench",
+  "lens-mirror": "Lens and mirror image bench",
+  ohm: "Ohm's law relationship explorer",
+  units: "Physical quantities and unit converter",
   "function-graph": "Function graph explorer",
+  "vector-matrix": "Vectors and matrices lab",
   triangle: "Right-triangle trigonometry lab",
   probability: "Probability with dice",
   calculus: "Derivative and tangent explorer",
   "root-finder": "Numerical root finder",
+  "equation-solver": "Equation and linear-system solver",
+  geometry: "Geometry and mensuration bench",
+  statistics: "Descriptive statistics explorer",
+  sequences: "Sequences and series explorer",
   neuron: "Artificial neuron explorer",
   classifier: "Perceptron classifier trainer",
   nlp: "Tokenisation and next-token prediction lab",
   fairness: "Confusion matrix and fairness evaluator",
   vision: "Convolution filter lab",
+  dataset: "Dataset explorer and train/test split",
+  "ml-playground": "Linear regression machine-learning playground",
+  experiments: "Classification threshold experiment",
 };
 
 const SIMULATION_ORDER: Record<string, string[]> = {
-  biology: ["osmosis", "photosynthesis", "punnett", "selection"],
-  chemistry: ["atom-builder", "molecule-gallery", "mole-bench", "ph-lab", "equilibrium", "carbon"],
-  physics: ["projectile", "circuit", "wave", "optics", "thermal", "magnet"],
-  mathematics: ["function-graph", "triangle", "probability", "calculus", "root-finder"],
-  ai: ["neuron", "classifier", "nlp", "vision", "fairness"],
+  biology: [
+    "osmosis",
+    "photosynthesis",
+    "punnett",
+    "selection",
+    "cell-division",
+    "dna",
+    "body-explorer",
+    "ecosystem",
+  ],
+  chemistry: [
+    "atom-builder",
+    "periodic-table",
+    "molecule-gallery",
+    "reaction-library",
+    "formula-lab",
+    "equation-balancer",
+    "mole-bench",
+    "ph-lab",
+    "reaction-energy",
+    "equilibrium",
+    "carbon",
+  ],
+  physics: [
+    "projectile",
+    "circuit",
+    "wave",
+    "optics",
+    "thermal",
+    "magnet",
+    "forces",
+    "energy",
+    "collisions",
+    "lens-mirror",
+    "ohm",
+    "units",
+  ],
+  mathematics: [
+    "function-graph",
+    "vector-matrix",
+    "triangle",
+    "probability",
+    "calculus",
+    "root-finder",
+    "equation-solver",
+    "geometry",
+    "statistics",
+    "sequences",
+  ],
+  ai: [
+    "neuron",
+    "classifier",
+    "nlp",
+    "vision",
+    "fairness",
+    "dataset",
+    "ml-playground",
+    "experiments",
+  ],
 };
 
 const KIND_WEIGHT: Record<ChunkKind, number> = {
@@ -433,15 +513,6 @@ function lessonContext(group: LessonGroup) {
   return findLesson(group.labId, group.lessonId);
 }
 
-function groupFromLesson(lab: LabData, lesson: Lesson, seed = 1): LessonGroup {
-  return {
-    labId: lab.id,
-    lessonId: lesson.id,
-    score: seed,
-    chunks: [],
-  };
-}
-
 function pickRandom<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)];
 }
@@ -477,27 +548,6 @@ function chooseLesson(
   }
 
   return null;
-}
-
-function uniqueSources(groups: LessonGroup[], limit = 3): TutorSource[] {
-  const seen = new Set<string>();
-  const sources: TutorSource[] = [];
-  for (const group of groups) {
-    const context = lessonContext(group);
-    if (!context) continue;
-    const key = `${group.labId}:${group.lessonId}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    sources.push({
-      labId: context.lab.id,
-      labName: context.lab.name,
-      lessonId: context.lesson.id,
-      lessonTitle: context.lesson.title,
-      heading: group.chunks[0]?.chunk.heading,
-    });
-    if (sources.length >= limit) break;
-  }
-  return sources;
 }
 
 function sourcesForLesson(lab: LabData, lesson: Lesson, heading?: string): TutorSource[] {
@@ -656,9 +706,13 @@ function explanationResponse(
     parts.push(`Learning goal: ${lesson.objectives[0]}`);
   }
 
+  const stepByStep = parts
+    .map((part, index) => `Step ${index + 1} — ${part}`)
+    .join("\n\n");
+
   return {
     mode: "explain",
-    answer: parts.join("\n\n"),
+    answer: `Step-by-step explanation (${lab.shortName} · ${lesson.title})\n\n${stepByStep}`,
     sources: sourcesForLesson(lab, lesson, primary.heading),
     suggestions: suggestionsForLesson(lab, lesson),
     actions: actionsForLesson(lab, lesson),
@@ -776,7 +830,6 @@ function experimentListText(lab: LabData) {
 }
 
 function experimentResponse(groups: LessonGroup[], request: TutorRequest): TutorResponse {
-  const focusLessonId = request.focusLessonId ?? request.lessonId;
   const namedLabs = mentionedLabs(request.message);
   const requestedLab = findLab(
     request.labId ?? request.focusLabId ?? (namedLabs.length === 1 ? namedLabs[0] : undefined)
@@ -883,6 +936,217 @@ function experimentResponse(groups: LessonGroup[], request: TutorRequest): Tutor
   };
 }
 
+function calculationSource(
+  labId: LabData["id"],
+  lessonId: string,
+  heading: string,
+): TutorSource {
+  const lab = LABS.find((item) => item.id === labId) ?? LABS[0];
+  const lesson = lab.lessons.find((item) => item.id === lessonId) ?? lab.lessons[0];
+  return {
+    labId: lab.id,
+    labName: lab.name,
+    lessonId: lesson.id,
+    lessonTitle: lesson.title,
+    heading,
+  };
+}
+
+function calculationActions(labId: LabData["id"], lessonId: string): TutorAction[] {
+  return [
+    { label: "Open the related lesson", href: `/labs/${labId}#${lessonId}` },
+    { label: "Open the virtual lab", href: `/labs/${labId}#virtual` },
+  ];
+}
+
+function findFormulaInQuestion(message: string): string | null {
+  const afterOf = /(?:of|for)\s+([A-Za-z0-9()[\]·.^+\-−₀-₉⁰-⁹⁺⁻]+)/i.exec(message)?.[1];
+  const candidates: string[] = [];
+  if (afterOf) candidates.push(afterOf.replace(/[.,?;:]+$/g, ""));
+  const tokenMatches = message.match(/[A-Z][A-Za-z0-9()[\]·.^+\-−₀-₉⁰-⁹⁺⁻]*/g) ?? [];
+  candidates.push(...tokenMatches.map((token) => token.replace(/[.,?;:]+$/g, "")));
+  for (const candidate of candidates) {
+    if (!candidate || candidate.length < 2) continue;
+    try {
+      parseFormula(candidate);
+      return candidate;
+    } catch {
+      // Try the next candidate.
+    }
+  }
+  return null;
+}
+
+function formulaCountsText(counts: Record<string, number>): string {
+  return Object.entries(counts)
+    .map(([symbol, count]) => `${symbol}×${count}`)
+    .join(", ");
+}
+
+/**
+ * Deterministic calculation helper for common quantitative questions. It only
+ * answers when the required values are explicit; otherwise retrieval handles
+ * the question or the tutor declines rather than guessing.
+ */
+function calculationResponse(message: string): TutorResponse | null {
+  const lower = message.toLowerCase();
+
+  if (/\b(?:molar mass|molecular mass|relative formula mass|relative molecular mass|molecular weight)\b/.test(lower)) {
+    const formula = findFormulaInQuestion(message);
+    if (!formula) return null;
+    try {
+      const parsed = parseFormula(formula);
+      const breakdown = Object.entries(parsed.counts)
+        .map(([symbol, count]) => `${count} × ${symbol}`)
+        .join(" + ");
+      const answer = [
+        `Molar mass calculation — ${formula}`,
+        `Step 1 — Parse the formula: ${formulaCountsText(parsed.counts)}${parsed.charge !== 0 ? ` (net charge ${parsed.charge > 0 ? "+" : ""}${parsed.charge})` : " (neutral)"}.`,
+        `Step 2 — Set up the sum using IUPAC standard atomic weights: ${breakdown}.`,
+        `Step 3 — Multiply each atom count by its atomic mass and add (electron mass is negligible for chemistry).`,
+        `Result — M(${formula}) = ${parsed.mass.toFixed(3)} g/mol (≈ ${parsed.mass.toFixed(2)} g/mol).`,
+        "Assumption: standard atomic weights and a neutral/ionic formula unit as written. Hydrates include their water of crystallisation.",
+      ].join("\n\n");
+      return {
+        mode: "explain",
+        answer,
+        sources: [calculationSource("chemistry", "equations-stoichiometry", "Molar mass calculation")],
+        suggestions: [
+          "Explain moles and molar mass",
+          "Give a worked example on moles and stoichiometry",
+          "Balance H2 + O2 -> H2O",
+        ],
+        actions: calculationActions("chemistry", "equations-stoichiometry"),
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  if (/\b(?:balance|balanced)\b/.test(lower) && /(?:->|→|<=>|=)/.test(message)) {
+    const equationText = message
+      .replace(/^.*?\b(?:balance|balanced)\b(?:\s+the)?(?:\s+chemical|\s+ionic|\s+net\s+ionic)?\s*(?:equation)?\s*[:\-]?\s*/i, "")
+      .replace(/[?]+$/g, "")
+      .trim();
+    const result = balanceEquation(equationText);
+    if (!result.ok) {
+      return {
+        mode: "explain",
+        answer: `I could not balance “${equationText}”: ${result.error}\n\nCheck that each species is a valid formula, that every element appears on both sides, and that ionic charges are written clearly (for example Fe^2+ or SO4^2-).`,
+        sources: [calculationSource("chemistry", "equations-stoichiometry", "Balancing equations")],
+        suggestions: [
+          "Explain how to balance chemical equations",
+          "Balance C3H8 + O2 -> CO2 + H2O",
+          "What is the molar mass of H2SO4?",
+        ],
+        actions: calculationActions("chemistry", "equations-stoichiometry"),
+      };
+    }
+    const answer = [
+      `Balanced equation — ${result.equation}`,
+      `Step 1 — List every atom and the net charge on both sides.`,
+      `Step 2 — Choose the smallest positive whole-number coefficients that conserve atoms and charge: ${result.coefficients.join(" : ")}.`,
+      `Step 3 — Check each element: ${result.elementTally.map((row) => `${row.symbol} ${row.left} = ${row.right}`).join("; ")}.`,
+      `Step 4 — Check charge: left ${result.chargeTally.left}, right ${result.chargeTally.right}.`,
+      ...(result.warnings.length > 0 ? [`Note: ${result.warnings.join(" ")}`] : []),
+    ].join("\n\n");
+    return {
+      mode: "explain",
+      answer,
+      sources: [calculationSource("chemistry", "equations-stoichiometry", "Balanced equation")],
+      suggestions: [
+        "Explain how to balance ionic equations",
+        "What is the molar mass of H2O?",
+        "Show virtual experiments available in Chemistry",
+      ],
+      actions: calculationActions("chemistry", "equations-stoichiometry"),
+    };
+  }
+
+  if (/\bph\b/.test(lower)) {
+    const concentrationMatch =
+      /([0-9]*\.?[0-9]+)\s*(?:m\b|mol\s*(?:\/|per)?\s*(?:dm\s*[-−]?3|dm3|l\b)|molar)/i.exec(message);
+    if (concentrationMatch) {
+      const concentration = Number(concentrationMatch[1]);
+      const isBase = /\b(?:naoh|koh|lioh|strong base|base|hydroxide)\b/i.test(message);
+      const isAcid = /\b(?:hcl|hbr|hi|hno3|hclo4|strong acid|acid)\b/i.test(message);
+      if (Number.isFinite(concentration) && (isBase || isAcid)) {
+        const ph = isBase ? strongBasePH(concentration) : strongAcidPH(concentration);
+        if (Number.isFinite(ph)) {
+          const answer = [
+            `pH calculation — ${isBase ? "strong base" : "strong acid"} at ${concentration} mol/dm³`,
+            `Step 1 — Identify the species: ${isBase ? "a strong monoprotic base gives one mole of OH⁻ per mole of base" : "a strong monoprotic acid ionises completely to give one mole of H⁺ per mole of acid"}.`,
+            `Step 2 — Include water autoionization (Kw = 1.0 × 10⁻¹⁴ at 25 °C): solve h = C + Kw/h for an acid (or the symmetric hydroxide equation for a base).`,
+            `Step 3 — Evaluate: [H⁺] ≈ ${(isBase ? 1e-14 / Math.pow(10, -ph) : Math.pow(10, -ph)).toExponential(3)} mol/dm³ and pH = ${ph.toFixed(2)}.`,
+            `Limitation — this assumes a strong monoprotic acid/base at 25 °C with ideal dilute-solution behaviour. Weak acids/bases need Ka or Kb, and very concentrated solutions need activity corrections.`,
+          ].join("\n\n");
+          return {
+            mode: "explain",
+            answer,
+            sources: [calculationSource("chemistry", "acids-bases-ph", "pH calculation")],
+            suggestions: [
+              "Explain weak acids and pH",
+              "Quiz me on acids and bases",
+              "Explain water autoionization",
+            ],
+            actions: calculationActions("chemistry", "acids-bases-ph"),
+          };
+        }
+      }
+    }
+  }
+
+  if (/\b(?:net force|force)\b/.test(lower) && /\bkg\b/.test(lower) && /m\/s/.test(lower)) {
+    const mass = /([0-9]*\.?[0-9]+)\s*kg\b/i.exec(message)?.[1];
+    const acceleration = /([0-9]*\.?[0-9]+)\s*m\s*\/\s*s(?:\^?2|²)/i.exec(message)?.[1];
+    if (mass && acceleration) {
+      const m = Number(mass);
+      const a = Number(acceleration);
+      if (Number.isFinite(m) && Number.isFinite(a)) {
+        return {
+          mode: "explain",
+          answer: [
+            "Force calculation — Newton's second law",
+            `Step 1 — Write the formula: F = m × a.`,
+            `Step 2 — Substitute the given values: m = ${m} kg, a = ${a} m/s².`,
+            `Step 3 — Calculate: F = ${m} × ${a} = ${(m * a).toFixed(3)} N.`,
+            "Assumption — the forces are along the same line and the mass is constant.",
+          ].join("\n\n"),
+          sources: [calculationSource("physics", "forces-newton", "Force calculation")],
+          suggestions: ["Explain Newton's laws", "Give a worked example on forces", "Quiz me on forces"],
+          actions: calculationActions("physics", "forces-newton"),
+        };
+      }
+    }
+  }
+
+  if (/\b(?:ohms?'? law|voltage|potential difference)\b/.test(lower) && /\b(?:current|resistance|ohm)\b/.test(lower)) {
+    const current = /([0-9]*\.?[0-9]+)\s*a\b/i.exec(message)?.[1];
+    const resistance = /([0-9]*\.?[0-9]+)\s*(?:ω|ohms?)\b/i.exec(message)?.[1];
+    if (current && resistance) {
+      const i = Number(current);
+      const r = Number(resistance);
+      if (Number.isFinite(i) && Number.isFinite(r)) {
+        return {
+          mode: "explain",
+          answer: [
+            "Voltage calculation — Ohm's law",
+            `Step 1 — Write the formula: V = I × R.`,
+            `Step 2 — Substitute: I = ${i} A, R = ${r} Ω.`,
+            `Step 3 — Calculate: V = ${i} × ${r} = ${(i * r).toFixed(3)} V.`,
+            "Assumption — the resistor is ohmic and its resistance is constant at the operating temperature.",
+          ].join("\n\n"),
+          sources: [calculationSource("physics", "electricity-circuits", "Ohm's law calculation")],
+          suggestions: ["Explain Ohm's law", "Quiz me on circuits", "Give a worked example on circuits"],
+          actions: calculationActions("physics", "electricity-circuits"),
+        };
+      }
+    }
+  }
+
+  return null;
+}
+
 export function answerTutorRequest(input: TutorRequest): TutorResponse {
   const message = normalizeUnicode(input.message ?? "").trim();
   const lower = message.toLowerCase();
@@ -892,6 +1156,9 @@ export function answerTutorRequest(input: TutorRequest): TutorResponse {
   if (/^(hi|hello|hey|muraho|bonjour|good (morning|afternoon|evening))\b[!.? ]*$/i.test(lower)) {
     return greetingResponse();
   }
+
+  const calculation = calculationResponse(message);
+  if (calculation) return calculation;
 
   const { scored } = scoreChunks({ ...input, message });
   const groups = groupByLesson(scored);

@@ -1,7 +1,7 @@
 "use client";
 
 import { BookOpen, Microscope } from "lucide-react";
-import LabWorkspace from "@/components/labs/LabWorkspace";
+import LabWorkspace, { type VirtualLabRenderContext } from "@/components/labs/LabWorkspace";
 import { biologyLab } from "@/data/labs/biology";
 import BiologySimulations from "@/components/labs/simulations/BiologySims";
 import CellViewer from "@/components/labs/biology/CellViewer";
@@ -12,14 +12,17 @@ export default function BiologyLabView() {
   return (
     <LabWorkspace
       lab={biologyLab}
-      virtualLab={
+      virtualLab={({ selectedSimulationId, onSimulationSelect }: VirtualLabRenderContext) => (
         <div className="space-y-8">
           <section className="overflow-hidden rounded-[2rem] border border-[#29364a] bg-[#111d30] p-5 sm:p-8">
             <CellViewer />
           </section>
-          <BiologySimulations />
+          <BiologySimulations
+            selectedSimulationId={selectedSimulationId}
+            onSimulationSelect={onSimulationSelect}
+          />
         </div>
-      }
+      )}
       extraTabs={[
         {
           id: "cell-course",

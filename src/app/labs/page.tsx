@@ -15,11 +15,16 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import { curriculum, unitsForLab } from "@/data/curriculum";
 import { biologyLab } from "@/data/labs/biology";
 import { chemistryLab } from "@/data/labs/chemistry";
 import { physicsLab } from "@/data/labs/physics";
 import { mathematicsLab } from "@/data/labs/mathematics";
 import { aiLab } from "@/data/labs/ai";
+import {
+  getSimulationCount,
+  getTotalSimulationCount,
+} from "@/data/labs/simulationCatalog";
 
 export const metadata: Metadata = {
   title: "Laboratories | Spatial Science Lab",
@@ -28,19 +33,25 @@ export const metadata: Metadata = {
 };
 
 const labs = [
-  { data: chemistryLab, href: "/labs/chemistry", icon: FlaskConical, simulations: 6 },
-  { data: biologyLab, href: "/labs/biology", icon: Dna, simulations: 4 },
-  { data: physicsLab, href: "/labs/physics", icon: Zap, simulations: 6 },
-  { data: mathematicsLab, href: "/labs/mathematics", icon: Calculator, simulations: 5 },
-  { data: aiLab, href: "/labs/ai", icon: BrainCircuit, simulations: 5 },
+  { data: chemistryLab, href: "/labs/chemistry", icon: FlaskConical },
+  { data: biologyLab, href: "/labs/biology", icon: Dna },
+  { data: physicsLab, href: "/labs/physics", icon: Zap },
+  { data: mathematicsLab, href: "/labs/mathematics", icon: Calculator },
+  { data: aiLab, href: "/labs/ai", icon: BrainCircuit },
 ];
 
 export default function LabsOverviewPage() {
-  const totalLessons = labs.reduce((sum, lab) => sum + lab.data.lessons.length, 0);
+  const totalLessons = curriculum.length;
+  const totalSimulations = getTotalSimulationCount();
   const totalQuizzes = labs.reduce(
     (sum, lab) => sum + lab.data.lessons.reduce((inner, lesson) => inner + lesson.quiz.length, 0),
     0
   );
+  const labCards = labs.map((lab) => ({
+    ...lab,
+    lessonCount: unitsForLab(lab.data.id).length,
+    simulationCount: getSimulationCount(lab.data.id),
+  }));
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F7F5F0] text-[#242722]">
@@ -73,7 +84,7 @@ export default function LabsOverviewPage() {
               {totalQuizzes} lesson check questions + quiz arenas
             </span>
             <span className="rounded-full border border-[#e3ddd1] bg-white px-4 py-2">
-              26 safe virtual experiments
+              {totalSimulations} safe virtual experiments
             </span>
             <span className="rounded-full border border-[#d9e3d5] bg-[#f2f6f0] px-4 py-2 text-[#4c6348]">
               Rwanda S1–S6 &amp; advanced extensions
@@ -83,7 +94,7 @@ export default function LabsOverviewPage() {
 
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {labs.map(({ data, href, icon: Icon, simulations }) => (
+            {labCards.map(({ data, href, icon: Icon, lessonCount, simulationCount }) => (
               <Link
                 key={data.id}
                 href={href}
@@ -120,10 +131,10 @@ export default function LabsOverviewPage() {
 
                 <div className="mt-6 flex flex-wrap gap-2 text-[11px] text-[#6f6f67]">
                   <span className="rounded-full bg-[#f6f3ec] px-2.5 py-1.5">
-                    {data.lessons.length} lessons
+                    {lessonCount} lessons
                   </span>
                   <span className="rounded-full bg-[#f6f3ec] px-2.5 py-1.5">
-                    {simulations} virtual experiments
+                    {simulationCount} virtual experiments
                   </span>
                   <span className="rounded-full bg-[#f6f3ec] px-2.5 py-1.5">
                     Explained quizzes

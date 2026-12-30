@@ -1,16 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   Droplets,
   Leaf,
   GitBranch,
   TrendingUp,
-  Beaker,
-  CircleDot,
+  Dna,
+  Network,
+  type LucideIcon,
 } from "lucide-react";
-import SimulationWorkbench, { type SimulationItem } from "../SimulationWorkbench";
+import {
+  SIMULATION_CATALOG,
+} from "@/data/labs/simulationCatalog";
+import SimulationWorkbench, {
+  type SimulationItem,
+  type SimulationSelectionProps,
+} from "../SimulationWorkbench";
 import { Control, FormulaBox, MeterBar, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import {
+  BodyExplorerLab,
+  CellDivisionLab,
+  DnaLab,
+  EcosystemLab,
+} from "./BiologyExtraLabs";
 
 const accent = "#5f7c5d";
 
@@ -645,37 +658,37 @@ function SelectionSim() {
   );
 }
 
-export default function BiologySimulations() {
-  const items: SimulationItem[] = [
-    {
-      id: "osmosis",
-      label: "Osmosis lab",
-      blurb: "Animal and plant cells in different solutions.",
-      icon: Droplets,
-      element: <OsmosisSim />,
-    },
-    {
-      id: "photosynthesis",
-      label: "Photosynthesis lab",
-      blurb: "Light, CO₂ and temperature limiting factors.",
-      icon: Leaf,
-      element: <PhotosynthesisSim />,
-    },
-    {
-      id: "punnett",
-      label: "Genetics lab",
-      blurb: "Punnett squares and offspring sampling.",
-      icon: GitBranch,
-      element: <PunnettSim />,
-    },
-    {
-      id: "selection",
-      label: "Natural selection lab",
-      blurb: "Allele frequency change across generations.",
-      icon: TrendingUp,
-      element: <SelectionSim />,
-    },
-  ];
+type BiologySimulationId = (typeof SIMULATION_CATALOG)["biology"][number]["id"];
 
-  return <SimulationWorkbench items={items} accent={accent} />;
+const SIMULATION_CONTENT: Record<
+  BiologySimulationId,
+  { icon: LucideIcon; element: ReactNode }
+> = {
+  osmosis: { icon: Droplets, element: <OsmosisSim /> },
+  photosynthesis: { icon: Leaf, element: <PhotosynthesisSim /> },
+  punnett: { icon: GitBranch, element: <PunnettSim /> },
+  selection: { icon: TrendingUp, element: <SelectionSim /> },
+  "cell-division": { icon: GitBranch, element: <CellDivisionLab /> },
+  dna: { icon: Dna, element: <DnaLab /> },
+  "body-explorer": { icon: Network, element: <BodyExplorerLab /> },
+  ecosystem: { icon: Leaf, element: <EcosystemLab /> },
+};
+
+export default function BiologySimulations({
+  selectedSimulationId,
+  onSimulationSelect,
+}: SimulationSelectionProps) {
+  const items: SimulationItem[] = SIMULATION_CATALOG.biology.map((simulation) => ({
+    ...simulation,
+    ...SIMULATION_CONTENT[simulation.id],
+  }));
+
+  return (
+    <SimulationWorkbench
+      items={items}
+      accent={accent}
+      activeId={selectedSimulationId}
+      onActiveChange={onSimulationSelect}
+    />
+  );
 }

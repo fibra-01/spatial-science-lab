@@ -1,9 +1,9 @@
 "use client";
 
 import * as THREE from "three";
-import { useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 
 type AtomData = {
   id: string;
@@ -109,16 +109,19 @@ function angleAt(first: AtomData, center: AtomData, last: AtomData) {
   return (Math.acos(Math.max(-1, Math.min(1, dot / lengths))) * 180) / Math.PI;
 }
 
-function Atom({
-  atom,
-  selected,
-  onSelect,
-}: {
-  atom: AtomData;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const radius = atom.element === "H" ? 0.22 : 0.36;
+const LABEL_DISTANCE_FACTOR = 8;
+const LABEL_VERTICAL_OFFSET = 0.16;
+const ATOM_LABEL_STYLE = {
+  transformOrigin: "0 0",
+  transition: "color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease",
+};
+
+function atomRadius(element: AtomData["element"]) {
+  return element === "H" ? 0.22 : 0.36;
+}
+
+function Atom({ atom, selected }: { atom: AtomData; selected: boolean }) {
+  const radius = atomRadius(atom.element);
   return (
     <group position={atom.position}>
       <mesh>
@@ -130,22 +133,89 @@ function Atom({
           emissiveIntensity={selected ? 0.5 : 0}
         />
       </mesh>
-      <Html distanceFactor={8} position={[0, radius + 0.16, 0]}>
-        <button
-          type="button"
-          aria-label={`Select atom ${atom.id}, ${atom.element}`}
-          aria-pressed={selected}
-          onClick={onSelect}
-          className={`rounded border px-2 py-1 text-xs font-semibold shadow-lg ${
-            selected
-              ? "border-cyan-200 bg-cyan-200 text-slate-950"
-              : "border-white/10 bg-slate-900 text-white"
-          }`}
-        >
-          {atom.id}
-        </button>
-      </Html>
     </group>
+  );
+}
+
+type LabelElements = { current: Map<string, HTMLButtonElement> };
+
+function LabelProjector({ atoms, labels }: { atoms: AtomData[]; labels: LabelElements }) {
+  const camera = useThree((state) => state.camera);
+  const size = useThree((state) => state.size);
+  const anchor = useMemo(() => new THREE.Vector3(), []);
+  const delta = useMemo(() => new THREE.Vector3(), []);
+  const cameraDirection = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(() => {
+    if (!(camera instanceof THREE.PerspectiveCamera)) return;
+    camera.updateMatrixWorld();
+    camera.getWorldDirection(cameraDirection);
+    const fovScale = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+
+    for (const atom of atoms) {
+      const label = labels.current.get(atom.id);
+      if (!label) continue;
+      const radius = atomRadius(atom.element);
+      anchor.set(
+        atom.position[0],
+        atom.position[1] + radius + LABEL_VERTICAL_OFFSET,
+        atom.position[2],
+      );
+      delta.copy(anchor).sub(camera.position);
+      const distance = delta.length();
+      const inFront = delta.dot(cameraDirection) > 0;
+      anchor.project(camera);
+
+      if (!inFront || distance === 0) {
+        label.style.visibility = "hidden";
+        continue;
+      }
+
+      const screenX = (anchor.x * 0.5 + 0.5) * size.width;
+      const screenY = (-anchor.y * 0.5 + 0.5) * size.height;
+      const scale = LABEL_DISTANCE_FACTOR / (fovScale * distance);
+      label.style.visibility = "visible";
+      label.style.transform = `translate3d(${screenX}px, ${screenY}px, 0) scale(${scale})`;
+    }
+  });
+
+  return null;
+}
+
+function AtomLabel({
+  atom,
+  selected,
+  onSelect,
+  register,
+}: {
+  atom: AtomData;
+  selected: boolean;
+  onSelect: () => void;
+  register: (id: string, node: HTMLButtonElement | null) => void;
+}) {
+  const setRef = useCallback(
+    (node: HTMLButtonElement | null) => {
+      register(atom.id, node);
+    },
+    [register, atom.id],
+  );
+
+  return (
+    <button
+      ref={setRef}
+      type="button"
+      aria-label={`Select atom ${atom.id}, ${atom.element}`}
+      aria-pressed={selected}
+      onClick={onSelect}
+      style={ATOM_LABEL_STYLE}
+      className={`invisible pointer-events-auto absolute left-0 top-0 rounded border px-2 py-1 text-xs font-semibold shadow-lg ${
+        selected
+          ? "border-cyan-200 bg-cyan-200 text-slate-950"
+          : "border-white/10 bg-slate-900 text-white"
+      }`}
+    >
+      {atom.id}
+    </button>
   );
 }
 
@@ -170,6 +240,14 @@ function Bond({ start, end }: { start: AtomData; end: AtomData }) {
 export default function MoleculeViewer() {
   const [moleculeId, setMoleculeId] = useState(molecules[0].id);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const labelRefs = useRef(new Map<string, HTMLButtonElement>());
+  const registerLabel = useCallback((id: string, node: HTMLButtonElement | null) => {
+    if (node) {
+      labelRefs.current.set(id, node);
+    } else {
+      labelRefs.current.delete(id);
+    }
+  }, []);
   const molecule = molecules.find((item) => item.id === moleculeId) ?? molecules[0];
   const selectedAtoms = selectedIds
     .map((id) => molecule.atoms.find((atom) => atom.id === id))
@@ -230,7 +308,7 @@ export default function MoleculeViewer() {
             ))}
           </select>
         </div>
-        <div className="h-[380px] w-full">
+        <div className="relative h-[380px] w-full">
           <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
             <ambientLight intensity={1.2} />
             <directionalLight position={[3, 4, 5]} intensity={2} />
@@ -246,11 +324,22 @@ export default function MoleculeViewer() {
                 key={atom.id}
                 atom={atom}
                 selected={selectedIds.includes(atom.id)}
-                onSelect={() => toggleAtom(atom.id)}
               />
             ))}
+            <LabelProjector atoms={molecule.atoms} labels={labelRefs} />
             <OrbitControls enableZoom enablePan />
           </Canvas>
+          <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+            {molecule.atoms.map((atom) => (
+              <AtomLabel
+                key={atom.id}
+                atom={atom}
+                selected={selectedIds.includes(atom.id)}
+                onSelect={() => toggleAtom(atom.id)}
+                register={registerLabel}
+              />
+            ))}
+          </div>
         </div>
         <p className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-slate-400">
           Select up to three atom labels to measure. Drag to rotate; scroll to zoom.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
@@ -12,9 +12,25 @@ import {
   Gauge,
   Leaf,
   Box,
+  type LucideIcon,
 } from "lucide-react";
-import SimulationWorkbench, { type SimulationItem } from "../SimulationWorkbench";
+import { calculateTitrationPH } from "@/lib/chemistry/ph";
+import { SIMULATION_CATALOG } from "@/data/labs/simulationCatalog";
+import { SUBSTANCES, SUBSTANCE_CATEGORY_META } from "@/data/chemistry/substances";
+import { ELEMENTS as PERIODIC_ELEMENTS, ELEMENT_CATEGORY_META } from "@/data/chemistry/elements";
+import { STRUCTURE_BY_ID, STRUCTURES, atomColor, atomRadius } from "@/data/chemistry/structures";
+import { REACTION_PRESETS } from "@/data/chemistry/reactions";
+import SimulationWorkbench, {
+  type SimulationItem,
+  type SimulationSelectionProps,
+} from "../SimulationWorkbench";
+import ElementAndSubstanceExplorer from "../ElementAndSubstanceExplorer";
 import { Control, FormulaBox, MeterBar, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import {
+  EquationBalancerLab,
+  FormulaLab,
+  ReactionEnergyLab,
+} from "./ChemistryToolLabs";
 
 const accent = "#9b8050";
 
@@ -195,86 +211,6 @@ type MoleculeSpec = {
   bonds: [number, number][];
 };
 
-const MOLECULES: MoleculeSpec[] = [
-  {
-    id: "water",
-    name: "Water",
-    formula: "H₂O",
-    shape: "Bent",
-    angle: "≈ 104.5°",
-    polarity: "Polar",
-    note: "Oxygen attracts shared electrons more strongly than hydrogen, creating polar O–H bonds. The bent shape means bond dipoles do not cancel, so water is polar and forms hydrogen bonds.",
-    atoms: [
-      { element: "O", color: "#d96b5b", radius: 0.46, position: [0, 0, 0] },
-      { element: "H", color: "#eef1f4", radius: 0.26, position: [-0.78, 0.62, 0] },
-      { element: "H", color: "#eef1f4", radius: 0.26, position: [0.78, 0.62, 0] },
-    ],
-    bonds: [
-      [0, 1],
-      [0, 2],
-    ],
-  },
-  {
-    id: "co2",
-    name: "Carbon dioxide",
-    formula: "CO₂",
-    shape: "Linear",
-    angle: "180°",
-    polarity: "Non-polar overall",
-    note: "Each C=O bond is polar, but the two bond dipoles point in opposite directions and cancel. CO₂ is therefore a non-polar molecule overall.",
-    atoms: [
-      { element: "C", color: "#6f7378", radius: 0.42, position: [0, 0, 0] },
-      { element: "O", color: "#d96b5b", radius: 0.38, position: [-1.15, 0, 0] },
-      { element: "O", color: "#d96b5b", radius: 0.38, position: [1.15, 0, 0] },
-    ],
-    bonds: [
-      [0, 1],
-      [0, 2],
-    ],
-  },
-  {
-    id: "methane",
-    name: "Methane",
-    formula: "CH₄",
-    shape: "Tetrahedral",
-    angle: "109.5°",
-    polarity: "Non-polar",
-    note: "Carbon has four bonding pairs and no lone pairs, so the four C–H bonds point towards the corners of a tetrahedron. Symmetry cancels the small bond dipoles.",
-    atoms: [
-      { element: "C", color: "#6f7378", radius: 0.44, position: [0, 0, 0] },
-      { element: "H", color: "#eef1f4", radius: 0.24, position: [0.72, 0.72, 0.72] },
-      { element: "H", color: "#eef1f4", radius: 0.24, position: [-0.72, -0.72, 0.72] },
-      { element: "H", color: "#eef1f4", radius: 0.24, position: [-0.72, 0.72, -0.72] },
-      { element: "H", color: "#eef1f4", radius: 0.24, position: [0.72, -0.72, -0.72] },
-    ],
-    bonds: [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-      [0, 4],
-    ],
-  },
-  {
-    id: "ammonia",
-    name: "Ammonia",
-    formula: "NH₃",
-    shape: "Trigonal pyramidal",
-    angle: "≈ 107°",
-    polarity: "Polar",
-    note: "Nitrogen has three bonding pairs and one lone pair. Lone-pair repulsion pushes the N–H bonds closer together, giving a trigonal pyramidal shape and a polar molecule.",
-    atoms: [
-      { element: "N", color: "#6f86c2", radius: 0.44, position: [0, 0.25, 0] },
-      { element: "H", color: "#eef1f4", radius: 0.24, position: [-0.86, -0.45, 0] },
-      { element: "H", color: "#eef1f4", radius: 0.24, position: [0.86, -0.45, 0] },
-      { element: "H", color: "#eef1f4", radius: 0.24, position: [0, -0.45, 0.95] },
-    ],
-    bonds: [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-    ],
-  },
-];
 
 function BondMesh({
   start,
@@ -324,77 +260,301 @@ function MoleculeModel({ molecule }: { molecule: MoleculeSpec }) {
 }
 
 function MoleculeGallery() {
+  const [view, setView] = useState<"substances" | "elements">("substances");
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
   const [selectedId, setSelectedId] = useState("water");
-  const molecule = MOLECULES.find((item) => item.id === selectedId) ?? MOLECULES[0];
+  const [selectedElementId, setSelectedElementId] = useState("H");
+
+  const filteredSubstances = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return SUBSTANCES.filter((item) => {
+      const matchesCategory = category === "all" || item.category === category;
+      const matchesSearch =
+        !query ||
+        item.name.toLowerCase().includes(query) ||
+        item.formula.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query);
+      return matchesCategory && matchesSearch;
+    });
+  }, [search, category]);
+
+  const filteredElements = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return PERIODIC_ELEMENTS.filter((item) =>
+      !query ||
+      item.name.toLowerCase().includes(query) ||
+      item.symbol.toLowerCase().includes(query) ||
+      String(item.z).includes(query)
+    );
+  }, [search]);
+
+  const selectedSubstance =
+    SUBSTANCES.find((item) => item.id === selectedId) ?? SUBSTANCES[0];
+
+  const selectedElement =
+    PERIODIC_ELEMENTS.find((item) => item.symbol === selectedElementId) ??
+    PERIODIC_ELEMENTS[0];
+
+  const molecule = useMemo<MoleculeSpec | null>(() => {
+    if (!selectedSubstance?.structureId) return null;
+
+    const structure = STRUCTURE_BY_ID[selectedSubstance.structureId];
+    if (!structure) return null;
+
+    const atomIndices = new Map<string, number>();
+    structure.atoms.forEach((atom, index) => atomIndices.set(atom.id, index));
+
+    const bonds = structure.bonds.flatMap((bond) => {
+      const a = atomIndices.get(bond.a);
+      const b = atomIndices.get(bond.b);
+      return a === undefined || b === undefined
+        ? []
+        : [[a, b] as [number, number]];
+    });
+
+    return {
+      id: structure.id,
+      name: structure.name,
+      formula: structure.formula,
+      shape: structure.shape,
+      angle: structure.bondAngles.join(", ") || "Not listed",
+      polarity: structure.polarity,
+      note: structure.notes,
+      atoms: structure.atoms.map((atom) => ({
+        element: atom.element,
+        color: atomColor(atom.element),
+        radius: atomRadius(atom.element),
+        position: atom.position,
+      })),
+      bonds,
+    };
+  }, [selectedSubstance]);
 
   return (
     <SimCard
-      title="3D molecular shapes"
-      subtitle="Rotate and zoom models of water, carbon dioxide, methane and ammonia. Compare their shapes, bond angles and polarity."
+      title="Chemical substance and element explorer"
+      subtitle="Explore the complete substance collection and all 118 elements. Search, filter, inspect properties and rotate available 3D molecular structures."
       accent={accent}
     >
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <div className="mb-3 flex flex-wrap gap-2">
-            {MOLECULES.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedId(item.id)}
-                className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
-                  selectedId === item.id
-                    ? "border-transparent bg-[#242722] text-white"
-                    : "border-[#e5dfd3] bg-white text-[#5f6058] hover:border-[#cbbd9f]"
-                }`}
-              >
-                {item.formula} · {item.name}
-              </button>
-            ))}
+      <div className="space-y-5">
+        <div className="grid grid-cols-3 gap-2">
+          <div className="rounded-xl border border-[#e8e2d7] bg-[#fbfaf7] p-3">
+            <p className="text-xl font-bold text-[#34372f]">{SUBSTANCES.length}</p>
+            <p className="text-xs text-[#77766f]">Substances</p>
           </div>
-          <div className="h-[360px] overflow-hidden rounded-2xl border border-[#29364a] bg-[#111d30]">
-            <Canvas camera={{ position: [0, 0, 4.6], fov: 45 }}>
-              <ambientLight intensity={1.1} />
-              <directionalLight position={[3, 4, 5]} intensity={2.1} />
-              <pointLight position={[-3, -2, -3]} intensity={0.8} color="#c7b48d" />
-              <MoleculeModel molecule={molecule} />
-              <OrbitControls enableZoom enablePan autoRotate autoRotateSpeed={0.8} />
-            </Canvas>
+          <div className="rounded-xl border border-[#e8e2d7] bg-[#fbfaf7] p-3">
+            <p className="text-xl font-bold text-[#34372f]">{PERIODIC_ELEMENTS.length}</p>
+            <p className="text-xs text-[#77766f]">Elements</p>
           </div>
-          <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#77766f]">
-            {Array.from(new Set(molecule.atoms.map((atom) => atom.element))).map((element) => (
-              <span key={element} className="inline-flex items-center gap-1.5">
-                <span
-                  className="h-2.5 w-2.5 rounded-full border border-black/10"
-                  style={{
-                    backgroundColor:
-                      molecule.atoms.find((atom) => atom.element === element)?.color ?? "#999",
-                  }}
-                />
-                {element}
-              </span>
-            ))}
-            <span>Drag to rotate · scroll to zoom</span>
+          <div className="rounded-xl border border-[#e8e2d7] bg-[#fbfaf7] p-3">
+            <p className="text-xl font-bold text-[#34372f]">{STRUCTURES.length}</p>
+            <p className="text-xs text-[#77766f]">3D structures</p>
           </div>
         </div>
 
-        <div className="space-y-3">
-          <div className="rounded-2xl border border-[#ece7dc] bg-[#fbfaf7] p-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8b754d]">
-              {molecule.formula} · {molecule.name}
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <Stat label="Shape" value={molecule.shape} accent={accent} />
-              <Stat label="Bond angle" value={molecule.angle} accent={accent} />
-            </div>
-            <p className="mt-3 rounded-xl border border-[#e7e0d2] bg-white px-4 py-3 text-sm font-medium text-[#4b4d46]">
-              Polarity: {molecule.polarity}
-            </p>
-          </div>
-          <Note tone="gold">{molecule.note}</Note>
-          <FormulaBox>
-            VSEPR: electron pairs repel and arrange as far apart as possible.
-          </FormulaBox>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => { setView("substances"); setSearch(""); }}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${
+              view === "substances"
+                ? "bg-[#242722] text-white"
+                : "border border-[#e5dfd3] bg-white text-[#5f6058]"
+            }`}
+          >
+            All substances
+          </button>
+          <button
+            type="button"
+            onClick={() => { setView("elements"); setSearch(""); }}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${
+              view === "elements"
+                ? "bg-[#242722] text-white"
+                : "border border-[#e5dfd3] bg-white text-[#5f6058]"
+            }`}
+          >
+            Periodic table · 118 elements
+          </button>
         </div>
+
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder={view === "substances" ? "Search name, formula or description..." : "Search element name, symbol or atomic number..."}
+          className="w-full rounded-xl border border-[#e5dfd3] bg-white px-4 py-3 text-sm outline-none focus:border-[#9b8050]"
+        />
+
+        {view === "substances" ? (
+          <>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="text-xs font-semibold text-[#65665e]">Category</label>
+              <select
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+                className="min-w-0 flex-1 rounded-xl border border-[#e5dfd3] bg-white px-3 py-2.5 text-sm"
+              >
+                <option value="all">All categories</option>
+                {Object.entries(SUBSTANCE_CATEGORY_META).map(([key, meta]) => (
+                  <option key={key} value={key}>{meta.label}</option>
+                ))}
+              </select>
+              <span className="text-xs text-[#77766f]">
+                {filteredSubstances.length} found
+              </span>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+              <div className="max-h-[390px] space-y-2 overflow-y-auto pr-1">
+                {filteredSubstances.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedId(item.id)}
+                    className={`w-full rounded-xl border p-3 text-left transition ${
+                      selectedId === item.id
+                        ? "border-[#9b8050] bg-[#f5f0e6]"
+                        : "border-[#e8e2d7] bg-white hover:border-[#cbbd9f]"
+                    }`}
+                  >
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-[#34372f]">{item.name}</span>
+                      <span className="text-xs text-[#77766f]">{item.formula}</span>
+                    </span>
+                    <span className="mt-1 block text-xs text-[#85847b]">
+                      {SUBSTANCE_CATEGORY_META[item.category].label} · {item.state}
+                    </span>
+                    {item.structureId && STRUCTURE_BY_ID[item.structureId] && (
+                      <span className="mt-1 inline-block text-[10px] font-semibold text-[#8b754d]">
+                        3D MODEL AVAILABLE
+                      </span>
+                    )}
+                  </button>
+                ))}
+                {filteredSubstances.length === 0 && (
+                  <p className="rounded-xl bg-[#fbfaf7] p-4 text-sm text-[#77766f]">
+                    No substances match your search.
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                <div className="rounded-2xl border border-[#ece7dc] bg-[#fbfaf7] p-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#8b754d]">
+                    {SUBSTANCE_CATEGORY_META[selectedSubstance.category].label}
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold text-[#34372f]">
+                    {selectedSubstance.name}
+                  </h3>
+                  <p className="mt-1 text-2xl font-semibold text-[#8b754d]">
+                    {selectedSubstance.formula}
+                  </p>
+                  <p className="mt-3 text-sm leading-6 text-[#5f6058]">
+                    {selectedSubstance.description}
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-3">
+                    <Stat label="Physical state" value={selectedSubstance.state} accent={accent} />
+                    <Stat label="Category" value={SUBSTANCE_CATEGORY_META[selectedSubstance.category].label} accent={accent} />
+                  </div>
+                  <p className="mt-3 text-sm text-[#5f6058]">
+                    <strong>Uses:</strong> {selectedSubstance.uses}
+                  </p>
+                  {selectedSubstance.safety && (
+                    <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                      <strong>Safety information:</strong> {selectedSubstance.safety}
+                    </div>
+                  )}
+                </div>
+
+                {molecule ? (
+                  <>
+                    <div className="h-[320px] overflow-hidden rounded-2xl border border-[#29364a] bg-[#111d30]">
+                      <Canvas camera={{ position: [0, 0, 5.5], fov: 45 }}>
+                        <ambientLight intensity={1.1} />
+                        <directionalLight position={[3, 4, 5]} intensity={2.1} />
+                        <pointLight position={[-3, -2, -3]} intensity={0.8} color="#c7b48d" />
+                        <MoleculeModel molecule={molecule} />
+                        <OrbitControls enableZoom enablePan autoRotate autoRotateSpeed={0.8} />
+                      </Canvas>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Stat label="Molecular shape" value={molecule.shape} accent={accent} />
+                      <Stat label="Bond angles" value={molecule.angle} accent={accent} />
+                    </div>
+                    <Note tone="gold">
+                      Polarity: {molecule.polarity}. {molecule.note}
+                      {" "}Drag to rotate and scroll to zoom.
+                    </Note>
+                  </>
+                ) : (
+                  <div className="rounded-xl border border-dashed border-[#d8cfbd] bg-[#fbfaf7] p-5 text-sm text-[#68685f]">
+                    A 3D structure is not currently available for this substance in the structure database. Its chemical information is still available above.
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+            <div>
+              <p className="mb-3 text-xs text-[#77766f]">
+                Select an element to explore its properties. {filteredElements.length} results.
+              </p>
+              <div className="grid max-h-[390px] grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6">
+                {filteredElements.map((element) => (
+                  <button
+                    key={element.symbol}
+                    type="button"
+                    onClick={() => setSelectedElementId(element.symbol)}
+                    className={`rounded-xl border p-2 text-center transition ${
+                      selectedElementId === element.symbol
+                        ? "border-[#9b8050] bg-[#f5f0e6]"
+                        : "border-[#e8e2d7] bg-white hover:border-[#cbbd9f]"
+                    }`}
+                  >
+                    <span className="block text-lg font-bold text-[#34372f]">{element.symbol}</span>
+                    <span className="block text-[10px] text-[#77766f]">{element.z}</span>
+                    <span className="block truncate text-[10px] text-[#77766f]">{element.name}</span>
+                  </button>
+                ))}
+                {filteredElements.length === 0 && (
+                  <p className="col-span-4 text-sm text-[#77766f]">No elements found.</p>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#ece7dc] bg-[#fbfaf7] p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#8b754d]">
+                Atomic number {selectedElement.z}
+              </p>
+              <h3 className="mt-2 text-2xl font-bold text-[#34372f]">
+                {selectedElement.name}
+              </h3>
+              <p className="mt-1 text-4xl font-bold text-[#8b754d]">
+                {selectedElement.symbol}
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <Stat label="Atomic mass (u)" value={String(selectedElement.mass)} accent={accent} />
+                <Stat label="Category" value={ELEMENT_CATEGORY_META[selectedElement.category].label} accent={accent} />
+                <Stat label="Group" value={String(selectedElement.group)} accent={accent} />
+                <Stat label="Period" value={String(selectedElement.period)} accent={accent} />
+                <Stat label="Block" value={selectedElement.block} accent={accent} />
+                <Stat label="State" value={selectedElement.phase} accent={accent} />
+              </div>
+              <p className="mt-4 text-sm leading-6 text-[#5f6058]">
+                {selectedElement.summary}
+              </p>
+              <div className="mt-3 rounded-xl border border-[#e7e0d2] bg-white p-3 text-sm text-[#5f6058]">
+                <strong>Electron configuration:</strong> {selectedElement.config}
+                <br />
+                <strong>Electron shells:</strong> {selectedElement.shells.join(", ")}
+                <br />
+                <strong>Electronegativity:</strong> {selectedElement.electronegativity ?? "Unknown"}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </SimCard>
   );
@@ -604,23 +764,35 @@ function PhLab() {
   const molesBase = (baseVolume / 1000) * baseConcentration;
   const totalVolume = Math.max(0.001, (acidVolume + baseVolume) / 1000);
 
-  let ph = 7;
-  if (Math.abs(molesAcid - molesBase) < 1e-9) {
-    ph = acidVolume + baseVolume > 0 ? 7 : 7;
-  } else if (molesAcid > molesBase) {
-    const hConc = Math.max(1e-7, (molesAcid - molesBase) / totalVolume);
-    ph = -Math.log10(hConc);
-  } else {
-    const ohConc = Math.max(1e-7, (molesBase - molesAcid) / totalVolume);
-    const poh = -Math.log10(ohConc);
-    ph = 14 - poh;
-  }
-  ph = Math.max(0, Math.min(14, ph));
+  const ph = Math.max(
+    0,
+    Math.min(14, calculateTitrationPH(molesAcid, molesBase, totalVolume))
+  );
 
   const color = indicatorColor(ph);
   const nature = ph < 6.5 ? "Acidic" : ph > 7.5 ? "Alkaline" : "Neutral";
   const equivalenceVolume = (molesAcid / baseConcentration) * 1000;
   const hConcentration = Math.pow(10, -ph);
+
+  const titrationCurve = Array.from({ length: 51 }, (_, i) => {
+    const volume = i;
+    const acid = (acidVolume / 1000) * acidConcentration;
+    const base = (volume / 1000) * baseConcentration;
+    const total = Math.max(0.001, (acidVolume + volume) / 1000);
+    const value = calculateTitrationPH(acid, base, total);
+    return {
+      x: 40 + (volume / 50) * 300,
+      y: 180 - (value / 14) * 150,
+    };
+  });
+
+  const titrationPath = titrationCurve
+    .map((point, i) => `${i === 0 ? "M" : "L"}${point.x},${point.y}`)
+    .join(" ");
+
+  const currentX = 40 + (baseVolume / 50) * 300;
+  const currentY = 180 - (ph / 14) * 150;
+
 
   const liquidHeight = 104 + Math.min(34, (acidVolume + baseVolume) * 0.45);
   const liquidColor = color;
@@ -695,6 +867,35 @@ function PhLab() {
             </g>
           </svg>
 
+          <div className="mt-5 rounded-2xl border border-[#e8e2d7] bg-white p-4">
+            <h3 className="text-sm font-semibold text-[#41443e]">
+              Live titration curve
+            </h3>
+            <p className="mt-1 text-xs text-[#83817a]">
+              pH changes as sodium hydroxide is added.
+            </p>
+            <svg viewBox="0 0 360 215" className="mt-3 w-full" role="img" aria-label="Graph of pH against sodium hydroxide volume">
+              {[0, 2, 4, 6, 8, 10, 12, 14].map((v) => {
+                const y = 180 - (v / 14) * 150;
+                return (
+                  <g key={v}>
+                    <line x1="40" y1={y} x2="340" y2={y} stroke="#e8e2d7" strokeDasharray="3 4" />
+                    <text x="30" y={y + 3} textAnchor="end" fontSize="9" fill="#83817a">{v}</text>
+                  </g>
+                );
+              })}
+              <line x1="40" y1="30" x2="40" y2="180" stroke="#8b887f" />
+              <line x1="40" y1="180" x2="340" y2="180" stroke="#8b887f" />
+              <path d={titrationPath} fill="none" stroke="#9b8050" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx={currentX} cy={currentY} r="5" fill="#2563eb" stroke="white" strokeWidth="2" />
+              <text x="190" y="207" textAnchor="middle" fontSize="10" fill="#666">NaOH added (mL)</text>
+              <text x="42" y="20" fontSize="10" fill="#666">pH</text>
+            </svg>
+            <p className="text-xs text-[#83817a]">
+              Blue dot = current experiment setting.
+            </p>
+          </div>
+
           <div className="mt-4 grid gap-3 sm:grid-cols-4">
             <Stat label="pH" value={ph.toFixed(2)} accent={accent} />
             <Stat label="Nature" value={nature} accent={accent} />
@@ -721,24 +922,46 @@ function EquilibriumLab() {
   const [pressure, setPressure] = useState(200);
   const [catalyst, setCatalyst] = useState(true);
 
-  const tempFactor = 1 / (1 + Math.exp((temperature - 450) / 60));
-  const yieldPercent = Math.max(
-    1,
-    Math.min(95, tempFactor * (pressure / (pressure + 150)) * 0.72 * 100)
-  );
-  const ratePercent = Math.max(
-    5,
-    Math.min(
-      100,
-      (30 + ((temperature - 200) / 400) * 55) * (0.55 + (pressure / 300) * 0.45) * (catalyst ? 2.1 : 1)
-    )
-  );
+  // Haber reaction: N2(g) + 3H2(g) ⇌ 2NH3(g)
+  // Standard reaction data at 298.15 K; ΔH and ΔS are treated as constant
+  // over this teaching model's temperature range.
+  const R = 8.314462618;
+  const deltaH = -92_220; // J per reaction as written
+  const deltaS = -198.1; // J K−1 per reaction as written
+  const standardPressureBar = 1;
+  // Ideal-gas equilibrium for a stoichiometric 1:3 N2:H2 feed.
+  // Extent ξ ranges from 0 to 1 mol N2 reacted. Pressure is converted
+  // from atm to bar so activities are dimensionless relative to 1 bar.
+  function equilibriumConversion(tempC: number, pressureAtm: number) {
+    const tempK = tempC + 273.15;
+    const standardDeltaG = deltaH - tempK * deltaS;
+    const equilibriumK = Math.exp(-standardDeltaG / (R * tempK));
+    const totalPressureRatio = (pressureAtm * 1.01325) / standardPressureBar;
 
+    function logReactionQuotient(extent: number) {
+      const totalMoles = 4 - 2 * extent;
+      const aN2 = ((1 - extent) / totalMoles) * totalPressureRatio;
+      const aH2 = ((3 - 3 * extent) / totalMoles) * totalPressureRatio;
+      const aNH3 = ((2 * extent) / totalMoles) * totalPressureRatio;
+      return 2 * Math.log(aNH3) - Math.log(aN2) - 3 * Math.log(aH2);
+    }
+
+    const logK = Math.log(equilibriumK);
+    let low = 1e-9;
+    let high = 1 - 1e-9;
+    for (let i = 0; i < 90; i += 1) {
+      const mid = (low + high) / 2;
+      if (logReactionQuotient(mid) < logK) low = mid;
+      else high = mid;
+    }
+    return { conversion: ((low + high) / 2) * 100, equilibriumK };
+  }
+
+  const equilibrium = equilibriumConversion(temperature, pressure);
+  const yieldPercent = equilibrium.conversion;
   const curve = Array.from({ length: 41 }, (_, index) => {
     const t = 200 + index * 10;
-    const tf = 1 / (1 + Math.exp((t - 450) / 60));
-    const y = Math.max(1, Math.min(95, tf * (pressure / (pressure + 150)) * 0.72 * 100));
-    return { t, y };
+    return { t, y: equilibriumConversion(t, pressure).conversion };
   });
   const curvePath = curve
     .map((point, index) => {
@@ -753,7 +976,7 @@ function EquilibriumLab() {
   return (
     <SimCard
       title="Reaction rate and equilibrium (Haber process)"
-      subtitle="For N₂ + 3H₂ ⇌ 2NH₃ (forward reaction exothermic), explore the trade-off between equilibrium yield and rate as you change temperature, pressure and catalyst."
+      subtitle="Explore the equilibrium of N₂ + 3H₂ ⇌ 2NH₃. The model estimates ammonia formation as temperature and pressure change; the catalyst affects rate, not equilibrium."
       accent={accent}
     >
       <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
@@ -764,32 +987,28 @@ function EquilibriumLab() {
             type="button"
             onClick={() => setCatalyst((value) => !value)}
             className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition ${
-              catalyst
-                ? "border-[#cddcc9] bg-[#eef4ec]"
-                : "border-[#eee9df] bg-[#fbfaf7]"
+              catalyst ? "border-[#cddcc9] bg-[#eef4ec]" : "border-[#eee9df] bg-[#fbfaf7]"
             }`}
           >
             <span>
               <span className="block text-sm font-medium text-[#41443e]">Iron catalyst</span>
               <span className="mt-1 block text-xs text-[#83817a]">
-                Speeds up both forward and reverse reactions; does not change equilibrium yield.
+                Speeds up forward and reverse reactions; it does not change Kp or equilibrium composition.
               </span>
             </span>
-            <span
-              className={`ml-4 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition ${
-                catalyst ? "bg-[#5f7c5d]" : "bg-[#d7d2c7]"
-              }`}
-            >
-              <span
-                className={`h-4 w-4 rounded-full bg-white transition ${catalyst ? "translate-x-5" : ""}`}
-              />
+            <span className={`ml-4 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition ${catalyst ? "bg-[#5f7c5d]" : "bg-[#d7d2c7]"}`}>
+              <span className={`h-4 w-4 rounded-full bg-white transition ${catalyst ? "translate-x-5" : ""}`} />
             </span>
           </button>
-          <FormulaBox>Le Chatelier: increase pressure → shifts to fewer gas molecules (NH₃ side)</FormulaBox>
+          <FormulaBox>
+            N₂ + 3H₂ ⇌ 2NH₃ · ΔH° = −92.2 kJ mol⁻¹
+            <br />
+            Higher pressure favours the side with fewer gas molecules.
+          </FormulaBox>
         </div>
 
         <div className="rounded-2xl border border-[#e8e2d7] bg-[#fbfaf7] p-4">
-          <svg viewBox="0 0 360 200" className="h-auto w-full" role="img" aria-label="Equilibrium yield against temperature">
+          <svg viewBox="0 0 360 200" className="h-auto w-full" role="img" aria-label="Calculated equilibrium ammonia conversion against temperature">
             <rect x="8" y="8" width="344" height="184" rx="16" fill="#ffffff" stroke="#ebe5da" />
             {[0, 25, 50, 75, 100].map((tick) => {
               const y = 170 - (tick / 100) * 140;
@@ -805,33 +1024,33 @@ function EquilibriumLab() {
             <path d={curvePath} fill="none" stroke={accent} strokeWidth="2.5" />
             <circle cx={pointX} cy={pointY} r="5" fill="#242722" stroke="#ffffff" strokeWidth="2" />
             <text x="180" y="187" textAnchor="middle" fontSize="8" fill="#8a887f">Temperature (°C) · 200 to 600</text>
-            <text x="48" y="24" fontSize="8" fill="#8b754d" fontWeight="700">
-              Equilibrium NH₃ yield at {pressure} atm
-            </text>
+            <text x="48" y="24" fontSize="8" fill="#8b754d" fontWeight="700">Equilibrium conversion at {pressure} atm</text>
           </svg>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <Stat label="Equilibrium yield" value={`${yieldPercent.toFixed(1)}%`} accent={accent} />
-            <Stat label="Relative rate" value={`${Math.min(100, ratePercent).toFixed(0)}%`} accent={accent} />
+            <Stat label="NH₃ yield" value={`${yieldPercent.toFixed(1)}%`} accent={accent} />
+            <Stat label="Equilibrium Kp" value={equilibrium.equilibriumK.toExponential(2)} accent={accent} />
             <Stat label="Catalyst" value={catalyst ? "Present" : "None"} accent={accent} />
           </div>
           <div className="mt-4 space-y-2">
             <div className="flex items-center justify-between text-xs text-[#77766f]">
-              <span>Yield (thermodynamic)</span>
+              <span>Calculated equilibrium conversion</span>
               <span>{yieldPercent.toFixed(1)}%</span>
             </div>
             <MeterBar value={yieldPercent} color={accent} />
-            <div className="flex items-center justify-between text-xs text-[#77766f]">
-              <span>Rate (kinetic)</span>
-              <span>{Math.min(100, ratePercent).toFixed(0)}%</span>
-            </div>
-            <MeterBar value={Math.min(100, ratePercent)} color="#5f7c5d" />
           </div>
           <div className="mt-4">
             <Note tone="gold">
-              Industry uses a compromise near 450°C and 200 atm with an iron catalyst: high enough pressure for good yield, high enough temperature for a practical rate, and a catalyst to reach equilibrium faster. Lower temperature increases equilibrium yield but makes the reaction too slow.
+              {temperature < 450
+                ? "Lower temperature favours ammonia at equilibrium for this exothermic reaction, but the reaction proceeds more slowly. An iron catalyst improves the rate without changing the equilibrium position."
+                : temperature > 450
+                  ? "Higher temperature makes the reaction faster but reduces the equilibrium amount of ammonia for this exothermic reaction. Higher pressure favours ammonia because the product side has fewer gas molecules."
+                  : "This illustrates the industrial compromise: moderate temperature, elevated pressure and an iron catalyst balance equilibrium yield with a practical reaction rate."}
             </Note>
           </div>
+          <p className="mt-3 text-xs leading-5 text-[#8d8a81]">
+            Model assumptions: ideal gases, an initial 1:3 N₂:H₂ feed, and standard reaction enthalpy and entropy treated as constant with temperature. This is an educational approximation, not an industrial process simulator. The catalyst does not change the calculated equilibrium yield.
+          </p>
         </div>
       </div>
     </SimCard>
@@ -919,51 +1138,155 @@ function CarbonCalculator() {
   );
 }
 
-export default function ChemistrySimulations() {
-  const items: SimulationItem[] = [
-    {
-      id: "atom-builder",
-      label: "Atom builder",
-      blurb: "Protons, neutrons, electrons and shells.",
-      icon: AtomIcon,
-      element: <AtomBuilder />,
-    },
-    {
-      id: "molecule-gallery",
-      label: "3D molecules",
-      blurb: "Shapes, bond angles and polarity.",
-      icon: Box,
-      element: <MoleculeGallery />,
-    },
-    {
-      id: "mole-bench",
-      label: "Stoichiometry bench",
-      blurb: "Limiting reagent, moles and yield.",
-      icon: Scale,
-      element: <MoleBench />,
-    },
-    {
-      id: "ph-lab",
-      label: "pH & titration lab",
-      blurb: "Mix acid and base safely.",
-      icon: Droplets,
-      element: <PhLab />,
-    },
-    {
-      id: "equilibrium",
-      label: "Rates & equilibrium",
-      blurb: "Haber process trade-offs.",
-      icon: Gauge,
-      element: <EquilibriumLab />,
-    },
-    {
-      id: "carbon",
-      label: "Carbon footprint",
-      blurb: "Environmental chemistry choices.",
-      icon: Leaf,
-      element: <CarbonCalculator />,
-    },
-  ];
 
-  return <SimulationWorkbench items={items} accent={accent} />;
+function ReactionLibrary() {
+  const [query, setQuery] = useState("");
+  const [selectedId, setSelectedId] = useState(REACTION_PRESETS[0]?.id ?? "");
+
+  const filteredReactions = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    if (!term) return REACTION_PRESETS;
+    return REACTION_PRESETS.filter((reaction) =>
+      [reaction.name, reaction.equation, reaction.type, reaction.context]
+        .some((value) => value.toLowerCase().includes(term)),
+    );
+  }, [query]);
+
+  const selectedReaction =
+    filteredReactions.find((reaction) => reaction.id === selectedId) ??
+    filteredReactions[0];
+
+  return (
+    <SimCard
+      title="Reaction library"
+      subtitle={`${REACTION_PRESETS.length} balanced reaction models. Search by name, equation, type or context.`}
+      accent={accent}
+    >
+      <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="space-y-3">
+          <label htmlFor="reaction-library-search" className="block text-sm font-medium text-[#55564f]">
+            Search reactions
+          </label>
+          <input
+            id="reaction-library-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="e.g. combustion, acid, photosynthesis..."
+            className="w-full rounded-xl border border-[#e8e2d7] bg-white px-4 py-3 text-sm text-[#363831] outline-none focus:border-[#9b8050]"
+          />
+          <p className="text-xs text-[#77766f]" aria-live="polite">
+            Showing {filteredReactions.length} of {REACTION_PRESETS.length} reactions
+          </p>
+
+          <div className="max-h-[28rem] space-y-2 overflow-y-auto pr-1">
+            {filteredReactions.map((reaction) => (
+              <button
+                key={reaction.id}
+                type="button"
+                onClick={() => setSelectedId(reaction.id)}
+                aria-pressed={selectedReaction?.id === reaction.id}
+                className={`w-full rounded-xl border p-3 text-left transition ${
+                  selectedReaction?.id === reaction.id
+                    ? "border-[#9b8050] bg-[#9b8050]/10"
+                    : "border-[#e8e2d7] bg-white hover:border-[#c8b99e]"
+                }`}
+              >
+                <span className="block text-sm font-semibold text-[#363831]">{reaction.name}</span>
+                <span className="mt-1 block text-xs text-[#77766f]">{reaction.type}</span>
+                <span className="mt-2 block break-words font-mono text-xs text-[#7d6138]">
+                  {reaction.equation.replaceAll("<=>", "⇌").replaceAll("->", "→")}
+                </span>
+              </button>
+            ))}
+            {filteredReactions.length === 0 && (
+              <p className="rounded-xl border border-dashed border-[#d8d0c2] p-5 text-sm text-[#77766f]">
+                No matching reactions. Try another search.
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#e8e2d7] bg-[#fbfaf7] p-5 sm:p-6">
+          {selectedReaction ? (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9b8050]">
+                Reaction details
+              </p>
+              <h3 className="mt-2 text-xl font-semibold text-[#363831]">{selectedReaction.name}</h3>
+              <p className="mt-2 text-sm text-[#77766f]">{selectedReaction.type}</p>
+
+              <div className="my-5 rounded-xl border border-[#e8e2d7] bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#77766f]">
+                  Balanced equation
+                </p>
+                <p className="mt-2 break-words font-mono text-base font-semibold text-[#7d6138]">
+                  {selectedReaction.equation.replaceAll("<=>", "⇌").replaceAll("->", "→")}
+                </p>
+              </div>
+
+              <div className="space-y-4 text-sm leading-6 text-[#55564f]">
+                <section>
+                  <h4 className="font-semibold text-[#363831]">Observations</h4>
+                  <p className="mt-1">{selectedReaction.observations}</p>
+                </section>
+                <section>
+                  <h4 className="font-semibold text-[#363831]">Chemical explanation</h4>
+                  <p className="mt-1">{selectedReaction.explanation}</p>
+                </section>
+                <section>
+                  <h4 className="font-semibold text-[#363831]">Real-world context</h4>
+                  <p className="mt-1">{selectedReaction.context}</p>
+                </section>
+              </div>
+
+              <p className="mt-5 rounded-xl border border-[#d9d2c5] bg-white px-4 py-3 text-xs leading-5 text-[#77766f]">
+                Learning reference only. Observations are descriptions, not instructions for carrying out experiments.
+              </p>
+            </>
+          ) : (
+            <p className="text-sm text-[#77766f]">Select a reaction to explore it.</p>
+          )}
+        </div>
+      </div>
+    </SimCard>
+  );
+}
+
+type ChemistrySimulationId = (typeof SIMULATION_CATALOG)["chemistry"][number]["id"];
+
+const SIMULATION_CONTENT: Record<
+  ChemistrySimulationId,
+  { icon: LucideIcon; element: ReactNode }
+> = {
+  "atom-builder": { icon: AtomIcon, element: <AtomBuilder /> },
+  "periodic-table": { icon: AtomIcon, element: <ElementAndSubstanceExplorer /> },
+  "molecule-gallery": { icon: Box, element: <MoleculeGallery /> },
+  "reaction-library": { icon: FlaskConical, element: <ReactionLibrary /> },
+  "formula-lab": { icon: Scale, element: <FormulaLab /> },
+  "equation-balancer": { icon: FlaskConical, element: <EquationBalancerLab /> },
+  "mole-bench": { icon: Scale, element: <MoleBench /> },
+  "ph-lab": { icon: Droplets, element: <PhLab /> },
+  "reaction-energy": { icon: Gauge, element: <ReactionEnergyLab /> },
+  equilibrium: { icon: Gauge, element: <EquilibriumLab /> },
+  carbon: { icon: Leaf, element: <CarbonCalculator /> },
+};
+
+export default function ChemistrySimulations({
+  selectedSimulationId,
+  onSimulationSelect,
+}: SimulationSelectionProps) {
+  const items: SimulationItem[] = SIMULATION_CATALOG.chemistry.map((simulation) => ({
+    ...simulation,
+    ...SIMULATION_CONTENT[simulation.id],
+  }));
+
+  return (
+    <SimulationWorkbench
+      items={items}
+      accent={accent}
+      activeId={selectedSimulationId}
+      onActiveChange={onSimulationSelect}
+    />
+  );
 }

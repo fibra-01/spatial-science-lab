@@ -17,7 +17,11 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import type { TutorQuiz, TutorResponse } from "@/lib/tutor";
+import {
+  answerTutorRequest,
+  type TutorQuiz,
+  type TutorResponse,
+} from "@/lib/tutor";
 
 type ChatMessage = {
   id: string;
@@ -99,36 +103,16 @@ export default function TutorChat() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/tutor", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: text,
-          labId: selectedLab || undefined,
-          focusLabId: focus?.labId,
-          focusLessonId: focus?.lessonId,
-        }),
+      // Let the existing loading state paint before local retrieval runs.
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+      const answer = answerTutorRequest({
+        message: text,
+        labId: selectedLab || undefined,
+        focusLabId: focus?.labId,
+        focusLessonId: focus?.lessonId,
       });
 
-      let payload: unknown = null;
-      try {
-        payload = await response.json();
-      } catch {
-        payload = null;
-      }
-
-      if (!response.ok) {
-        const message =
-          payload &&
-          typeof payload === "object" &&
-          "error" in payload &&
-          typeof (payload as { error?: unknown }).error === "string"
-            ? (payload as { error: string }).error
-            : "The tutor could not answer that request. Please try again.";
-        throw new Error(message);
-      }
-
-      const answer = payload as TutorResponse | null;
       if (!answer || typeof answer.answer !== "string") {
         throw new Error("The tutor returned an unexpected response.");
       }
@@ -156,7 +140,7 @@ export default function TutorChat() {
       setError(
         caught instanceof Error
           ? caught.message
-          : "Something went wrong while contacting the tutor. Please try again."
+          : "Something went wrong while preparing the tutor response. Please try again."
       );
     } finally {
       setLoading(false);
@@ -317,6 +301,7 @@ export default function TutorChat() {
           />
           <button
             type="submit"
+            aria-label={loading ? "Thinking" : "Send"}
             disabled={loading || !input.trim()}
             className="inline-flex h-[52px] shrink-0 items-center gap-2 rounded-2xl bg-[#242722] px-4 text-sm font-semibold text-white transition hover:bg-[#3d443b] disabled:cursor-not-allowed disabled:opacity-40 sm:px-5"
           >

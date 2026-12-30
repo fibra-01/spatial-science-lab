@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Rocket,
   Zap,
@@ -8,9 +8,24 @@ import {
   Sun,
   Thermometer,
   Magnet,
+  Gauge,
+  Scale,
+  type LucideIcon,
 } from "lucide-react";
-import SimulationWorkbench, { type SimulationItem } from "../SimulationWorkbench";
-import { Control, FormulaBox, MeterBar, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import { SIMULATION_CATALOG } from "@/data/labs/simulationCatalog";
+import SimulationWorkbench, {
+  type SimulationItem,
+  type SimulationSelectionProps,
+} from "../SimulationWorkbench";
+import { Control, FormulaBox, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import {
+  CollisionsLab,
+  EnergyLab,
+  ForcesLab,
+  LensMirrorLab,
+  OhmLawLab,
+  UnitsLab,
+} from "./PhysicsExtraLabs";
 
 const accent = "#5b6f8f";
 
@@ -20,6 +35,7 @@ function ProjectileLab() {
   const [gravity, setGravity] = useState(9.8);
   const [running, setRunning] = useState(false);
   const [time, setTime] = useState(0);
+  const timeRef = useRef(0);
 
   const theta = (angle * Math.PI) / 180;
   const ux = speed * Math.cos(theta);
@@ -35,19 +51,22 @@ function ProjectileLab() {
     const tick = (now: number) => {
       const dt = (now - last) / 1000;
       last = now;
-      setTime((previous) => Math.min(flightTime, previous + dt * 0.8));
+      const next = Math.min(flightTime, timeRef.current + dt * 0.8);
+      timeRef.current = next;
+      setTime(next);
+      if (next >= flightTime) {
+        setRunning(false);
+        return;
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [running, flightTime]);
 
-  useEffect(() => {
-    if (time >= flightTime) setRunning(false);
-  }, [time, flightTime]);
-
   function updateParameter(setter: (value: number) => void, value: number) {
     setter(value);
+    timeRef.current = 0;
     setTime(0);
     setRunning(false);
   }
@@ -98,7 +117,10 @@ function ProjectileLab() {
             <button
               type="button"
               onClick={() => {
-                if (time >= flightTime) setTime(0);
+                if (time >= flightTime) {
+                  timeRef.current = 0;
+                  setTime(0);
+                }
                 setRunning((value) => !value);
               }}
               className="rounded-xl px-4 py-2.5 text-xs font-semibold text-white"
@@ -110,6 +132,7 @@ function ProjectileLab() {
               type="button"
               onClick={() => {
                 setRunning(false);
+                timeRef.current = 0;
                 setTime(0);
               }}
               className="rounded-xl border border-[#e3ded3] bg-white px-4 py-2.5 text-xs font-semibold text-[#55564f]"
@@ -695,51 +718,41 @@ function MagnetLab() {
   );
 }
 
-export default function PhysicsSimulations() {
-  const items: SimulationItem[] = [
-    {
-      id: "projectile",
-      label: "Projectile motion",
-      blurb: "Vectors, gravity and trajectories.",
-      icon: Rocket,
-      element: <ProjectileLab />,
-    },
-    {
-      id: "circuit",
-      label: "Circuit lab",
-      blurb: "Ohm's law, series and parallel.",
-      icon: Zap,
-      element: <CircuitLab />,
-    },
-    {
-      id: "wave",
-      label: "Wave generator",
-      blurb: "Frequency, wavelength and speed.",
-      icon: Waves,
-      element: <WaveLab />,
-    },
-    {
-      id: "optics",
-      label: "Optics bench",
-      blurb: "Snell's law and total internal reflection.",
-      icon: Sun,
-      element: <OpticsLab />,
-    },
-    {
-      id: "thermal",
-      label: "Thermal lab",
-      blurb: "Specific heat capacity and energy.",
-      icon: Thermometer,
-      element: <ThermalLab />,
-    },
-    {
-      id: "magnet",
-      label: "Magnetism lab",
-      blurb: "Fields, compass and motor effect.",
-      icon: Magnet,
-      element: <MagnetLab />,
-    },
-  ];
+type PhysicsSimulationId = (typeof SIMULATION_CATALOG)["physics"][number]["id"];
 
-  return <SimulationWorkbench items={items} accent={accent} />;
+const SIMULATION_CONTENT: Record<
+  PhysicsSimulationId,
+  { icon: LucideIcon; element: ReactNode }
+> = {
+  projectile: { icon: Rocket, element: <ProjectileLab /> },
+  circuit: { icon: Zap, element: <CircuitLab /> },
+  wave: { icon: Waves, element: <WaveLab /> },
+  optics: { icon: Sun, element: <OpticsLab /> },
+  thermal: { icon: Thermometer, element: <ThermalLab /> },
+  magnet: { icon: Magnet, element: <MagnetLab /> },
+  forces: { icon: Gauge, element: <ForcesLab /> },
+  energy: { icon: Zap, element: <EnergyLab /> },
+  collisions: { icon: Rocket, element: <CollisionsLab /> },
+  "lens-mirror": { icon: Sun, element: <LensMirrorLab /> },
+  ohm: { icon: Zap, element: <OhmLawLab /> },
+  units: { icon: Scale, element: <UnitsLab /> },
+};
+
+export default function PhysicsSimulations({
+  selectedSimulationId,
+  onSimulationSelect,
+}: SimulationSelectionProps) {
+  const items: SimulationItem[] = SIMULATION_CATALOG.physics.map((simulation) => ({
+    ...simulation,
+    ...SIMULATION_CONTENT[simulation.id],
+  }));
+
+  return (
+    <SimulationWorkbench
+      items={items}
+      accent={accent}
+      activeId={selectedSimulationId}
+      onActiveChange={onSimulationSelect}
+    />
+  );
 }

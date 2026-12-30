@@ -1,15 +1,28 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   LineChart,
   Triangle,
   Dices,
   TrendingUp,
   Search,
+  Calculator,
+  ChartBar,
+  type LucideIcon,
 } from "lucide-react";
-import SimulationWorkbench, { type SimulationItem } from "../SimulationWorkbench";
+import { SIMULATION_CATALOG } from "@/data/labs/simulationCatalog";
+import SimulationWorkbench, {
+  type SimulationItem,
+  type SimulationSelectionProps,
+} from "../SimulationWorkbench";
 import { Control, FormulaBox, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import {
+  EquationSolverLab,
+  GeometryLab,
+  SequencesLab,
+  StatisticsLab,
+} from "./MathExtraLabs";
 
 const accent = "#7a6a94";
 
@@ -52,12 +65,6 @@ function FunctionGraphLab() {
     }
   }
 
-  const evaluate = (x: number) => {
-    if (mode === "quadratic") return a * x * x + b * x + c;
-    if (mode === "linear") return a * x + b;
-    return a * Math.sin(b * x) + c;
-  };
-
   const px = (x: number) => 34 + ((x + 10) / 20) * 300;
   const py = (y: number) => 188 - ((y + 10) / 20) * 170;
 
@@ -72,7 +79,6 @@ function FunctionGraphLab() {
       parts.push(`${i === 0 ? "M" : "L"}${px(x).toFixed(1)},${py(y).toFixed(1)}`);
     }
     return parts.join(" ");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, a, b, c]);
 
   const expression =
@@ -540,7 +546,6 @@ function CalculusLab() {
       parts.push(`${i === 0 ? "M" : "L"}${px(x).toFixed(1)},${py(a * x * x + b * x + c).toFixed(1)}`);
     }
     return parts.join(" ");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [a, b, c]);
 
   const tangentPath = `M ${px(x0 - 2.6).toFixed(1)} ${py(tangentAt(x0 - 2.6)).toFixed(1)} L ${px(x0 + 2.6).toFixed(1)} ${py(tangentAt(x0 + 2.6)).toFixed(1)}`;
@@ -778,7 +783,6 @@ function RootFinderLab() {
       parts.push(`${i === 0 ? "M" : "L"}${px(x).toFixed(1)},${py(preset.f(x)).toFixed(1)}`);
     }
     return parts.join(" ");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preset]);
 
   return (
@@ -971,44 +975,228 @@ function RootFinderLab() {
   );
 }
 
-export default function MathSimulations() {
-  const items: SimulationItem[] = [
-    {
-      id: "function-graph",
-      label: "Function graph",
-      blurb: "Quadratics, lines and waves with live parameters.",
-      icon: LineChart,
-      element: <FunctionGraphLab />,
-    },
-    {
-      id: "triangle",
-      label: "Triangle trig",
-      blurb: "Sine, cosine and tangent in right triangles.",
-      icon: Triangle,
-      element: <TriangleLab />,
-    },
-    {
-      id: "probability",
-      label: "Probability dice",
-      blurb: "Theoretical vs experimental probability.",
-      icon: Dices,
-      element: <ProbabilityLab />,
-    },
-    {
-      id: "calculus",
-      label: "Calculus tangent",
-      blurb: "Derivatives, tangents and curvature.",
-      icon: TrendingUp,
-      element: <CalculusLab />,
-    },
-    {
-      id: "root-finder",
-      label: "Numerical roots",
-      blurb: "Bisection and Newton–Raphson iteration.",
-      icon: Search,
-      element: <RootFinderLab />,
-    },
-  ];
+function VectorMatrixLab() {
+  const [matrix, setMatrix] = useState({ a: 1, b: 0.5, c: 0, d: 1 });
+  const [vector, setVector] = useState({ x: 3, y: 4 });
+  const [secondVector, setSecondVector] = useState({ x: 2, y: -1 });
 
-  return <SimulationWorkbench items={items} accent={accent} />;
+  const det = matrix.a * matrix.d - matrix.b * matrix.c;
+  const invertible = Math.abs(det) > 1e-12;
+  const inverse = invertible
+    ? {
+        a: matrix.d / det,
+        b: -matrix.b / det,
+        c: -matrix.c / det,
+        d: matrix.a / det,
+      }
+    : null;
+  const magnitude = Math.hypot(vector.x, vector.y);
+  const secondMagnitude = Math.hypot(secondVector.x, secondVector.y);
+  const dot = vector.x * secondVector.x + vector.y * secondVector.y;
+  const angle =
+    magnitude > 0 && secondMagnitude > 0
+      ? (Math.acos(Math.max(-1, Math.min(1, dot / (magnitude * secondMagnitude)))) * 180) /
+        Math.PI
+      : Number.NaN;
+  const transformed = {
+    x: matrix.a * vector.x + matrix.b * vector.y,
+    y: matrix.c * vector.x + matrix.d * vector.y,
+  };
+
+  const scale = 18;
+
+  function updateMatrix(field: keyof typeof matrix, value: string) {
+    const parsed = Number(value);
+    setMatrix((old) => ({ ...old, [field]: Number.isFinite(parsed) ? parsed : 0 }));
+  }
+
+  function updateVector(
+    setter: typeof setVector,
+    field: "x" | "y",
+    value: string,
+  ) {
+    const parsed = Number(value);
+    setter((old) => ({ ...old, [field]: Number.isFinite(parsed) ? parsed : 0 }));
+  }
+
+  return (
+    <SimCard
+      title="Vectors and matrices lab"
+      subtitle="Edit a 2×2 matrix and two 2D vectors to see the determinant, inverse, dot product and transformed vector. The matrix columns show where the unit x and y directions move."
+      accent={accent}
+    >
+      <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[#eee9df] bg-[#fbfaf7] p-4">
+            <p className="text-sm font-semibold text-[#41443e]">Matrix A = [[a, b], [c, d]]</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {(["a", "b", "c", "d"] as const).map((field) => (
+                <label key={field} className="text-xs text-[#77766f]">
+                  {field}
+                  <input
+                    type="number"
+                    step="0.5"
+                    value={matrix[field]}
+                    onChange={(event) => updateMatrix(field, event.target.value)}
+                    className="mt-1 w-full rounded-xl border border-[#e3ded3] bg-white px-3 py-2 text-sm text-[#33352f] outline-none focus:border-[#a58a55]"
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#eee9df] bg-[#fbfaf7] p-4">
+            <p className="text-sm font-semibold text-[#41443e]">Vectors u and v</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div>
+                <p className="text-xs font-medium text-[#77766f]">u = (x, y)</p>
+                <div className="mt-1 grid grid-cols-2 gap-2">
+                  <input
+                    type="number"
+                    aria-label="u x component"
+                    value={vector.x}
+                    onChange={(event) => updateVector(setVector, "x", event.target.value)}
+                    className="rounded-xl border border-[#e3ded3] bg-white px-3 py-2 text-sm outline-none focus:border-[#a58a55]"
+                  />
+                  <input
+                    type="number"
+                    aria-label="u y component"
+                    value={vector.y}
+                    onChange={(event) => updateVector(setVector, "y", event.target.value)}
+                    className="rounded-xl border border-[#e3ded3] bg-white px-3 py-2 text-sm outline-none focus:border-[#a58a55]"
+                  />
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#77766f]">v = (x, y)</p>
+                <div className="mt-1 grid grid-cols-2 gap-2">
+                  <input
+                    type="number"
+                    aria-label="v x component"
+                    value={secondVector.x}
+                    onChange={(event) => updateVector(setSecondVector, "x", event.target.value)}
+                    className="rounded-xl border border-[#e3ded3] bg-white px-3 py-2 text-sm outline-none focus:border-[#a58a55]"
+                  />
+                  <input
+                    type="number"
+                    aria-label="v y component"
+                    value={secondVector.y}
+                    onChange={(event) => updateVector(setSecondVector, "y", event.target.value)}
+                    className="rounded-xl border border-[#e3ded3] bg-white px-3 py-2 text-sm outline-none focus:border-[#a58a55]"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <FormulaBox>
+            |u| = {round(magnitude, 3)} · u · v = {round(dot, 3)} · angle ={" "}
+            {Number.isFinite(angle) ? `${round(angle, 1)}°` : "—"}
+          </FormulaBox>
+          <FormulaBox>
+            det(A) = ({matrix.a})({matrix.d}) − ({matrix.b})({matrix.c}) = {round(det, 3)}
+          </FormulaBox>
+        </div>
+
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[#e8e2d7] bg-[#fbfaf7] p-4">
+            <svg viewBox="0 0 320 240" className="h-auto w-full" role="img" aria-label="Vector and matrix transformation diagram">
+              <rect x="2" y="2" width="316" height="236" rx="16" fill="#ffffff" stroke="#ebe5da" />
+              {[-8, -6, -4, -2, 0, 2, 4, 6, 8].map((tick) => (
+                <g key={tick}>
+                  <line
+                    x1={160 + tick * scale}
+                    x2={160 + tick * scale}
+                    y1="8"
+                    y2="232"
+                    stroke={tick === 0 ? "#cdc5b8" : "#f1ede6"}
+                  />
+                  <line
+                    x1="8"
+                    x2="312"
+                    y1={120 - tick * scale}
+                    y2={120 - tick * scale}
+                    stroke={tick === 0 ? "#cdc5b8" : "#f1ede6"}
+                  />
+                </g>
+              ))}
+              <defs>
+                <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 z" fill={accent} />
+                </marker>
+                <marker id="arrow-sage" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 z" fill="#5f8068" />
+                </marker>
+              </defs>
+              <line x1="160" y1="120" x2={160 + matrix.a * scale} y2={120 - matrix.c * scale} stroke={accent} strokeWidth="3" markerEnd="url(#arrow-purple)" />
+              <line x1="160" y1="120" x2={160 + matrix.b * scale} y2={120 - matrix.d * scale} stroke="#a58a55" strokeWidth="2" strokeDasharray="5 4" markerEnd="url(#arrow-purple)" />
+              <line x1="160" y1="120" x2={160 + vector.x * scale} y2={120 - vector.y * scale} stroke="#5f8068" strokeWidth="3" markerEnd="url(#arrow-sage)" />
+              <line x1="160" y1="120" x2={160 + transformed.x * scale} y2={120 - transformed.y * scale} stroke="#b9755f" strokeWidth="3" markerEnd="url(#arrow-purple)" />
+              <circle cx={160} cy={120} r="3" fill="#242722" />
+              <text x="14" y="224" fontSize="9" fill="#8a887f">purple: transformed u · green: u · dashed: column 2</text>
+            </svg>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <Stat label="|u|" value={round(magnitude, 3)} accent={accent} />
+              <Stat label="u · v" value={round(dot, 3)} accent={accent} />
+              <Stat label="det(A)" value={round(det, 3)} accent={accent} />
+              <Stat label="Transformed u" value={`(${round(transformed.x, 2)}, ${round(transformed.y, 2)})`} accent={accent} />
+            </div>
+          </div>
+
+          {inverse ? (
+            <div className="rounded-2xl border border-[#d9e3d5] bg-[#f2f6f0] p-4 text-sm text-[#465b43]">
+              <p className="font-semibold">Inverse A⁻¹</p>
+              <p className="mt-2 font-mono">
+                [[{round(inverse.a, 3)}, {round(inverse.b, 3)}], [{round(inverse.c, 3)}, {round(inverse.d, 3)}]]
+              </p>
+              <p className="mt-2 text-xs leading-6">
+                Because det(A) ≠ 0, the transformation preserves area (signed scale {round(det, 2)}) and can be reversed. A negative determinant includes a reflection.
+              </p>
+            </div>
+          ) : (
+            <Note tone="rose">
+              det(A) = 0, so the matrix is singular: it collapses the plane onto a line or a point and has no inverse. It cannot be reversed.
+            </Note>
+          )}
+        </div>
+      </div>
+    </SimCard>
+  );
+}
+
+type MathSimulationId = (typeof SIMULATION_CATALOG)["mathematics"][number]["id"];
+
+const SIMULATION_CONTENT: Record<
+  MathSimulationId,
+  { icon: LucideIcon; element: ReactNode }
+> = {
+  "function-graph": { icon: LineChart, element: <FunctionGraphLab /> },
+  "vector-matrix": { icon: TrendingUp, element: <VectorMatrixLab /> },
+  triangle: { icon: Triangle, element: <TriangleLab /> },
+  probability: { icon: Dices, element: <ProbabilityLab /> },
+  calculus: { icon: TrendingUp, element: <CalculusLab /> },
+  "root-finder": { icon: Search, element: <RootFinderLab /> },
+  "equation-solver": { icon: Calculator, element: <EquationSolverLab /> },
+  geometry: { icon: Triangle, element: <GeometryLab /> },
+  statistics: { icon: ChartBar, element: <StatisticsLab /> },
+  sequences: { icon: TrendingUp, element: <SequencesLab /> },
+};
+
+export default function MathSimulations({
+  selectedSimulationId,
+  onSimulationSelect,
+}: SimulationSelectionProps) {
+  const items: SimulationItem[] = SIMULATION_CATALOG.mathematics.map((simulation) => ({
+    ...simulation,
+    ...SIMULATION_CONTENT[simulation.id],
+  }));
+
+  return (
+    <SimulationWorkbench
+      items={items}
+      accent={accent}
+      activeId={selectedSimulationId}
+      onActiveChange={onSimulationSelect}
+    />
+  );
 }

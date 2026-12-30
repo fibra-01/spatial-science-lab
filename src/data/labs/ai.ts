@@ -1,4 +1,5 @@
 import type { LabData } from "./types";
+import { enrichLessons } from "./enrichment";
 
 export const aiLab: LabData = {
   id: "ai",
@@ -12,7 +13,7 @@ export const aiLab: LabData = {
   accentSoft: "#edf4f3",
   accentDeep: "#365a57",
   stageInfo: "Rwanda S1–S6 foundations · Advanced high-school & introductory university",
-  lessons: [
+  lessons: enrichLessons([
     {
       id: "ai-foundations",
       title: "Foundations of Artificial Intelligence",
@@ -126,7 +127,7 @@ export const aiLab: LabData = {
       level: "Intermediate",
       stage: "S2–S5",
       duration: "35 min",
-      simulationId: "classifier",
+      simulationId: "dataset",
       summary:
         "Learn how to collect, clean, explore and split data, why representative data matters, and how to spot data leakage and misleading visualisations.",
       objectives: [
@@ -232,7 +233,7 @@ export const aiLab: LabData = {
       level: "Intermediate",
       stage: "S3–S6",
       duration: "40 min",
-      simulationId: "classifier",
+      simulationId: "ml-playground",
       summary:
         "Compare classification, regression, clustering and dimensionality reduction, and understand how models learn from labelled and unlabelled data.",
       objectives: [
@@ -763,7 +764,7 @@ export const aiLab: LabData = {
       level: "Advanced",
       stage: "S5–S6 & introductory university",
       duration: "40 min",
-      simulationId: "fairness",
+      simulationId: "experiments",
       summary:
         "Evaluate AI systems beyond a single accuracy score, examine fairness and privacy, and design responsible research and human oversight.",
       objectives: [
@@ -865,5 +866,5 @@ export const aiLab: LabData = {
         },
       ],
     },
-  ],
+  ]),
 };

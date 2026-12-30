@@ -1,4 +1,5 @@
 import type { LabData } from "./types";
+import { enrichLessons } from "./enrichment";
 
 export const physicsLab: LabData = {
   id: "physics",
@@ -12,14 +13,14 @@ export const physicsLab: LabData = {
   accentSoft: "#eef1f6",
   accentDeep: "#40516c",
   stageInfo: "Rwanda S1–S6 · Advanced high-school & introductory university",
-  lessons: [
+  lessons: enrichLessons([
     {
       id: "measurements-vectors",
       title: "Measurements, Units and Vectors",
       level: "Foundation",
       stage: "S1–S3",
       duration: "30 min",
-      simulationId: "projectile",
+      simulationId: "units",
       summary:
         "Master SI units, precision and uncertainty, and learn to resolve vectors into components and add them graphically.",
       objectives: [
@@ -216,7 +217,7 @@ export const physicsLab: LabData = {
       level: "Intermediate",
       stage: "S2–S5",
       duration: "35 min",
-      simulationId: "projectile",
+      simulationId: "forces",
       summary:
         "Understand force as an interaction, apply Newton's laws to free-body diagrams and solve problems involving friction and inclined planes.",
       objectives: [
@@ -316,7 +317,7 @@ export const physicsLab: LabData = {
       level: "Intermediate",
       stage: "S3–S5",
       duration: "35 min",
-      simulationId: "thermal",
+      simulationId: "energy",
       summary:
         "Track energy transfers between kinetic, gravitational and thermal stores, and use work and power equations to solve real-world problems.",
       objectives: [
@@ -623,7 +624,7 @@ export const physicsLab: LabData = {
       level: "Intermediate",
       stage: "S3–S5",
       duration: "35 min",
-      simulationId: "optics",
+      simulationId: "lens-mirror",
       summary:
         "Study reflection, refraction and lenses, and use ray diagrams and Snell's law to solve optics problems.",
       objectives: [
@@ -924,5 +925,5 @@ export const physicsLab: LabData = {
         },
       ],
     },
-  ],
+  ]),
 };

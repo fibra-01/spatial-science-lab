@@ -3,11 +3,7 @@ import { BookOpen, Compass, ShieldCheck, Sparkles } from "lucide-react";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import TutorChat from "@/components/tutor/TutorChat";
-import { biologyLab } from "@/data/labs/biology";
-import { chemistryLab } from "@/data/labs/chemistry";
-import { physicsLab } from "@/data/labs/physics";
-import { mathematicsLab } from "@/data/labs/mathematics";
-import { aiLab } from "@/data/labs/ai";
+import { curriculum } from "@/data/curriculum";
 
 export const metadata: Metadata = {
   title: "AI Science Tutor | Spatial Science Lab",
@@ -15,12 +11,7 @@ export const metadata: Metadata = {
     "Ask a curriculum-aligned study tutor for explanations, worked examples, quick quizzes and safe virtual-lab suggestions grounded in the Spatial Science Lab lessons.",
 };
 
-const lessonCount =
-  biologyLab.lessons.length +
-  chemistryLab.lessons.length +
-  physicsLab.lessons.length +
-  mathematicsLab.lessons.length +
-  aiLab.lessons.length;
+const lessonCount = curriculum.length;
 
 export default function TutorPage() {
   return (

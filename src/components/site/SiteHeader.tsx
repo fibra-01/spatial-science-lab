@@ -11,6 +11,7 @@ const links = [
   { href: "/labs/physics", label: "Physics" },
   { href: "/labs/mathematics", label: "Maths" },
   { href: "/labs/ai", label: "AI Science" },
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/tutor", label: "AI Tutor" },
 ];
 

@@ -2,7 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 
-const subjects = ["Molecular science", "Chemistry", "Biology", "Physics"] as const;
+const subjects = [
+  "Molecular science",
+  "Chemistry",
+  "Biology",
+  "Physics",
+  "Mathematics",
+  "AI Science",
+] as const;
 type Subject = (typeof subjects)[number];
 
 function readStringField(value: unknown, field: string): string | null {
@@ -95,7 +102,7 @@ export default function ScienceTutor() {
           maxLength={1000}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          placeholder="For example: Why is a water molecule bent?"
+          placeholder="For example: Why is a water molecule bent? Or how do I solve a quadratic equation?"
           required
         />
         <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
@@ -133,8 +140,10 @@ export default function ScienceTutor() {
           </p>
         ) : (
           <div className="mt-6 rounded-xl border border-white/8 bg-slate-950/40 p-5 text-sm leading-6 text-slate-400">
-            Choose a subject and ask a question. Your question is sent to OpenAI
-            through a server route; the API key is never sent to the browser.
+            Choose a subject and ask a question. The tutor answers from the
+            curated lessons through a server route, so no API key is needed. If
+            an optional server-side OpenAI key is configured, the route can use
+            an external model instead; the key is never sent to the browser.
           </div>
         )}
       </div>
