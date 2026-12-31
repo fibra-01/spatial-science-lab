@@ -219,6 +219,7 @@ describe("connected five-laboratory curriculum", () => {
     const lesson = biologyLab.lessons.find((item) => item.id === "classification-biodiversity");
     expect(lesson).toBeDefined();
     expect(lesson?.stage).toBe("S1–S3 (REB 2026)");
+    expect(lesson?.simulationId).toBe("classification-key");
     expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
     expect(lesson?.sections.some((section) => /taxonomic ranks/i.test(section.heading))).toBe(true);
     expect(lesson?.sections.some((section) => /identification keys/i.test(section.heading))).toBe(true);
