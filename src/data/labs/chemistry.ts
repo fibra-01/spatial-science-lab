@@ -1427,5 +1427,111 @@ export const chemistryLab: LabData = {
         }
       ]
     },
+
+    {
+      id: "metal-extraction",
+      title: "Metal Extraction, Resources and Environmental Impact",
+      level: "Advanced",
+      stage: "S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Relate metal reactivity and ore chemistry to industrial extraction choices, uses, resource economics and environmental protection, with examples relevant to Rwanda.",
+      objectives: [
+        "Distinguish minerals, ores, gangue, native metals and metallurgy.",
+        "Explain how the reactivity series helps predict whether reduction or electrolysis is used to obtain a metal.",
+        "Compare the broad principles of extracting iron, aluminium, copper, sodium, zinc, tantalum and tungsten.",
+        "Relate the physical and chemical properties of metals to their uses.",
+        "Identify environmental and community impacts associated with mining and metal processing.",
+        "Evaluate prevention, pollution-control, rehabilitation and recycling measures using evidence."
+      ],
+      sections: [
+        {
+          heading: "Minerals, ores and metallurgy",
+          body: "A mineral is a naturally occurring substance with a characteristic composition and structure. An ore is a mineral or rock from which a metal or useful material can be extracted economically. Gangue is unwanted material associated with an ore, while a native metal occurs naturally in an uncombined metallic form. Metallurgy is the broad science and technology of obtaining and processing metals. Whether an ore is economically useful depends on concentration, extraction costs, energy, infrastructure, purity requirements and environmental responsibilities."
+        },
+        {
+          heading: "Reactivity determines the extraction route",
+          body: "Metal ions in ores must gain electrons to become neutral metal atoms; this is reduction. Metals below carbon in the reactivity series can often be obtained by reducing suitable compounds with carbon or carbon monoxide. Very reactive metals, such as aluminium and sodium, are too difficult to obtain by ordinary carbon reduction and are produced using electrolysis of suitable molten compounds in industrial systems. Some metals, including tungsten, can be obtained through specialised reduction routes. The chosen method depends on chemistry, energy demand, purity, cost and environmental impact.",
+          formula: "Metal ion + electrons → metal atom (reduction)"
+        },
+        {
+          heading: "Comparing industrial extraction examples",
+          body: "Iron is produced from iron oxides through reduction in a large industrial furnace; carbon monoxide is an important reducing species. Aluminium is obtained by electrolysis because aluminium is highly reactive. Copper can be produced from oxide or sulfide ores through routes that include chemical reduction and electrochemical refining. Sodium is obtained by electrolysis rather than reduction with carbon. Zinc, tantalum and tungsten require routes matched to their ore chemistry and reactivity. These are process comparisons for learning, not instructions for carrying out extraction."
+        },
+        {
+          heading: "Metal resources and uses in Rwanda",
+          body: "Rwanda is associated with mineral resources that include cassiterite (a tin ore), tantalum-bearing coltan ores and wolframite (a tungsten ore). Tin is used in coatings and alloys; tantalum is valued in specialised electronic components; tungsten is used in hard, wear-resistant materials. Iron and steel support construction, while copper is widely used in electrical systems because of its conductivity. A resource becomes valuable through responsible exploration, processing, quality control, safe employment and transparent supply chains."
+        },
+        {
+          heading: "Environmental and social impacts",
+          body: "Mining and metal processing can disturb landscapes, generate dust and other air emissions, consume energy and water, and create waste that may contaminate soil or water if poorly managed. Processing some sulfide ores can release sulfur dioxide, which contributes to air pollution and acid deposition. Impacts depend on the ore, process, site and controls. Responsible operations plan for waste containment, emissions capture, water treatment, monitoring, worker protection, community engagement and rehabilitation of disturbed land."
+        },
+        {
+          heading: "Prevention, recycling and sustainable decisions",
+          body: "Prevention begins during project planning: choose suitable technology, minimise waste and energy use, control emissions, protect water systems and monitor impacts. Reuse and recycling reduce demand for newly mined ore, although collection, separation and recovery also require energy and good systems. Compare extraction methods using recovery, purity, cost, energy demand, emissions, waste, resource availability and long-term community and ecosystem effects. No single method is best for every metal or location."
+        }
+      ],
+      vocabulary: [
+        { term: "Mineral", meaning: "A naturally occurring substance with a characteristic chemical composition and structure." },
+        { term: "Ore", meaning: "A mineral or rock from which a useful metal can be extracted economically." },
+        { term: "Gangue", meaning: "Unwanted material associated with an ore." },
+        { term: "Metallurgy", meaning: "The science and technology of extracting, refining and processing metals." },
+        { term: "Reduction", meaning: "Gain of electrons; in metal extraction, metal ions are converted into metal atoms." },
+        { term: "Electrolysis", meaning: "A process in which electrical energy drives a non-spontaneous chemical change." },
+        { term: "Rehabilitation", meaning: "Actions to restore or stabilise land and ecosystems affected by mining or processing." }
+      ],
+      workedExamples: [
+        {
+          title: "Choosing an extraction principle",
+          problem: "Metal A is less reactive than carbon, while Metal B is more reactive than carbon. Which broad extraction principles are suitable?",
+          steps: [
+            "Compare each metal's position with carbon in the reactivity series.",
+            "Metal A can, in principle, be obtained by reduction of a suitable compound using carbon or carbon monoxide.",
+            "Metal B is too reactive for ordinary carbon reduction and generally requires electrolysis of a suitable molten compound.",
+            "The final industrial choice must also consider ore chemistry, energy, purity, cost and environmental controls."
+          ],
+          answer: "Metal A may be extracted by chemical reduction; Metal B generally requires electrolysis."
+        },
+        {
+          title: "Understanding an environmental trade-off",
+          problem: "A sulfide ore process recovers a useful metal but also produces sulfur dioxide. Explain one impact and two responsible controls.",
+          steps: [
+            "Sulfur dioxide is an air pollutant and can contribute to acid deposition.",
+            "Industrial systems can capture and treat process gases rather than releasing them untreated.",
+            "Continuous emissions monitoring and process optimisation help verify and reduce environmental impact."
+          ],
+          answer: "The gas can contribute to air pollution and acid deposition; capture/treatment and monitoring are two important controls."
+        }
+      ],
+      guidedPractice: [
+        {
+          prompt: "Explain why recycling aluminium can reduce the environmental burden compared with obtaining all aluminium from newly mined ore.",
+          hint: "Consider energy demand, mining, waste and the need to maintain material quality.",
+          solution: "Recycling can reduce demand for new ore and often uses substantially less energy than primary aluminium production. It can also reduce mining waste and land disturbance, although collection, sorting and remelting still require energy and pollution controls."
+        }
+      ],
+      quiz: [
+        {
+          id: "chem-extraction-1",
+          question: "What is gangue?",
+          options: ["The pure metal in an ore", "Unwanted material associated with an ore", "The electrical current used in electrolysis", "A naturally occurring alloy"],
+          answer: 1,
+          explanation: "Gangue is the unwanted material mixed with or associated with an ore."
+        },
+        {
+          id: "chem-extraction-2",
+          question: "Why is electrolysis used to obtain highly reactive metals such as aluminium?",
+          options: ["They are less reactive than carbon", "Their compounds are always soluble in water", "They cannot usually be obtained by ordinary carbon reduction", "They do not form ions"],
+          answer: 2,
+          explanation: "Highly reactive metals are difficult to reduce with carbon, so industrial extraction uses electrolysis of suitable molten compounds."
+        },
+        {
+          id: "chem-extraction-3",
+          question: "Which is an important environmental concern when processing some sulfide ores?",
+          options: ["Formation of pure oxygen", "Release of sulfur dioxide", "Creation of renewable ore", "Removal of all waste automatically"],
+          answer: 1,
+          explanation: "Some sulfide-ore processes can release sulfur dioxide, an air pollutant that can contribute to acid deposition."
+        }
+      ]
+    },
   ]),
 };
