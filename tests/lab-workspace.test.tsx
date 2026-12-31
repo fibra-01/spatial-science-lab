@@ -22,11 +22,11 @@ const EXPECTED_COUNTS = {
   chemistry: 11,
   biology: 8,
   physics: 14,
-  mathematics: 10,
+  mathematics: 11,
   ai: 8,
 } as const;
 
-const EXPECTED_TOTAL = 51;
+const EXPECTED_TOTAL = 52;
 
 const benchItems: SimulationItem[] = [
   {
