@@ -323,6 +323,21 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
   });
 
+
+  it("includes a practical investigation rubric in Biology research", () => {
+    const lesson = biologyLab.lessons.find((item) => item.id === "research");
+    expect(lesson?.sections.some((section) => /practical investigation skills and assessment rubric/i.test(section.heading))).toBe(true);
+    expect(lesson?.quiz.some((question) => /practical report/i.test(question.question))).toBe(true);
+  });
+
+  it("includes measurement uncertainty propagation and graph analysis in Physics", () => {
+    const lesson = physicsLab.lessons.find((item) => item.id === "measurements-vectors");
+    expect(lesson?.objectives.some((objective) => /uncertainties appropriately/i.test(objective))).toBe(true);
+    expect(lesson?.sections.some((section) => /combining uncertainties/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /graph-based experimental analysis/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.some((example) => /measurement uncertainties/i.test(example.title))).toBe(true);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
