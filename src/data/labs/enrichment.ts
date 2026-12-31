@@ -742,6 +742,30 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ],
   },
 
+  "inorganic-salts": {
+    realWorldApplications: [
+      "Water treatment uses precipitation and ion analysis to monitor dissolved minerals and contaminants.",
+      "Agriculture relies on understanding soil nutrients and soluble mineral salts.",
+      "Food and materials testing uses qualitative and quantitative analysis to check composition and quality.",
+    ],
+    misconceptions: [
+      {
+        claim: "Every ionic compound dissolves completely in water.",
+        correction:
+          "Solubility varies with the ions and conditions; many ionic compounds are sparingly soluble or insoluble in water.",
+      },
+      {
+        claim: "A white precipitate uniquely identifies one ion.",
+        correction:
+          "Different ions can form similar-looking precipitates. Identification depends on test conditions, controls and confirmatory evidence.",
+      },
+      {
+        claim: "Spectator ions are absent from the reaction mixture.",
+        correction:
+          "Spectator ions remain in solution; they are omitted only from the net ionic equation because they do not undergo the chemical change.",
+      },
+    ],
+  },
   "solutions-titration": {
     realWorldApplications: [
       "Water-quality laboratories use quantitative analysis to measure acidity and dissolved substances.",
