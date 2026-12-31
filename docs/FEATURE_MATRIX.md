@@ -196,3 +196,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Added **Chemistry in Society, Materials and Waste Management** (S1–S3): everyday chemistry, waste streams, waste hierarchy, hazardous-waste separation, life-cycle trade-offs and community circular-material choices.
 - Added **Carbon, Oxides, Carbonates and Inorganic Carbon Chemistry** (S3–S4): carbon allotropes, complete/incomplete combustion, carbon monoxide hazards, carbon dioxide reactions, carbonate/hydrogencarbonate chemistry, limestone and the carbon cycle.
 - Both lessons include worked examples, guided practice, explained quizzes, real-world applications and misconception corrections. The crosswalk remains Partial pending local case studies and unit-level REB review.
+
+
+### Chemistry gap closure — S6 acid-base equilibria
+
+- Added **Acid–Base Equilibria, Buffers and Salt Hydrolysis** (S6): Lewis and Brønsted–Lowry theories, weak-acid/base equilibria, Ka/Kb/pKa, buffer action, Henderson–Hasselbalch calculations, salt hydrolysis and titration curves.
+- Added regression tests, real-world applications and misconception corrections. The lesson links to the existing pH bench, but the crosswalk explicitly records that the simulation does not yet model every buffer or salt-hydrolysis equilibrium.
