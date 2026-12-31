@@ -89,6 +89,18 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.sections.some((section) => /qualified teacher supervision/i.test(section.body))).toBe(true);
   });
 
+  it("includes an REB S4-S5 thermodynamics lesson with calculation and simulation support", () => {
+    const lesson = chemistryLab.lessons.find((item) => item.id === "thermodynamics");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S4–S5 (REB 2026)");
+    expect(lesson?.simulationId).toBe("reaction-energy");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(5);
+    expect(lesson?.sections.some((section) => /ΔG = ΔH − TΔS/.test(section.formula ?? ""))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
