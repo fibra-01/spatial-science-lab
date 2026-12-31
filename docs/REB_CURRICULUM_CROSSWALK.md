@@ -56,7 +56,7 @@ The 2026 progression runs from chemistry and society/waste management through pe
 | Chemistry and society; waste management | Environmental Chemistry and Sustainability | Partial | Add S1-level chemistry applications, waste classification, management and local case studies. |
 | Atomic structure and mass spectrum | Atomic Structure and the Mole | Partial | Add mass-spectrometry interpretation and the specific S4 outcomes. |
 | Periodic trends | Periodic Table and Periodicity | Partial | Verify all required trends, explanations and application questions. |
-| Inorganic salts and ion identification | No dedicated lesson | Gap | Add salt preparation/properties and qualitative ion analysis with safe, teacher-supervised practical learning. |
+| Inorganic salts and ion identification | Inorganic Salts, Solubility and Ion Identification | Partial | New S2–S3 lesson covers solubility, precipitation, net ionic equations and interpretation of qualitative evidence; still needs the exact REB unit-by-unit ion set, assessment criteria and teacher-reviewed practical rubric. |
 | Carbon and inorganic carbon compounds | Organic Chemistry; Environmental Chemistry | Partial | Add explicit carbon, oxides/carbonates and environmental preparation/use/property outcomes. |
 | Covalent bonding and molecular structures | Chemical Bonding and Structure | Partial | Verify molecular properties, shapes, polarity and structure-property explanations. |
 | Organic chemistry, alkanes, alkenes and alkynes | Organic Chemistry and Functional Groups | Partial | Map named homologous series, reactions, properties and applications across S3/S5. |
