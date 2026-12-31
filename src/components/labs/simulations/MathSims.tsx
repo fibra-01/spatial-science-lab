@@ -17,6 +17,7 @@ import SimulationWorkbench, {
   type SimulationSelectionProps,
 } from "../SimulationWorkbench";
 import { Control, FormulaBox, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import { ComplexPlaneLab } from "./MathTopicLabs";
 import {
   EquationSolverLab,
   GeometryLab,
@@ -1180,6 +1181,7 @@ const SIMULATION_CONTENT: Record<
   geometry: { icon: Triangle, element: <GeometryLab /> },
   statistics: { icon: ChartBar, element: <StatisticsLab /> },
   sequences: { icon: TrendingUp, element: <SequencesLab /> },
+  "complex-plane": { icon: Calculator, element: <ComplexPlaneLab /> },
 };
 
 export default function MathSimulations({
