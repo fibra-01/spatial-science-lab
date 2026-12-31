@@ -35,7 +35,7 @@ REB's broad progression includes biodiversity/classification, ecology and conser
 
 | REB topic area | Existing lesson(s) | Initial status | Work still required |
 |---|---|---|---|
-| Biodiversity and classification | Evolution, Adaptation and Classification | Partial | Dedicated classification keys, kingdoms/major groups, local biodiversity and grade-specific classification outcomes. |
+| Biodiversity and classification | Classification, Biodiversity and Identification; Evolution, Adaptation and Classification | Partial | New S1–S3 lesson adds taxonomic ranks, broad organism groups, dichotomous keys, biodiversity levels and in situ/ex situ conservation; local species case studies and full unit mapping remain. |
 | Ecology and conservation | Ecology, Ecosystems and Conservation | Partial | Map S1–S6 ecosystem concepts, population/community relationships, human impacts, conservation practice and data interpretation. |
 | Organisation and maintenance of life | Cell Biology; Human Biology; Plant Biology | Partial | Check chemical basis of life, plant/animal structure, transport, nutrition, gas exchange and homeostasis against each grade's outcomes. |
 | Reproduction | Reproduction and Development | Partial | Separate plant and animal reproduction outcomes, development, inheritance links and age-appropriate health content. |
