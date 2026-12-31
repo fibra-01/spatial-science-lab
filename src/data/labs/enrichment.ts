@@ -1161,6 +1161,32 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ]
   },
 
+
+  "chemistry-society-waste": {
+    realWorldApplications: [
+      "Community composting can return suitable organic matter to soils when managed to avoid contamination.",
+      "Separate collection of batteries and electronic waste supports specialist material recovery and reduces inappropriate disposal.",
+      "Material-life-cycle comparisons help schools and communities choose durable, reusable products."
+    ],
+    misconceptions: [
+      { claim: "Everything labelled recyclable is recycled in every community.", correction: "Actual recycling depends on local collection, sorting, processing capacity and market demand; check local arrangements." },
+      { claim: "Recycling is always the best first action.", correction: "Preventing unnecessary material use and reusing products can avoid more impacts than processing waste after it is created." },
+      { claim: "All waste can safely be placed in one bin if it is later sorted.", correction: "Batteries, electronic waste, oils and healthcare waste may require separate collection to protect people, workers and the environment." }
+    ]
+  },
+  "carbon-inorganic-compounds": {
+    realWorldApplications: [
+      "Graphite is used in electrodes and some battery technologies because its layers conduct electricity.",
+      "Limestone and lime are important raw materials in construction, agriculture and water treatment.",
+      "Carbon dioxide is monitored in climate science and is used in some controlled industrial and food processes."
+    ],
+    misconceptions: [
+      { claim: "Carbon dioxide and carbon monoxide have the same hazard profile.", correction: "Carbon dioxide is a greenhouse gas and can be hazardous at high concentrations, while carbon monoxide is acutely toxic because it interferes with oxygen transport." },
+      { claim: "Diamond and graphite have different chemical elements.", correction: "Both are allotropes made only of carbon; their different structures produce different physical properties." },
+      { claim: "Every carbonate is insoluble in water.", correction: "Solubility depends on the cation and conditions; many carbonates are sparingly soluble, while alkali-metal and ammonium carbonates are generally soluble." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {
