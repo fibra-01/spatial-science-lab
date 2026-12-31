@@ -16,6 +16,7 @@ import {
 import {
   KW,
   calculateTitrationPH,
+  calculateBufferPH,
   indicatorColor,
   INDICATORS,
   pHFromHydrogen,
@@ -201,6 +202,30 @@ describe("pH, titration and water autoionization", () => {
     expect(ultraDilute).toBeGreaterThan(6.9);
     expect(ultraDilute).toBeLessThan(7);
     expect(2 * KW).toBeCloseTo(2e-14, 20);
+  });
+
+
+  it("calculates buffer pH and the effect of small acid or base additions", () => {
+    const equalBuffer = calculateBufferPH(4.76, 0.5, 0.5);
+    expect(equalBuffer?.initialPH).toBeCloseTo(4.76, 9);
+    expect(equalBuffer?.finalPH).toBeCloseTo(4.76, 9);
+    expect(equalBuffer?.changePH).toBeCloseTo(0, 9);
+
+    const addedAcid = calculateBufferPH(4.76, 0.5, 0.5, 0.1);
+    expect(addedAcid?.finalPH).toBeCloseTo(4.76 + Math.log10(0.4 / 0.6), 9);
+    expect(addedAcid?.changePH).toBeLessThan(0);
+
+    const addedBase = calculateBufferPH(4.76, 0.5, 0.5, -0.1);
+    expect(addedBase?.finalPH).toBeCloseTo(4.76 + Math.log10(0.6 / 0.4), 9);
+    expect(addedBase?.changePH).toBeGreaterThan(0);
+  });
+
+  it("rejects invalid or exhausted buffer components", () => {
+    expect(calculateBufferPH(Number.NaN, 0.5, 0.5)).toBeNull();
+    expect(calculateBufferPH(4.76, 0, 0.5)).toBeNull();
+    expect(calculateBufferPH(4.76, 0.5, 0)).toBeNull();
+    expect(calculateBufferPH(4.76, 0.5, 0.5, 0.5)).toBeNull();
+    expect(calculateBufferPH(4.76, 0.5, 0.5, -0.5)).toBeNull();
   });
 
   it("handles invalid inputs and indicator edge cases safely", () => {
