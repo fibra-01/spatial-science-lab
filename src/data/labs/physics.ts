@@ -1089,5 +1089,52 @@ export const physicsLab: LabData = {
         { id: "phys-circular-3", question: "Which conditions are required for static equilibrium?", options: ["Zero resultant force only", "Zero resultant moment only", "Zero resultant force and zero resultant moment", "Constant speed only"], answer: 2, explanation: "Both translational and rotational equilibrium are required." }
       ]
     },
+    {
+      id: "shm-wave-interference",
+      title: "Simple Harmonic Motion, Superposition and Interference",
+      level: "Advanced",
+      stage: "S5–S6 (REB 2026)",
+      duration: "50 min",
+      summary: "Model simple harmonic motion, interpret displacement and velocity relationships, and explain superposition, standing waves, interference and diffraction.",
+      objectives: [
+        "Define simple harmonic motion and identify its restoring-acceleration condition.",
+        "Interpret displacement, velocity and acceleration in SHM.",
+        "Use angular frequency and period relationships in basic SHM calculations.",
+        "Explain superposition and distinguish constructive from destructive interference.",
+        "Describe how standing waves form and identify nodes and antinodes.",
+        "Explain diffraction and the factors that affect its prominence."
+      ],
+      sections: [
+        { heading: "What is simple harmonic motion?", body: "Simple harmonic motion (SHM) is oscillation in which acceleration is directly proportional to displacement from equilibrium and directed towards equilibrium. The negative sign in the defining equation indicates this opposite direction. The ideal model assumes a restoring influence proportional to displacement and negligible energy loss.", formula: "a = −ω²x" },
+        { heading: "Displacement, velocity and acceleration", body: "For ideal SHM, displacement varies sinusoidally with time. Velocity is greatest as the object passes through equilibrium and zero at the turning points. Acceleration is zero at equilibrium and has greatest magnitude at the turning points. Acceleration always points back towards equilibrium.", formula: "x = A cos(ωt); v = −Aω sin(ωt); a = −ω²x" },
+        { heading: "Period and angular frequency", body: "Amplitude A is the maximum displacement from equilibrium. Period T is the time for one complete oscillation, frequency f is the number of oscillations per second, and angular frequency ω is measured in radians per second. For an ideal mass-spring system, the period depends on mass and spring stiffness. For a simple pendulum at small angles, the period depends on length and gravitational field strength.", formula: "f = 1/T; ω = 2πf; T_spring = 2π√(m/k); T_pendulum ≈ 2π√(L/g)" },
+        { heading: "Superposition and interference", body: "When waves overlap, the resultant displacement is the algebraic sum of their individual displacements. This is the principle of superposition. For coherent waves, constructive interference occurs when they arrive in phase and reinforce one another; destructive interference occurs when they arrive in antiphase and reduce the resultant amplitude. Interference redistributes energy rather than making energy disappear.", formula: "Path difference: constructive = nλ; destructive = (n + ½)λ" },
+        { heading: "Standing waves, nodes and antinodes", body: "A standing wave can form when two waves of the same frequency and similar amplitude travel in opposite directions and superpose. Nodes are points of permanent zero displacement; antinodes are points of maximum oscillation. Adjacent nodes are separated by half a wavelength. Standing waves occur in strings, air columns and other resonant systems." },
+        { heading: "Diffraction and wave behaviour", body: "Diffraction is the spreading of waves as they pass through an opening or around an obstacle. It is most noticeable when the opening or obstacle size is comparable to the wavelength. Longer wavelengths generally diffract more strongly for the same opening. Diffraction and interference together explain patterns observed with water, sound and light waves." }
+      ],
+      vocabulary: [
+        { term: "Simple harmonic motion", meaning: "Oscillation where acceleration is proportional to displacement and directed towards equilibrium." },
+        { term: "Amplitude", meaning: "Maximum displacement from the equilibrium position." },
+        { term: "Angular frequency", meaning: "Rate of change of phase, measured in radians per second." },
+        { term: "Superposition", meaning: "The principle that overlapping wave displacements add algebraically." },
+        { term: "Interference", meaning: "Result of superposition that produces reinforcement or reduction in amplitude." },
+        { term: "Node", meaning: "Point on a standing wave with zero displacement at all times." },
+        { term: "Antinode", meaning: "Point on a standing wave with maximum displacement amplitude." },
+        { term: "Diffraction", meaning: "Spreading of waves as they pass an opening or obstacle." }
+      ],
+      workedExamples: [
+        { title: "Period of a mass-spring oscillator", problem: "A 0.50 kg mass is attached to a spring of stiffness 200 N/m. Estimate the ideal oscillation period.", steps: ["Use T = 2π√(m/k).", "Substitute T = 2π√(0.50/200).", "The ratio is 0.0025 and its square root is 0.050.", "T = 2π × 0.050 ≈ 0.314 s."], answer: "The ideal period is approximately 0.31 s." },
+        { title: "Interference from path difference", problem: "Two coherent waves of wavelength 0.40 m arrive with a path difference of 0.20 m. What type of interference is expected?", steps: ["Compare the path difference with the wavelength.", "0.20 m = 0.5 × 0.40 m = λ/2.", "A half-wavelength path difference corresponds to antiphase arrival."], answer: "Destructive interference is expected for ideal coherent waves." }
+      ],
+      guidedPractice: [
+        { prompt: "An oscillator has a period of 0.25 s. Calculate its frequency and angular frequency.", hint: "Use f = 1/T and ω = 2πf.", solution: "f = 1/0.25 = 4.0 Hz. ω = 2π × 4.0 ≈ 25.1 rad/s." }
+      ],
+      quiz: [
+        { id: "phys-shm-1", question: "In SHM, where is the speed greatest?", options: ["At maximum positive displacement", "At equilibrium", "At maximum negative displacement", "It is constant"], answer: 1, explanation: "The oscillator passes equilibrium at maximum speed; its speed is zero at the turning points." },
+        { id: "phys-shm-2", question: "What is a node on a standing wave?", options: ["A point of maximum displacement", "A point of permanent zero displacement", "A point where wave speed is zero everywhere", "A source of energy"], answer: 1, explanation: "A node remains at zero displacement because the overlapping waves cancel there." },
+        { id: "phys-shm-3", question: "When is diffraction most noticeable?", options: ["When an opening is much larger than the wavelength", "When the opening is comparable to the wavelength", "Only in a vacuum", "Only for sound"], answer: 1, explanation: "Diffraction is strongest when the aperture or obstacle dimension is comparable to the wavelength." },
+        { id: "phys-shm-4", question: "What is the path difference for ideal destructive interference?", options: ["An integer multiple of wavelength", "A half-integer multiple of wavelength", "Always zero", "One quarter of a wavelength only"], answer: 1, explanation: "For coherent waves, destructive interference occurs at path differences of (n + 1/2)λ." }
+      ]
+    },
   ]),
 };
