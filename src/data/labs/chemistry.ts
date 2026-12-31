@@ -1213,7 +1213,7 @@ export const chemistryLab: LabData = {
         },
         {
           heading: "Ligands and complex ions",
-          body: "A ligand is an ion or molecule that donates a lone pair of electrons to a central metal ion, forming a coordinate (dative covalent) bond. A complex ion contains a central metal ion surrounded by ligands. Examples include [Cu(H₂O)₆]²⁺ and [Fe(CN)₆]⁴⁻. Coordination number counts the donor atoms bonded to the central metal; it is not necessarily the number of ligand molecules when a ligand has more than one donor atom.",
+          body: "A ligand is an ion or molecule that donates a lone pair of electrons to a central metal ion, forming a coordinate bond (also called a dative covalent bond). A complex ion contains a central metal ion surrounded by ligands. Examples include [Cu(H₂O)₆]²⁺ and [Fe(CN)₆]⁴⁻. Coordination number counts the donor atoms bonded to the central metal; it is not necessarily the number of ligand molecules when a ligand has more than one donor atom.",
           formula: "[Cu(H₂O)₆]²⁺; [Fe(CN)₆]⁴⁻"
         },
         {
