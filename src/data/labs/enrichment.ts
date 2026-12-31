@@ -967,6 +967,49 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
           "Overall accuracy can hide poor performance for subgroups or rare cases; safety also requires testing for bias, robustness, privacy and misuse risks.",
       },
     ],
+  },,
+
+  "transition-metals": {
+    realWorldApplications: [
+      "Iron-based catalysts support large-scale ammonia production for fertilisers.",
+      "Nickel-containing alloys are used where strength and corrosion resistance are important.",
+      "Copper compounds and complex ions are studied in analytical chemistry and materials science."
+    ],
+    misconceptions: [
+      {
+        claim: "Every d-block element is a transition element.",
+        correction: "Under the common school definition, a transition element must form at least one stable ion with an incomplete d subshell; zinc is a standard borderline example."
+      },
+      {
+        claim: "The colour of a transition-metal ion uniquely identifies it.",
+        correction: "Colour depends on oxidation state, ligand, geometry and conditions; it is supporting evidence, not a unique identification."
+      },
+      {
+        claim: "A catalyst changes the equilibrium position.",
+        correction: "A catalyst speeds both forward and reverse reactions and helps equilibrium be reached sooner without changing the equilibrium constant at fixed temperature."
+      }
+    ]
+  },
+  "radioactivity": {
+    realWorldApplications: [
+      "Medical imaging and carefully planned radiotherapy use selected radioisotopes under clinical controls.",
+      "Industrial gauges can monitor material thickness without direct contact.",
+      "Radiometric methods help estimate the age of suitable geological and archaeological materials."
+    ],
+    misconceptions: [
+      {
+        claim: "Radioactive decay can be switched off by ordinary heating or cooling.",
+        correction: "Ordinary physical and chemical conditions do not meaningfully change the nuclear decay rate of a given nuclide."
+      },
+      {
+        claim: "Half-life means half of every individual atom decays at one exact moment.",
+        correction: "Individual decay is random; half-life describes the expected statistical reduction in a large population."
+      },
+      {
+        claim: "All radiation has the same penetrating ability and biological effect.",
+        correction: "Alpha, beta and gamma radiation differ in charge, mass, interaction with matter and shielding requirements; risk also depends on exposure circumstances."
+      }
+    ]
   },
 };
 
