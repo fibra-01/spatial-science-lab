@@ -232,3 +232,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Extended the pH virtual lab with a **Salt Hydrolysis Explorer** comparing idealised strong-acid/strong-base, weak-acid/strong-base and strong-acid/weak-base salts. The calculation helper and tests cover neutral, alkaline and acidic outcomes; the UI explicitly documents its equilibrium approximations and limitations.
 
 - Extended the Physics units virtual lab with a measurement-uncertainty bench (measured interval and percentage uncertainty) and a graph-gradient explorer. These interactive controls complement the measurement lesson's uncertainty propagation and practical graph-analysis outcomes.
+
+
+### Tutor API request hardening
+
+- The tutor API now enforces an 8 KiB JSON body limit while streaming the request, validates the parsed JSON, bounds the in-process address-tracking map, and returns a `Retry-After` header when the per-address request limit is reached.
+- Added route tests for oversized bodies and the retry delay. The rate limiter remains best-effort and process-local; a shared store and trusted-proxy configuration are required for robust multi-instance production enforcement.
