@@ -65,12 +65,12 @@ export function ClassificationKeyLab() {
             <span className="text-xs font-semibold uppercase tracking-wide text-[#7c806f]">Identification progress</span>
             <span className="text-xs text-[#77776f]">Step {finished ? path.length : path.length + 1}</span>
           </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e8e4dc]">
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e8e4dc]" role="progressbar" aria-label="Identification progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={finished ? 100 : Math.min(90, (path.length + 1) * 20)}>
             <div className="h-full rounded-full bg-[#7a9a78] transition-all" style={{ width: finished ? "100%" : `${Math.min(90, (path.length + 1) * 20)}%` }} />
           </div>
           {!finished ? (
             <>
-              <h3 className="mt-6 text-lg font-semibold text-[#3e443c]">{current.question}</h3>
+              <h3 aria-live="polite" className="mt-6 text-lg font-semibold text-[#3e443c]">{current.question}</h3>
               <p className="mt-2 text-sm leading-6 text-[#77776f]">Choose the statement that matches the organism&apos;s observable features. If a feature cannot be observed, do not guess; gather better evidence.</p>
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <button type="button" onClick={() => setPath((previous) => [...previous, true])} className="rounded-xl border border-[#c9d8c5] bg-white px-4 py-3 text-sm font-semibold text-[#4f6e4c] transition hover:bg-[#f1f6ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5f7c5d]">Yes</button>
@@ -80,7 +80,7 @@ export function ClassificationKeyLab() {
           ) : (
             <>
               <span className="mt-6 inline-flex rounded-full bg-[#eaf1e7] px-3 py-1 text-xs font-semibold text-[#4f6e4c]">Key result</span>
-              <h3 className="mt-3 text-2xl font-semibold text-[#3e443c]">{current.result}</h3>
+              <h3 aria-live="polite" className="mt-3 text-2xl font-semibold text-[#3e443c]">{current.result}</h3>
               <p className="mt-2 text-sm leading-6 text-[#77776f]">{current.explanation}</p>
               <button type="button" onClick={() => setPath([])} className="mt-5 rounded-xl border border-[#c9d8c5] bg-white px-4 py-2.5 text-sm font-semibold text-[#4f6e4c] hover:bg-[#f1f6ef]">Start a new identification</button>
             </>
