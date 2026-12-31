@@ -1134,6 +1134,20 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ]
   },
 
+
+  "wiring-electronics": {
+    realWorldApplications: [
+      "Parallel circuits allow lighting and appliances in buildings to operate independently.",
+      "Fuses, circuit breakers and residual-current devices provide different forms of electrical fault protection.",
+      "Diodes, LEDs, capacitors and transistors are building blocks in power supplies, sensors and digital electronics."
+    ],
+    misconceptions: [
+      { claim: "A fuse makes any electrical circuit safe to touch after it operates.", correction: "A fuse interrupts overcurrent, but equipment may still be connected to a dangerous supply or contain stored energy; faults must be handled by qualified people." },
+      { claim: "The protective earth conductor carries the normal operating current of an appliance.", correction: "In a correctly functioning conventional system, protective earth is a safety path for certain fault conditions, not the normal load return path." },
+      { claim: "A circuit breaker and a residual-current device detect exactly the same fault.", correction: "An overcurrent breaker responds to specified current overloads or short circuits; an RCD detects an imbalance that may indicate current taking an unintended path." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {
