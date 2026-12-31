@@ -1012,6 +1012,27 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ]
   },
 
+  "cosmology": {
+    realWorldApplications: [
+      "Astronomers use galaxy redshifts and distance estimates to study large-scale cosmic expansion.",
+      "Satellite and ground-based observatories measure the cosmic microwave background and map its small temperature variations.",
+      "Stellar-evolution models help interpret the ages and populations of stars in galaxies."
+    ],
+    misconceptions: [
+      {
+        claim: "The Big Bang was an explosion from one point into empty space.",
+        correction: "The Big Bang model describes the expansion of space from an earlier hot, dense state; it is not an ordinary explosion into pre-existing space."
+      },
+      {
+        claim: "Every galaxy is moving away from the Milky Way because the Milky Way is at the centre.",
+        correction: "Large-scale expansion is seen throughout the universe; there is no special central location implied by Hubble's law."
+      },
+      {
+        claim: "Hubble's law gives the exact velocity of every nearby galaxy.",
+        correction: "Local gravitational and peculiar motions can be significant, so the simple relation is most useful for large-scale cosmic expansion."
+      }
+    ]
+  },
   "metal-extraction": {
     realWorldApplications: [
       "Tin from cassiterite, tantalum-bearing minerals and tungsten ores are important examples in Rwanda's mineral-resource context.",
