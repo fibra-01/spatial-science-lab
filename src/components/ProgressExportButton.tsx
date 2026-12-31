@@ -3,6 +3,7 @@
 import { Download } from "lucide-react";
 import type { LabData } from "@/data/labs/types";
 import type { ProgressState } from "@/lib/progress";
+import { buildProgressExport } from "@/lib/progress-export";
 
 export default function ProgressExportButton({
   progress,
@@ -12,40 +13,7 @@ export default function ProgressExportButton({
   labs: LabData[];
 }) {
   function exportProgress() {
-    const lessons = labs.flatMap((lab) =>
-      lab.lessons.map((lesson) => {
-        const key = `${lab.id}:${lesson.id}`;
-        const completion = progress.completedLessons[key];
-        return {
-          labId: lab.id,
-          laboratory: lab.name,
-          lessonId: lesson.id,
-          lesson: lesson.title,
-          level: lesson.level,
-          completed: Boolean(completion),
-          completedAt: completion?.completedAt ?? null,
-          lastViewedAt: progress.lessonViews[key] ?? null,
-        };
-      }),
-    );
-
-    const payload = {
-      product: "Spatial Science Lab",
-      formatVersion: 1,
-      exportedAt: new Date().toISOString(),
-      storage: "This browser only; this file is not uploaded anywhere.",
-      summary: {
-        laboratories: labs.length,
-        lessons: lessons.length,
-        completedLessons: lessons.filter((lesson) => lesson.completed).length,
-        quizAttempts: progress.quizAttempts.length,
-      },
-      lessons,
-      bestScores: progress.bestScores,
-      quizAttempts: progress.quizAttempts,
-      questionStats: progress.questionStats,
-      lastLesson: progress.lastLesson,
-    };
+    const payload = buildProgressExport(progress, labs);
 
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: "application/json;charset=utf-8",
@@ -57,7 +25,7 @@ export default function ProgressExportButton({
       .toISOString()
       .slice(0, 10)}.json`;
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return (
