@@ -112,6 +112,7 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.sections.some((section) => /ligand exchange/i.test(section.heading))).toBe(true);
     expect(lesson?.sections.some((section) => /geometrical isomerism/i.test(section.body))).toBe(true);
     expect(lesson?.sections.some((section) => /magnetic properties/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /confirmatory evidence/i.test(section.heading))).toBe(true);
     expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
     expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
@@ -124,6 +125,10 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.objectives.length).toBeGreaterThanOrEqual(5);
     expect(lesson?.sections.some((section) => /half-life/i.test(section.heading))).toBe(true);
     expect(lesson?.sections.some((section) => /never by seeking or handling radioactive sources/i.test(section.body))).toBe(true);
+    expect(lesson?.sections.some((section) => /Electric and magnetic fields/i.test(section.body))).toBe(true);
+    expect(lesson?.sections.some((section) => /fission and fusion/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /age estimation/i.test(section.heading))).toBe(true);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(4);
     expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
     expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
