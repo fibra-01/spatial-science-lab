@@ -427,6 +427,7 @@ export const biologyLab: LabData = {
         "Explain carbon and nitrogen cycling and factors affecting population size.",
         "Discuss conservation challenges and opportunities in Rwanda and beyond.",
         "Compare Rwanda's montane rainforest, savannah, volcanic and wetland ecosystems using habitat and conservation evidence.",
+        "Use quadrat sampling and transects to estimate abundance and describe distribution while reducing sampling bias.",
       ],
       sections: [
         {
@@ -447,6 +448,10 @@ export const biologyLab: LabData = {
           body: "Nyungwe National Park is a montane rainforest in the Albertine Rift with rich plant, bird and primate diversity; its forest and wetland habitats also contribute to important water catchments. Akagera National Park contains a mosaic of savannah, lakes and wetlands that supports savannah-adapted mammals and diverse birdlife. Volcanoes National Park protects high-altitude volcanic habitats, including forest and bamboo zones that support mountain gorillas and other wildlife. Wetlands such as Rugezi and those around lakes provide habitat, store water and help regulate floods. These examples show why conservation must protect different habitats rather than treating Rwanda as one uniform ecosystem."
         },
         {
+          heading: "Field sampling and biodiversity measurement",
+          body: "A quadrat is a square frame used to sample plants or other organisms that do not move far. Place quadrats at random locations to reduce selection bias, repeat the sample and calculate a mean abundance or percentage cover. A line or belt transect records organisms along a defined path and is useful for studying changes across an environmental gradient, such as from a river edge to drier ground. Species richness is the number of different species recorded; it does not by itself describe how evenly individuals are distributed. Sampling effort, season, habitat and detection limits affect comparisons. Field investigations require teacher guidance and appropriate permissions; observe without damaging habitats or disturbing wildlife.",
+        },
+        {
           heading: "Biodiversity and conservation",
           body: "Biodiversity includes genetic, species and ecosystem diversity. Conservation protects habitats, maintains genetic variation and supports ecosystem services such as clean water, pollination and climate regulation. Threats include habitat loss, pollution, invasive species, overexploitation and climate change. Sustainable practices balance human needs with long-term ecosystem health.",
         },
@@ -459,6 +464,10 @@ export const biologyLab: LabData = {
         { term: "Nitrogen fixation", meaning: "Conversion of atmospheric nitrogen into compounds that plants can use." },
         { term: "Montane rainforest", meaning: "A high-elevation forest ecosystem with cool, often humid conditions and distinctive species communities." },
         { term: "Wetland", meaning: "An ecosystem where water covers or saturates the soil for part or all of the year." },
+        { term: "Quadrat", meaning: "A frame of known area used to sample the abundance or cover of organisms in a habitat." },
+        { term: "Transect", meaning: "A line or strip along which organisms and environmental conditions are recorded." },
+        { term: "Species richness", meaning: "The number of different species recorded in a sample or area." },
+        { term: "Sampling bias", meaning: "A systematic tendency for a sampling method or location to over-represent some parts of a population." },
       ],
       workedExamples: [
         {
@@ -471,6 +480,17 @@ export const biologyLab: LabData = {
             "Only 1% of producer energy reaches secondary consumers overall.",
           ],
           answer: "About 500 kJ reaches secondary consumers.",
+        },
+        {
+          title: "Estimating plant abundance from quadrats",
+          problem: "Five 1 m² quadrats contain 4, 6, 5, 3 and 7 plants of a species. Estimate the mean density and the number expected in a 100 m² habitat if the sample is representative.",
+          steps: [
+            "Add the counts: 4 + 6 + 5 + 3 + 7 = 25 plants.",
+            "Divide by five quadrats: mean = 25 ÷ 5 = 5 plants per 1 m².",
+            "Estimate the 100 m² habitat total: 5 × 100 = 500 plants.",
+            "State the assumption: the sampled quadrats represent the wider habitat."
+          ],
+          answer: "The estimated mean density is 5 plants/m² and the estimated total is 500 plants, subject to sampling uncertainty and representativeness."
         },
         {
           title: "Predicting population change",
@@ -514,6 +534,13 @@ export const biologyLab: LabData = {
           options: ["Nyungwe — montane rainforest", "Akagera — alpine glacier", "Volcanoes — open ocean reef", "Rugezi — desert dune system"],
           answer: 0,
           explanation: "Nyungwe protects a major montane rainforest; Akagera includes savannah and wetlands, while Volcanoes protects high-altitude volcanic habitats."
+        },
+        {
+          id: "bio-ecology-4",
+          question: "Why are quadrats often placed at random locations when estimating plant abundance?",
+          options: ["To guarantee the highest plant count", "To reduce selection bias and make the sample more representative", "To avoid recording the sample area", "To ensure every quadrat has the same species"],
+          answer: 1,
+          explanation: "Random placement reduces the risk of choosing only unusually dense or sparse patches, although adequate repeats are still needed."
         },
         {
           id: "bio-ecology-2",
