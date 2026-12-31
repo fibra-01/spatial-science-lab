@@ -214,6 +214,20 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
   });
 
+
+  it("includes S1-S3 classification, identification and biodiversity learning", () => {
+    const lesson = biologyLab.lessons.find((item) => item.id === "classification-biodiversity");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S1–S3 (REB 2026)");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
+    expect(lesson?.sections.some((section) => /taxonomic ranks/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /identification keys/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /biodiversity and conservation/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
