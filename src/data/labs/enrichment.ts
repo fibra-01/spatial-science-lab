@@ -742,6 +742,31 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ],
   },
 
+  "solutions-titration": {
+    realWorldApplications: [
+      "Water-quality laboratories use quantitative analysis to measure acidity and dissolved substances.",
+      "Food and materials laboratories use standard solutions and titration to check product composition.",
+      "Environmental monitoring compares measured concentrations with evidence-based quality limits.",
+    ],
+    misconceptions: [
+      {
+        claim: "The endpoint and equivalence point mean exactly the same thing.",
+        correction:
+          "The equivalence point is defined by the reaction's stoichiometric amounts; the endpoint is the observed indicator change and should be chosen to occur close to it.",
+      },
+      {
+        claim: "Every acid-base titration uses a 1:1 mole ratio.",
+        correction:
+          "The mole ratio comes from the balanced chemical equation. Diprotic and other polyprotic acids may require different ratios.",
+      },
+      {
+        claim: "A larger number of decimal places makes a titre more accurate.",
+        correction:
+          "Precision is limited by the measuring instrument and technique. Extra decimal places do not remove systematic error or justify unsupported significant figures.",
+      },
+    ],
+  },
+
   /* ----------------------------- AI Science ----------------------------- */
   "ai-foundations": {
     realWorldApplications: [
