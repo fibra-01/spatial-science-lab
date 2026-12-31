@@ -162,3 +162,5 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Added **Conditional Probability and Random Variables** (S5–S6 Core): conditional probability, independence, tree diagrams, discrete distributions, expectation, variance, binomial and normal models.
 - Linked the lesson to the existing dice probability simulation. Added worked examples, guided practice, quizzes, applications and misconception corrections. The crosswalk remains Partial pending two-variable statistics, full REB unit mapping and teacher review.
+
+- Added an interactive **Complex Plane** explorer to the Mathematics virtual lab. Learners can vary real and imaginary parts and inspect the Argand-plane point, conjugate, modulus, argument and quadrant. The S6 Core complex-numbers lesson now opens this simulation directly; the catalogue count and lesson-link tests were updated.
