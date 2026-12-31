@@ -238,3 +238,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - The tutor API now enforces an 8 KiB JSON body limit while streaming the request, validates the parsed JSON, bounds the in-process address-tracking map, and returns a `Retry-After` header when the per-address request limit is reached.
 - Added route tests for oversized bodies and the retry delay. The rate limiter remains best-effort and process-local; a shared store and trusted-proxy configuration are required for robust multi-instance production enforcement.
+
+
+### Biology local biodiversity context
+
+- Added Rwanda protected-area case studies to the Ecology lesson: Nyungwe montane rainforest, Akagera savannah/wetland habitats, Volcanoes high-altitude habitats and the role of wetlands in water storage and habitat protection.
+- Added an explained quiz item and enrichment notes distinguishing Rwanda's ecosystem types. These are broad teaching case studies; species inventories and district-level field datasets still need specialist review.
