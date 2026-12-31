@@ -208,3 +208,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Extended the pH and titration virtual lab with an interactive acidic-buffer model. Learners can adjust pKa, weak-acid and conjugate-base amounts, and a small strong-acid/base addition to compare initial and final pH using the Henderson–Hasselbalch relationship.
 - The model detects when one buffer component is exhausted and avoids reporting a misleading buffer pH. The pure calculation helper has tests for acid/base additions, equal-ratio buffers and capacity limits. Salt hydrolysis is still not simulated.
+
+
+### Interactive Biology classification
+
+- Added a step-by-step dichotomous identification key to the Biology virtual lab. Learners answer paired observable-feature questions, see the decision path and receive a bounded broad-group result with limitations explained.
+- Linked the S1–S3 classification/biodiversity lesson to the new simulation, registered it in the catalogue and tutor, and updated experiment-count and lesson-link tests.
