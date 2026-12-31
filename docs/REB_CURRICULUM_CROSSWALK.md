@@ -75,12 +75,12 @@ The 2026 progression includes measurements/errors, mechanics and circular motion
 | REB topic / progression | Existing lesson(s) | Initial status | Work still required |
 |---|---|---|---|
 | Measurement, units and errors | Measurements, Units and Vectors | Partial | Add uncertainty, significant figures, instrument resolution, error propagation and graph-based experimental analysis. |
-| Motion, forces and equilibrium | Kinematics; Forces and Newton's Laws | Partial | Add uniform circular motion, centre of gravity, moments and equilibrium competencies. |
+| Motion, forces and equilibrium | Kinematics; Forces and Newton's Laws; Circular Motion, Moments and Equilibrium | Partial | New S5–S6 lesson adds circular-motion quantities, centripetal acceleration/resultant force, moments, centre of gravity and both equilibrium conditions; verify grade placement and broader force outcomes. |
 | Work, energy and power | Work, Energy and Power | Partial | Verify grade sequence, conservation, efficiency and practical interpretation. |
 | Magnetism and electromagnetism | Magnetism and Electromagnetism | Partial | Add S2 magnet types/fields and device applications, then map later induction and transformer outcomes. |
 | Electrical wiring and basic electronic components | Electricity and Circuits | Partial | Add safe conceptual house-wiring diagrams, circuit protection, component identification and basic electronics; do not turn this into unsupervised mains-wiring instructions. |
 | Reflection, refraction and optical instruments | Optics and Light | Partial | Verify curved mirrors, lenses, image formation and S4/S5 required applications. |
-| Simple harmonic motion and mechanical waves | Waves and Sound | Partial | Add SHM equations/graphs, wave propagation, superposition and interference/diffraction. |
+| Simple harmonic motion and mechanical waves | Waves and Sound; Simple Harmonic Motion, Superposition and Interference | Partial | New S5–S6 lesson adds SHM equations and phase relationships, superposition, interference, standing waves, nodes/antinodes and diffraction; verify wave propagation and all practical assessment outcomes. |
 | Sound waves | Waves and Sound | Partial | Add S6-specific sound properties, resonance, intensity and applications. |
 | Solar system and cosmology | Cosmology, Galaxies and the Expanding Universe; existing astronomy content | Partial | New S6 lesson covers galaxy types/clusters, the Milky Way, Kepler’s laws, cosmological redshift, Hubble’s law, Big Bang evidence and stellar evolution; verify the full solar-system sequence and unit-level assessment outcomes. |
 
