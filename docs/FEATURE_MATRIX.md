@@ -228,3 +228,5 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Added an accessible pathway selector to the Mathematics laboratory: All content, Basic Mathematics and Core Mathematics.
 - The Basic view hides explicitly marked Core-only lessons (currently complex numbers and conditional probability/random variables) and the linked complex-plane experiment; Core and All views retain the full lesson and simulation collection. Other topics remain visible pending exact REB pathway mapping, avoiding unsupported assumptions about the Basic syllabus.
 - Added pure filtering tests to verify the views and ensure the source curriculum array is not mutated.
+
+- Extended the pH virtual lab with a **Salt Hydrolysis Explorer** comparing idealised strong-acid/strong-base, weak-acid/strong-base and strong-acid/weak-base salts. The calculation helper and tests cover neutral, alkaline and acidic outcomes; the UI explicitly documents its equilibrium approximations and limitations.
