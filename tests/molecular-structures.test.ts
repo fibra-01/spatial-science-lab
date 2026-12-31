@@ -45,6 +45,35 @@ describe("3D molecular structure catalogue", () => {
     }
   });
 
+  it("does not report a bond angle for two-atom molecules", () => {
+    const diatomicIds = [
+      "hydrogen",
+      "oxygen",
+      "nitrogen",
+      "fluorine",
+      "chlorine",
+      "hydrogen-chloride",
+      "carbon-monoxide",
+    ];
+    for (const id of diatomicIds) {
+      const structure = STRUCTURES.find((item) => item.id === id);
+      expect(structure, id).toBeDefined();
+      expect(structure?.atoms, id).toHaveLength(2);
+      expect(
+        structure?.bondAngles.some((angle) => /not applicable.*diatomic/i.test(angle)),
+        id,
+      ).toBe(true);
+    }
+  });
+
+  it("labels simplified resonance depictions instead of presenting one contributor as the only structure", () => {
+    for (const id of ["ozone", "sulfur-dioxide", "sulfur-trioxide", "nitrogen-dioxide", "nitrous-oxide"]) {
+      const structure = STRUCTURES.find((item) => item.id === id);
+      expect(structure, id).toBeDefined();
+      expect(structure?.notes, id).toMatch(/resonance/i);
+    }
+  });
+
   it("does not contain zero-length bonds", () => {
     for (const structure of STRUCTURES) {
       const atoms = new Map(structure.atoms.map((atom) => [atom.id, atom]));
