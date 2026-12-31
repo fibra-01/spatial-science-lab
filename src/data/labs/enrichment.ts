@@ -1080,6 +1080,32 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ]
   },
 
+
+  "sets-counting": {
+    realWorldApplications: [
+      "Set theory is used to organise databases, classify survey responses and reason about overlapping groups.",
+      "Counting principles support scheduling, code-space estimation, probability and the analysis of possible outcomes.",
+      "Combinations are used when selecting teams or committees where order does not matter."
+    ],
+    misconceptions: [
+      { claim: "The union A ∪ B contains only elements that are in both sets.", correction: "The union contains elements in A or B or both; the intersection contains elements common to both." },
+      { claim: "A permutation and a combination count the same thing.", correction: "Permutations count ordered arrangements; combinations count selections where order does not matter." },
+      { claim: "The intersection should be counted twice when adding set sizes.", correction: "The intersection is subtracted once in the union formula because it was included in both individual set totals." }
+    ]
+  },
+  "complex-numbers": {
+    realWorldApplications: [
+      "Complex numbers provide a compact mathematical representation for alternating-current circuit analysis.",
+      "Complex numbers are used in signal processing, control systems and the study of oscillations.",
+      "The Argand plane gives a geometric way to interpret magnitude and phase."
+    ],
+    misconceptions: [
+      { claim: "A complex number is not a valid number because it contains i.", correction: "Complex numbers form a consistent number system that extends the real numbers and supports algebraic operations." },
+      { claim: "The modulus of a complex number can be negative.", correction: "The modulus is a distance from the origin and is therefore always non-negative." },
+      { claim: "The argument can always be found from arctan(b/a) without checking the quadrant.", correction: "The signs of the real and imaginary parts determine the quadrant, so the angle must be adjusted accordingly." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {
