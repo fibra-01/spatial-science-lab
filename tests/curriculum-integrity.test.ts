@@ -230,6 +230,14 @@ describe("connected five-laboratory curriculum", () => {
   });
 
 
+
+  it("includes Basic Mathematics propositional logic and truth tables", () => {
+    const lesson = mathematicsLab.lessons.find((item) => item.id === "sets-counting");
+    expect(lesson?.objectives.some((objective) => /negation, conjunction, disjunction and implication/i.test(objective))).toBe(true);
+    expect(lesson?.sections.some((section) => /mathematical logic and truth tables/i.test(section.heading))).toBe(true);
+    expect(lesson?.quiz.some((question) => /implication p → q/i.test(question.question))).toBe(true);
+  });
+
   it("includes S5-S6 Core conditional probability and random-variable learning", () => {
     const lesson = mathematicsLab.lessons.find((item) => item.id === "probability-distributions");
     expect(lesson).toBeDefined();
