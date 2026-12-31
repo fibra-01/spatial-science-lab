@@ -74,3 +74,8 @@ Deploy as a Next.js application on a platform that supports server-side route ha
 ### Rwanda curriculum alignment
 
 Spatial Science Lab is designed around secondary-level STEM learning and is being mapped against the REB 2026–2027 S1–S6 syllabi. It is not yet a complete or formally validated REB curriculum implementation. See [the REB curriculum crosswalk](docs/REB_CURRICULUM_CROSSWALK.md) for current partial matches, uncovered topics, Basic/Core Mathematics pathway notes and the remaining validation work. AI Science is supplementary enrichment, not an REB subject.
+
+
+## Project completion and release gates
+
+Track verified implementation, remaining curriculum review, accessibility and deployment work in the [Project Completion Checklist](./docs/PROJECT_COMPLETION_CHECKLIST.md). The curriculum crosswalk and feature matrix distinguish implemented features from work that still needs validation.
