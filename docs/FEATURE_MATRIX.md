@@ -170,3 +170,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - The unified progress store now reacts to cross-tab storage-clear events, so the active tab reloads the empty/migrated state instead of retaining stale completion data.
 - Added browser-level regression tests for normal persistence, cross-tab clearing, blocked storage reads/writes and corrupted persisted JSON. Progress remains local to the learner's browser; storage denial falls back to in-memory state for the current session.
+
+
+### Physics gap closure — electrical safety and basic electronics
+
+- Added **Electrical Safety, Wiring Concepts and Basic Electronics** (S3–S4): parallel household circuits, conceptual live/neutral/protective-earth roles, fuses, circuit breakers, residual-current devices, power/energy calculations and basic components.
+- The lesson is deliberately conceptual and explicitly prohibits unsupervised mains wiring or repair. It links to the existing circuit simulation and includes tests, worked examples, guided practice and explained quizzes.
