@@ -308,6 +308,20 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
   });
 
+
+  it("covers S6 acid-base equilibria, buffers and salt hydrolysis", () => {
+    const lesson = chemistryLab.lessons.find((item) => item.id === "acid-base-equilibria");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S6 (REB 2026)");
+    expect(lesson?.simulationId).toBe("ph-lab");
+    expect(lesson?.sections.some((section) => /Brønsted–Lowry and Lewis/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /buffer solutions and buffer action/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /salt hydrolysis/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
