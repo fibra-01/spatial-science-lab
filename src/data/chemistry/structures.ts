@@ -505,7 +505,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       bondAngles: ["O–S–O 120°"],
       polarity: "Non-polar (symmetrical)",
       hybridization: "sp²",
-      notes: "Three equivalent S–O bonds of 1.42 Å at 120° in a plane; the dipoles cancel.",
+      notes: "Three equivalent S–O bonds of 1.42 Å at 120° in a plane, represented by resonance contributors; the resonance hybrid has equivalent S–O bonds and the dipoles cancel.",
     },
     [
       atom("S1", "S", [0, 0, 0]),
