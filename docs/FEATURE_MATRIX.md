@@ -119,3 +119,5 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Added **Radioactivity, Nuclear Equations and Half-Life** (S4–S6): alpha, beta-minus and gamma changes, conservation in nuclear equations, half-life calculations, statistical interpretation, applications and radiation-safety principles.
 - Both lessons have real-world application and misconception enrichment, plus curriculum-integrity regression tests. They are marked **Partial** in the REB crosswalk until exact unit-level outcomes and teacher review are completed.
 - Radioactivity content is conceptual and safety-focused; it does not instruct learners to obtain or handle radioactive sources.
+
+- A source-based S6 scope pass expanded these lessons to include ligand exchange, complex naming and shapes, geometrical isomerism, magnetic behaviour and qualitative identification for transition metals; and radiation properties/deflection, decay series, fission/fusion and age-dating applications for radioactivity. The curriculum crosswalk continues to mark both topics Partial pending teacher review.
