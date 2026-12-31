@@ -82,7 +82,7 @@ The 2026 progression includes measurements/errors, mechanics and circular motion
 | Reflection, refraction and optical instruments | Optics and Light | Partial | Verify curved mirrors, lenses, image formation and S4/S5 required applications. |
 | Simple harmonic motion and mechanical waves | Waves and Sound | Partial | Add SHM equations/graphs, wave propagation, superposition and interference/diffraction. |
 | Sound waves | Waves and Sound | Partial | Add S6-specific sound properties, resonance, intensity and applications. |
-| Solar system and cosmology | No dedicated lesson | Gap | Add solar-system structure, galaxies and expansion of the universe with evidence-based explanations. |
+| Solar system and cosmology | Cosmology, Galaxies and the Expanding Universe; existing astronomy content | Partial | New S6 lesson covers galaxy types/clusters, the Milky Way, Kepler’s laws, cosmological redshift, Hubble’s law, Big Bang evidence and stellar evolution; verify the full solar-system sequence and unit-level assessment outcomes. |
 
 ### Mathematics — 160 units across S1–S6 and Basic/Core pathways
 
