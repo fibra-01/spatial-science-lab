@@ -32,3 +32,29 @@ Date: 2026-12-29
 - Working tree was preserved; existing backup files (`*.before-*`, `*.backup.*`, `*.bak`) and untracked user files remain on disk.
 - Equilibrium simulation already matches the thermodynamic model from `origin/chemistry/equilibrium-model`; it is kept intact rather than overwritten.
 - No API keys or secrets are committed. External tutor remains optional and server-side only.
+
+
+## Follow-up status — 31 December 2026
+
+This matrix records the initial audit before the 30 December integration work. It is retained as historical context; the following items should not be treated as still missing from the current codebase:
+
+- The Learning Hub curriculum is now derived from the five laboratory lesson datasets using stable `labId:lessonId` IDs. The Mathematics laboratory includes a dedicated Sequences and Series lesson.
+- Chemistry now includes formula parsing and molar-mass calculations, charge-aware equation balancing, pH and titration calculations, reaction-energy data, a periodic-table explorer, and corresponding virtual tools.
+- The progress model now unifies lesson completion, lesson views, quiz attempts, best scores and question-level statistics. The student dashboard includes resume links, mastery summaries, quiz history and incorrect-answer review.
+- The tutor API accepts Molecular science, Chemistry, Biology, Physics, Mathematics and AI Science. The local tutor remains available without an API key.
+- Chemistry, progress, curriculum, simulation-catalogue and tutor tests are present in the repository.
+
+### New quality and learner-data improvements
+
+The `feat/complete-spatial-labs` branch adds:
+
+- A local JSON export of the learner's progress record. The export is generated in the browser and is not uploaded to a server.
+- Automated curriculum and molecular-structure integrity tests.
+- A GitHub Actions workflow that runs TypeScript checks, automated tests and a production build.
+
+### Still requiring verification or further work
+
+- The first CI run found a TypeScript error in a preserved historical layout snapshot. The TypeScript configuration now excludes the same backup patterns already excluded by ESLint; the updated run must confirm this fix.
+- The new progress-export test initially assumed a fixed completion timestamp. It has been corrected to validate the generated timestamp without depending on the machine clock.
+- The chemistry structure catalogue still needs a dedicated scientific review of resonance depictions, orbital/hybridisation wording and conformational coordinates. The visual models are educational approximations and should not be presented as quantum-accurate structures.
+- The full lint run and accessibility review remain separate verification tasks; the new workflow currently gates typechecking, tests and the production build.
