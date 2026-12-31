@@ -16,6 +16,7 @@ describe("student progress export", () => {
       lessonId: biologyLab.lessons[0].id,
       score: 1,
       total: 2,
+      percent: 50,
       completedAt: "2026-12-31T12:00:00.000Z",
       answers: [],
     });
