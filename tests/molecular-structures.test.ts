@@ -36,7 +36,7 @@ describe("3D molecular structure catalogue", () => {
         expect(atomIds.has(item.a), `${structure.id}: missing atom ${item.a}`).toBe(true);
         expect(atomIds.has(item.b), `${structure.id}: missing atom ${item.b}`).toBe(true);
         expect(item.a).not.toBe(item.b);
-        expect([1, 2, 3]).toContain(item.order);
+        expect([1, 1.5, 2, 2.5, 3]).toContain(item.order);
 
         const key = [item.a, item.b].sort().join("--");
         expect(seenBonds.has(key), `${structure.id}: duplicate bond ${key}`).toBe(false);
@@ -72,6 +72,18 @@ describe("3D molecular structure catalogue", () => {
       expect(structure, id).toBeDefined();
       expect(structure?.notes, id).toMatch(/resonance/i);
     }
+  });
+
+  it("represents resonance-hybrid bond orders in the structure data", () => {
+    const byId = new Map(STRUCTURES.map((structure) => [structure.id, structure]));
+    const orders = (id: string) => byId.get(id)?.bonds.map((item) => item.order);
+
+    expect(orders("ozone")).toEqual([1.5, 1.5]);
+    expect(orders("sulfur-dioxide")).toEqual([1.5, 1.5]);
+    expect(orders("sulfur-trioxide")).toEqual([1.5, 1.5, 1.5]);
+    expect(orders("nitrogen-dioxide")).toEqual([1.5, 1.5]);
+    expect(orders("nitrous-oxide")).toEqual([2.5, 1.5]);
+    expect(orders("benzene")?.slice(0, 6)).toEqual([1.5, 1.5, 1.5, 1.5, 1.5, 1.5]);
   });
 
   it("does not contain zero-length bonds", () => {
