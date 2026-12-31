@@ -58,3 +58,28 @@ The `feat/complete-spatial-labs` branch adds:
 - The new progress-export test initially assumed a fixed completion timestamp. It has been corrected to validate the generated timestamp without depending on the machine clock.
 - The chemistry structure catalogue still needs a dedicated scientific review of resonance depictions, orbital/hybridisation wording and conformational coordinates. The visual models are educational approximations and should not be presented as quantum-accurate structures.
 - The full lint run and accessibility review remain separate verification tasks; the new workflow currently gates typechecking, tests and the production build.
+
+
+## Follow-up implementation — 31 December 2026
+
+The following improvements have now been committed on `feat/complete-spatial-labs`:
+
+- The 3D chemical gallery now renders single, double and triple bonds with distinct line counts, using the stored bond order rather than discarding it.
+- Diatomic structure metadata no longer presents a fictitious bond angle. Hydrogen, oxygen, nitrogen, fluorine, chlorine, hydrogen chloride and carbon monoxide are labelled as diatomic for this purpose.
+- Orbital/hybridisation descriptions for O2, F2, Cl2, H2, HCl, H2S and PH3 have been clarified to avoid presenting a bonding shorthand as a universal hybridisation fact.
+- The sulfur trioxide angle label now uses atom connectivity notation (O–S–O).
+- Molecular-structure regression tests cover diatomic angle metadata and require resonance notes for the resonance-sensitive structures.
+- Tutor API tests cover malformed JSON, invalid subject/question input, the local no-key fallback, server-side external-key use and upstream network failure.
+- The README now describes the five laboratories, local progress storage, tutor modes, model limitations and current curriculum-review boundaries.
+
+### Remaining acceptance work (not yet complete)
+
+These changes do not establish complete S1–S6 syllabus coverage or a complete scientific review of every structure. Before calling the platform complete, the following still need evidence:
+
+1. Run and pass the full CI workflow on the latest branch head, including the new tutor-route tests.
+2. Review every molecular structure's coordinates, bond lengths, angles, resonance depiction, stereochemistry/conformation and polarity against reliable chemistry references. Where a simplified Lewis contributor is shown, label it consistently and avoid implying fixed unequal bonds in a resonance hybrid.
+3. Verify every simulation's numerical model, parameter boundaries, units, reset/pause behaviour and explanatory assumptions with automated tests and manual interaction.
+4. Map each lesson to the current official Rwanda S1–S6 curriculum and identify uncovered learning outcomes; lesson counts alone are not proof of syllabus completeness.
+5. Complete keyboard, screen-reader, contrast, reduced-motion, small-screen and 3D fallback reviews across all routes.
+6. Exercise the tutor and progress workflows in a real browser, including storage denial/corruption, rate limiting, API-key absence, provider failure and mobile layouts.
+7. Verify the deployed application and its server-side environment configuration. No deployment verification is implied by repository CI.
