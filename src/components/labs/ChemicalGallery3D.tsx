@@ -213,7 +213,7 @@ export default function ChemicalGallery3D() {
         </div>
         <div className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-slate-400">
           Drag to rotate the gallery · Scroll to zoom · Right-click and drag to pan.
-          Atom colours represent the elements in each structure.
+          Atom colours represent the elements in each structure. Fractional bond lines indicate resonance-averaged bond order.
         </div>
       </div>
 
