@@ -214,7 +214,7 @@ const STOP_WORDS = new Set([
   "we", "us", "our", "you", "your", "i", "me", "my", "he", "she", "his", "her", "what", "which",
   "who", "whom", "whose", "when", "where", "why", "how", "please", "explain", "tell", "give", "show",
   "help", "understand", "learn", "study", "topic", "concept", "simply", "simple", "short", "briefly",
-  "more", "some", "any", "also", "very", "just", "like", "into", "than", "there", "here", "use",
+  "more", "some", "any", "also", "very", "just", "again", "like", "into", "than", "there", "here", "use",
   "used", "using", "between", "difference", "compare", "describe", "define", "meaning", "mean",
   "work", "works", "working", "find", "want", "need", "know", "thing", "things", "video", "lesson",
 ]);
