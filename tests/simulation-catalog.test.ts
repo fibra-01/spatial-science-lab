@@ -51,6 +51,8 @@ const EXPECTED_SIMULATION_IDS = {
     "lens-mirror",
     "ohm",
     "units",
+    "circular-motion",
+    "shm-interference",
   ],
   mathematics: [
     "function-graph",
@@ -80,10 +82,10 @@ describe("simulation catalog counts", () => {
   it("reports the exact per-lab and total experiment counts", () => {
     expect(getSimulationCount("chemistry")).toBe(11);
     expect(getSimulationCount("biology")).toBe(8);
-    expect(getSimulationCount("physics")).toBe(12);
+    expect(getSimulationCount("physics")).toBe(14);
     expect(getSimulationCount("mathematics")).toBe(10);
     expect(getSimulationCount("ai")).toBe(8);
-    expect(getTotalSimulationCount()).toBe(49);
+    expect(getTotalSimulationCount()).toBe(51);
   });
 
   it("maps the expected simulation IDs to each of the five laboratories", () => {
