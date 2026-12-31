@@ -1548,5 +1548,96 @@ export const chemistryLab: LabData = {
         }
       ]
     },
+    {
+      id: "chemistry-society-waste",
+      title: "Chemistry in Society, Materials and Waste Management",
+      level: "Foundation",
+      stage: "S1–S3 (REB 2026)",
+      duration: "40 min",
+      simulationId: "carbon",
+      summary: "Connect chemistry to everyday materials, public health, resource use and responsible waste management through evidence-based examples.",
+      objectives: [
+        "Describe how chemistry supports health, agriculture, construction, energy and manufacturing.",
+        "Classify common waste streams by material and potential environmental risk.",
+        "Apply the waste hierarchy of prevention, reduction, reuse, recycling, recovery and responsible disposal.",
+        "Explain why some waste streams require specialist collection and treatment.",
+        "Compare the environmental trade-offs of materials using evidence about production, use and end of life.",
+        "Suggest practical community-level approaches that reduce waste without transferring harm elsewhere."
+      ],
+      sections: [
+        { heading: "Chemistry in everyday life and society", body: "Chemistry helps explain food preservation, medicines, fertilisers, clean water, construction materials, batteries, fuels and manufactured products. Chemical knowledge supports safer material selection, quality control and pollution prevention. Benefits must be considered alongside resource extraction, energy use, emissions and waste produced during manufacture and disposal." },
+        { heading: "Materials and waste streams", body: "Waste can include biodegradable organic matter, paper and cardboard, glass, metals, plastics, textiles, electronic waste, batteries, oils and healthcare waste. These streams differ in composition, recoverability and potential hazard. A material's appearance alone does not establish whether it is safe or recyclable; local collection rules and specialist guidance matter. Batteries, electronic components, oils and healthcare waste should not be mixed with ordinary household waste." },
+        { heading: "The waste hierarchy", body: "The preferred approach is to prevent unnecessary material use first, then reduce consumption, reuse products, recycle suitable materials and recover value where appropriate. Disposal is the last option when better alternatives are not feasible. Recycling is useful but still requires collection, sorting, transport and processing, so preventing waste and extending product life can provide additional benefits." },
+        { heading: "Environmental and health considerations", body: "Poorly managed waste can contaminate water and soil, create smoke and harmful emissions when burned, block drainage and expose people and wildlife to hazardous substances. Plastic litter can persist and fragment into smaller particles. Safe waste management separates streams, uses appropriate collection systems and sends hazardous or specialist waste to approved treatment routes. Students should not handle unknown chemicals, damaged batteries or medical waste." },
+        { heading: "Comparing materials and making responsible choices", body: "A fair comparison considers raw materials, manufacturing energy, durability, transport, reuse potential, recyclability and end-of-life impacts. A reusable item may have a higher production footprint but lower impact over many uses if it is actually reused. No material is automatically sustainable in every context; evidence and local infrastructure determine the better choice." },
+        { heading: "Community action and circular materials", body: "Community approaches can include reducing single-use items, repairing products, separating recyclable materials, composting suitable organic waste and supporting responsible collection of electronic waste and batteries. A circular-material approach keeps resources in use for longer through repair, reuse and recovery, while protecting workers, communities and ecosystems." }
+      ],
+      vocabulary: [
+        { term: "Biodegradable", meaning: "Able to be broken down by biological processes under suitable conditions." },
+        { term: "Waste hierarchy", meaning: "A preferred order of waste actions from prevention and reuse through recycling to recovery and disposal." },
+        { term: "Recycling", meaning: "Processing suitable discarded materials into materials that can be used again." },
+        { term: "Resource recovery", meaning: "Recovering useful materials or energy from waste through controlled processes." },
+        { term: "Hazardous waste", meaning: "Waste that can pose risks to health or the environment and requires appropriate handling and treatment." },
+        { term: "Circular economy", meaning: "An approach that keeps products and materials in use and reduces waste and resource demand." }
+      ],
+      workedExamples: [
+        { title: "Applying the waste hierarchy", problem: "A school regularly discards single-use drink containers. Give two actions higher in the waste hierarchy than disposal and explain why they are preferred.", steps: ["Prevent waste by providing access to refill stations and reducing unnecessary single-use packaging.", "Support durable reusable containers where they can be cleaned and reused safely.", "Separate suitable recyclable materials as a further option, while recognising that recycling still requires resources."], answer: "Waste prevention and reuse are preferred because they avoid or delay the need to process and replace materials." },
+        { title: "Evaluating a material choice", problem: "A reusable container has a larger manufacturing impact than a disposable one. Explain why it may still have a lower impact over its useful life.", steps: ["The initial production impact is spread over multiple uses.", "Each reuse can avoid demand for another disposable container.", "The comparison depends on how many times it is reused, cleaning, transport and end-of-life recovery."], answer: "If reused sufficiently often and managed well, the reusable container can reduce total material and production demand over its life." }
+      ],
+      guidedPractice: [
+        { prompt: "A community has organic food scraps, clean cardboard, used batteries and broken electronic devices. Explain why these should not all be placed in one mixed waste stream.", hint: "Consider biological decomposition, material recovery and specialist hazards.", solution: "Organic scraps may be suitable for controlled composting; clean cardboard can be recovered for recycling; batteries and electronic devices may contain hazardous or valuable materials and need specialist collection. Mixing them can contaminate recoverable material and increase risk." }
+      ],
+      quiz: [
+        { id: "chem-society-1", question: "Which action is highest in the waste hierarchy?", options: ["Preventing waste before it is created", "Landfill disposal", "Burning mixed waste", "Sorting waste after contamination"], answer: 0, explanation: "Prevention avoids the material and environmental costs of producing waste in the first place." },
+        { id: "chem-society-2", question: "Why should batteries be collected separately from ordinary household waste?", options: ["They are always biodegradable", "They may contain materials that require specialist recovery or treatment", "They can be safely burned", "They improve compost quality"], answer: 1, explanation: "Batteries can contain reactive or hazardous materials and should follow appropriate collection and treatment routes." },
+        { id: "chem-society-3", question: "Which statement about recycling is most accurate?", options: ["It has no energy or resource cost", "It is always better than preventing waste", "It can recover materials but still requires collection and processing", "It makes all materials infinitely recyclable"], answer: 2, explanation: "Recycling conserves resources but still requires infrastructure, energy and processing; prevention and reuse can avoid more impacts." }
+      ]
+    },
+    {
+      id: "carbon-inorganic-compounds",
+      title: "Carbon, Oxides, Carbonates and Inorganic Carbon Chemistry",
+      level: "Intermediate",
+      stage: "S3–S4 (REB 2026)",
+      duration: "45 min",
+      simulationId: "reaction-library",
+      summary: "Compare carbon allotropes and explain the properties, reactions and environmental roles of carbon oxides, carbonates and hydrogencarbonates.",
+      objectives: [
+        "Relate the structures of diamond, graphite and graphene to their properties and uses.",
+        "Compare the formation and properties of carbon dioxide and carbon monoxide.",
+        "Explain why carbon monoxide is hazardous and why incomplete combustion should be prevented.",
+        "Describe carbon dioxide as an acidic oxide and write representative reactions.",
+        "Write balanced equations for carbonate reactions with acids and thermal decomposition.",
+        "Explain the role of carbonates in limestone, construction materials and the carbon cycle."
+      ],
+      sections: [
+        { heading: "Carbon allotropes and structure-property relationships", body: "Diamond has a three-dimensional network in which each carbon atom forms four covalent bonds; this makes it very hard and prevents it from conducting electricity. Graphite has layers of carbon atoms, each bonded to three neighbours, with delocalised electrons that allow electrical conduction and layers that can slide. Graphene is a single layer of graphite with exceptional strength and electrical properties. Different structures of the same element are allotropes." },
+        { heading: "Carbon dioxide and carbon monoxide", body: "Complete combustion of carbon in sufficient oxygen produces carbon dioxide. Incomplete combustion when oxygen is limited can produce carbon monoxide. Carbon dioxide is a colourless gas involved in photosynthesis and the carbon cycle; increased atmospheric concentration contributes to the enhanced greenhouse effect. Carbon monoxide is highly toxic because it interferes with oxygen transport in the blood. It is colourless and odourless, so prevention, ventilation and functioning safety systems matter; never create or test for it yourself.", formula: "C + O₂ → CO₂;  2C + O₂ → 2CO" },
+        { heading: "Carbon dioxide as an acidic oxide", body: "Carbon dioxide dissolves in water to form a weakly acidic solution containing carbonic acid species. It reacts with alkalis such as calcium hydroxide to form carbonates. In a standard qualitative test described in school chemistry, carbon dioxide turns limewater cloudy because insoluble calcium carbonate forms. The test is a classroom concept and should only be performed under teacher supervision using approved procedures.", formula: "CO₂ + H₂O ⇌ H₂CO₃;  CO₂ + Ca(OH)₂ → CaCO₃ + H₂O" },
+        { heading: "Carbonates and hydrogencarbonates", body: "Many metal carbonates react with acids to form a salt, water and carbon dioxide. Some carbonates decompose on heating to form a metal oxide and carbon dioxide. Hydrogencarbonates contain the HCO₃⁻ ion and can also release carbon dioxide when treated with acids. These reactions are important in mineral chemistry, construction and natural carbon cycling.", formula: "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂;  CaCO₃ → CaO + CO₂" },
+        { heading: "Limestone, construction and the carbon cycle", body: "Limestone is mainly calcium carbonate and is used as a building material and as a raw material in cement and lime production. Heating limestone to form calcium oxide releases carbon dioxide, while calcium oxide reacts with water to form calcium hydroxide. Carbon dioxide moves between the atmosphere, oceans, living organisms and rocks through natural processes. Human activities such as fossil-fuel combustion and cement manufacture add carbon dioxide to the atmosphere.", formula: "CaO + H₂O → Ca(OH)₂" },
+        { heading: "Environmental decisions and responsible chemistry", body: "Carbon compounds are essential to life and industry, but their effects depend on chemical form and context. Carbon dioxide is a greenhouse gas, carbon monoxide is acutely toxic, and carbonate minerals help buffer natural waters and store carbon. Evaluate claims using balanced equations, measured evidence and an understanding of scale; do not confuse the hazards of carbon monoxide with the climate role of carbon dioxide." }
+      ],
+      vocabulary: [
+        { term: "Allotrope", meaning: "A different structural form of the same element in the same physical state." },
+        { term: "Complete combustion", meaning: "Combustion in sufficient oxygen to produce the most oxidised products, such as carbon dioxide from carbon." },
+        { term: "Incomplete combustion", meaning: "Combustion with insufficient oxygen, which can produce carbon monoxide or soot." },
+        { term: "Acidic oxide", meaning: "An oxide that reacts with water to form an acidic solution or reacts with bases to form salts." },
+        { term: "Carbonate", meaning: "A compound containing the CO₃²⁻ ion." },
+        { term: "Hydrogencarbonate", meaning: "A compound containing the HCO₃⁻ ion." },
+        { term: "Limestone", meaning: "A sedimentary rock composed mainly of calcium carbonate." }
+      ],
+      workedExamples: [
+        { title: "Carbonate and acid reaction", problem: "Write a balanced equation for calcium carbonate reacting with hydrochloric acid.", steps: ["The products are calcium chloride, water and carbon dioxide.", "Write the skeleton equation: CaCO₃ + HCl → CaCl₂ + H₂O + CO₂.", "Balance chlorine and hydrogen by placing 2 before HCl.", "Check atoms on both sides: Ca 1, C 1, O 3, H 2, Cl 2."], answer: "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂." },
+        { title: "Thermal decomposition of limestone", problem: "A sample contains 100 g of pure calcium carbonate. Using M(CaCO₃) = 100 g/mol, calculate the amount of CO₂ formed if the decomposition is complete.", steps: ["Use CaCO₃ → CaO + CO₂; the mole ratio is 1:1.", "n(CaCO₃) = m/M = 100/100 = 1 mol.", "Therefore 1 mol of CO₂ is formed.", "Using M(CO₂) = 44 g/mol, the mass of CO₂ is 44 g."], answer: "1 mol of CO₂, equivalent to 44 g." }
+      ],
+      guidedPractice: [
+        { prompt: "Explain why graphite conducts electricity but diamond does not, even though both are forms of carbon.", hint: "Compare the number of covalent bonds made by each carbon atom and the availability of delocalised electrons.", solution: "In graphite each carbon forms three covalent bonds, leaving one electron delocalised within the layers and able to carry charge. In diamond each carbon forms four covalent bonds, so there are no delocalised electrons available for electrical conduction." }
+      ],
+      quiz: [
+        { id: "chem-carbon-1", question: "Which carbon allotrope has layers with delocalised electrons that allow electrical conduction?", options: ["Diamond", "Graphite", "Calcium carbonate", "Carbon monoxide"], answer: 1, explanation: "Graphite has layered sheets with delocalised electrons that can move and carry charge." },
+        { id: "chem-carbon-2", question: "Which gas can form during incomplete combustion and is highly toxic?", options: ["Carbon dioxide", "Oxygen", "Carbon monoxide", "Nitrogen"], answer: 2, explanation: "Carbon monoxide can form when combustion is incomplete and is dangerous because it interferes with oxygen transport in the body." },
+        { id: "chem-carbon-3", question: "What are the products when calcium carbonate reacts with hydrochloric acid?", options: ["Calcium chloride, water and carbon dioxide", "Calcium oxide and hydrogen", "Calcium metal and chlorine", "Calcium hydroxide and oxygen"], answer: 0, explanation: "A carbonate reacting with an acid forms a salt, water and carbon dioxide." }
+      ]
+    },
   ]),
 };
