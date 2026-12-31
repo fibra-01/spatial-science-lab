@@ -17,6 +17,7 @@ import {
   KW,
   calculateTitrationPH,
   calculateBufferPH,
+  calculateSaltHydrolysisPH,
   indicatorColor,
   INDICATORS,
   pHFromHydrogen,
@@ -226,6 +227,26 @@ describe("pH, titration and water autoionization", () => {
     expect(calculateBufferPH(4.76, 0.5, 0)).toBeNull();
     expect(calculateBufferPH(4.76, 0.5, 0.5, 0.5)).toBeNull();
     expect(calculateBufferPH(4.76, 0.5, 0.5, -0.5)).toBeNull();
+  });
+
+
+  it("models neutral, alkaline and acidic salt hydrolysis cases", () => {
+    const neutralSalt = calculateSaltHydrolysisPH("strong-acid-strong-base", 0.1);
+    const alkalineSalt = calculateSaltHydrolysisPH("weak-acid-strong-base", 0.1, 4.76);
+    const acidicSalt = calculateSaltHydrolysisPH("strong-acid-weak-base", 0.1, 4.74);
+
+    expect(neutralSalt?.pH).toBe(7);
+    expect(neutralSalt?.classification).toBe("neutral");
+    expect(alkalineSalt?.pH).toBeGreaterThan(7);
+    expect(alkalineSalt?.classification).toBe("alkaline");
+    expect(acidicSalt?.pH).toBeLessThan(7);
+    expect(acidicSalt?.classification).toBe("acidic");
+  });
+
+  it("rejects invalid salt hydrolysis model inputs", () => {
+    expect(calculateSaltHydrolysisPH("weak-acid-strong-base", 0, 4.76)).toBeNull();
+    expect(calculateSaltHydrolysisPH("strong-acid-weak-base", 0.1, 20)).toBeNull();
+    expect(calculateSaltHydrolysisPH("strong-acid-strong-base", Number.NaN)).toBeNull();
   });
 
   it("handles invalid inputs and indicator edge cases safely", () => {
