@@ -71,7 +71,7 @@ export function ClassificationKeyLab() {
           {!finished ? (
             <>
               <h3 className="mt-6 text-lg font-semibold text-[#3e443c]">{current.question}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#77776f]">Choose the statement that matches the organism's observable features. If a feature cannot be observed, do not guess; gather better evidence.</p>
+              <p className="mt-2 text-sm leading-6 text-[#77776f]">Choose the statement that matches the organism&apos;s observable features. If a feature cannot be observed, do not guess; gather better evidence.</p>
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <button type="button" onClick={() => setPath((previous) => [...previous, true])} className="rounded-xl border border-[#c9d8c5] bg-white px-4 py-3 text-sm font-semibold text-[#4f6e4c] transition hover:bg-[#f1f6ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5f7c5d]">Yes</button>
                 <button type="button" onClick={() => setPath((previous) => [...previous, false])} className="rounded-xl border border-[#e3ded3] bg-white px-4 py-3 text-sm font-semibold text-[#55564f] transition hover:bg-[#f7f5f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5f7c5d]">No</button>
