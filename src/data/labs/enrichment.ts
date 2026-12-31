@@ -742,6 +742,30 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ],
   },
 
+  thermodynamics: {
+    realWorldApplications: [
+      "Engineers compare energy efficiency and heat losses when designing industrial chemical processes.",
+      "Battery and fuel-cell research uses thermodynamic feasibility alongside kinetic and materials constraints.",
+      "Environmental chemistry uses energy and entropy ideas to understand phase changes and chemical processes.",
+    ],
+    misconceptions: [
+      {
+        claim: "A negative Gibbs free-energy change means a reaction happens quickly.",
+        correction:
+          "ΔG predicts thermodynamic feasibility under stated conditions. Reaction rate depends on kinetics and the activation-energy barrier.",
+      },
+      {
+        claim: "A catalyst makes an endothermic reaction exothermic.",
+        correction:
+          "A catalyst changes the reaction pathway and activation energy, not the enthalpy difference between reactants and products.",
+      },
+      {
+        claim: "Entropy is simply disorder in every everyday sense.",
+        correction:
+          "Entropy is a thermodynamic state function related to energy dispersal and accessible microscopic arrangements; informal disorder analogies have limits.",
+      },
+    ],
+  },
   "inorganic-salts": {
     realWorldApplications: [
       "Water treatment uses precipitation and ion analysis to monitor dissolved minerals and contaminants.",
