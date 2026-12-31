@@ -7,7 +7,7 @@ export type StructureAtom = {
 export type StructureBond = {
   a: string;
   b: string;
-  order: 1 | 2 | 3;
+  order: 1 | 1.5 | 2 | 2.5 | 3;
 };
 
 export type MoleculeStructure = {
@@ -120,7 +120,7 @@ function atom(id: string, element: string, position: V3): StructureAtom {
   return { id, element, position };
 }
 
-function bond(a: string, b: string, order: 1 | 2 | 3 = 1): StructureBond {
+function bond(a: string, b: string, order: 1 | 1.5 | 2 | 2.5 | 3 = 1): StructureBond {
   return { a, b, order };
 }
 
@@ -164,7 +164,7 @@ function bentAX2(
   terminal: string,
   length: number,
   angleDeg: number,
-  order: 1 | 2 = 1
+  order: 1 | 1.5 | 2 = 1
 ): MoleculeStructure {
   const half = (angleDeg / 2) * DEG;
   const x = length * Math.sin(half);
@@ -234,7 +234,7 @@ function benzeneRing(
     atoms.push(atom(ids[i], "C", pos));
   }
   for (let i = 0; i < 6; i += 1) {
-    bonds.push(bond(ids[i], ids[(i + 1) % 6], 1));
+    bonds.push(bond(ids[i], ids[(i + 1) % 6], 1.5));
   }
   // Hydrogen on carbons not substituted by the extra callback.
   const substituted = new Set<number>();
@@ -355,7 +355,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       notes: "The two O–O bonds are equivalent in the resonance hybrid (bond order 1.5, length 1.278 Å). One resonance form is drawn.",
     },
     [atom("O1", "O", [0, 0, 0]), atom("O2", "O", [1.278 * Math.sin(58.4 * DEG), 1.278 * Math.cos(58.4 * DEG), 0]), atom("O3", "O", [-1.278 * Math.sin(58.4 * DEG), 1.278 * Math.cos(58.4 * DEG), 0])],
-    [bond("O1", "O2", 2), bond("O1", "O3", 1)]
+    [bond("O1", "O2", 1.5), bond("O1", "O3", 1.5)]
   ),
   bentAX2(
     {
@@ -493,7 +493,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     "O",
     1.431,
     119.5,
-    2
+    1.5
   ),
   withMeta(
     {
@@ -513,7 +513,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       atom("O2", "O", [1.42 * Math.cos(120 * DEG), 1.42 * Math.sin(120 * DEG), 0]),
       atom("O3", "O", [1.42 * Math.cos(240 * DEG), 1.42 * Math.sin(240 * DEG), 0]),
     ],
-    [bond("S1", "O1", 2), bond("S1", "O2", 2), bond("S1", "O3", 2)]
+    [bond("S1", "O1", 1.5), bond("S1", "O2", 1.5), bond("S1", "O3", 1.5)]
   ),
   bentAX2(
     {
@@ -531,7 +531,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     "O",
     1.193,
     134.1,
-    2
+    1.5
   ),
   withMeta(
     {
@@ -546,7 +546,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       notes: "Linear N–N–O arrangement (N–N 1.128 Å, N–O 1.184 Å). The bonding is a resonance hybrid of N≡N⁺–O⁻ and N⁻=N⁺=O.",
     },
     [atom("N1", "N", [-1.128, 0, 0]), atom("N2", "N", [0, 0, 0]), atom("O1", "O", [1.184, 0, 0])],
-    [bond("N1", "N2", 3), bond("N2", "O1", 1)]
+    [bond("N1", "N2", 2.5), bond("N2", "O1", 1.5)]
   ),
   (() => {
     // P4O10: tetrahedral P4 cage, six bridging O atoms, four terminal P=O groups.
