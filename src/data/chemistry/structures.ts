@@ -628,7 +628,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     axes.forEach((axis, index) => {
       const id = `F${index + 1}`;
       atoms.push(atom(id, "F", v.scale(axis, 1.561)));
-      bonds.push(bond("S1", id, 1.5));
+      bonds.push(bond("S1", id));
     });
     return withMeta(
       {
@@ -653,7 +653,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     TETRA_UNIT.forEach((dir, index) => {
       const id = `Cl${index + 1}`;
       atoms.push(atom(id, ligands[index], v.scale(dir, 1.77)));
-      bonds.push(bond("C1", id, 1.33));
+      bonds.push(bond("C1", id));
     });
     return withMeta(
       {
@@ -743,7 +743,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       const pos = v.fromAngles(polar, i * 120, 1.012);
       const id = `H${i + 1}`;
       atoms.push(atom(id, "H", [pos[0], pos[1], -pos[2]]));
-      bonds.push(bond("N1", id, 1.33));
+      bonds.push(bond("N1", id));
     }
     return withMeta(
       {
@@ -772,7 +772,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       const pos = v.fromAngles(polar, i * 120, 1.42);
       const id = `H${i + 1}`;
       atoms.push(atom(id, "H", [pos[0], pos[1], -pos[2]]));
-      bonds.push(bond("P1", id, 1.25));
+      bonds.push(bond("P1", id));
     }
     return withMeta(
       {
@@ -1371,7 +1371,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     for (let i = 0; i < 3; i += 1) {
       const id = `O${i + 1}`;
       atoms.push(atom(id, "O", v.fromAngles(90, i * 120, 1.29)));
-      bonds.push(bond("C1", id));
+      bonds.push(bond("C1", id, 1.33));
     }
     return withMeta(
       {
@@ -1397,7 +1397,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     for (let i = 0; i < 3; i += 1) {
       const id = `O${i + 1}`;
       atoms.push(atom(id, "O", v.fromAngles(90, i * 120, 1.24)));
-      bonds.push(bond("N1", id));
+      bonds.push(bond("N1", id, 1.33));
     }
     return withMeta(
       {
@@ -1423,7 +1423,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     TETRA_UNIT.forEach((dir, index) => {
       const id = `O${index + 1}`;
       atoms.push(atom(id, "O", v.scale(dir, 1.49)));
-      bonds.push(bond("S1", id));
+      bonds.push(bond("S1", id, 1.5));
     });
     return withMeta(
       {
@@ -1449,7 +1449,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     TETRA_UNIT.forEach((dir, index) => {
       const id = `O${index + 1}`;
       atoms.push(atom(id, "O", v.scale(dir, 1.54)));
-      bonds.push(bond("P1", id));
+      bonds.push(bond("P1", id, 1.25));
     });
     return withMeta(
       {
