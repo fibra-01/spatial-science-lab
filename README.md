@@ -6,10 +6,10 @@ The learning content is designed around Rwanda's secondary-school stages (S1–S
 
 ## Laboratories
 
-- **Biology** — cell biology, human biology, plant biology, genetics, ecology, microbiology and biotechnology, with a 3D cell viewer and interactive simulations.
-- **Chemistry** — atomic structure, periodicity, bonding, molecular geometry, formula parsing, molar mass, equation balancing, stoichiometry, acids and bases, equilibrium and environmental chemistry.
-- **Physics** — measurements, vectors, motion, forces, energy, electricity, waves, optics, thermal physics and magnetism, with adjustable simulations.
-- **Mathematics & Computational Science** — algebra, geometry, trigonometry, functions, vectors and matrices, statistics, probability, calculus, sequences and numerical methods.
+- **Biology** — cell biology, human biology, plant biology, genetics, ecology, classification, microbiology and biotechnology, with a 3D cell viewer, interactive dichotomous identification key and practical-investigation rubric.
+- **Chemistry** — atomic structure and mass spectra, periodicity, bonding, molecular geometry, stoichiometry, salts, carbon compounds, metal extraction, transition metals, radioactivity, acid-base equilibria and buffers, with interactive pH, titration and reaction models.
+- **Physics** — measurement uncertainty, vectors, motion, circular motion, moments, equilibrium, energy, electrical safety and electronics, SHM, wave interference, optics, sound and cosmology, with adjustable simulations.
+- **Mathematics & Computational Science** — algebra, geometry, trigonometry, functions, vectors and matrices, statistics, probability, calculus, sequences, sets, counting and complex numbers. The lab provides All, Basic and Core pathway views; only explicitly marked Core-only lessons and their linked experiments are hidden from the Basic view while detailed REB mapping continues.
 - **AI Science** — AI foundations, data, machine learning, neural networks, language, computer vision, evaluation, fairness and responsible use.
 
 Each laboratory has structured lessons with objectives, vocabulary, explanations, worked examples, guided practice and explained knowledge checks. The virtual-lab catalog includes interactive models and simulations. Their assumptions and simplifications should be read alongside the displayed results.
