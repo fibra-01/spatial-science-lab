@@ -335,7 +335,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       electronGeometry: "Linear",
       bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Non-polar",
-      hybridization: "p",
+      hybridization: "Not applicable (p-orbital overlap)",
       notes: "A single covalent bond of length 1.988 Å between two chlorine atoms.",
     },
     "Cl",
