@@ -23,24 +23,38 @@ function Atom({ element, position }: {
   );
 }
 
-function Bond({ start, end }: {
+function Bond({ start, end, order }: {
   start: [number, number, number];
   end: [number, number, number];
+  order: 1 | 2 | 3;
 }) {
   const from = new THREE.Vector3(...start);
   const to = new THREE.Vector3(...end);
   const direction = to.clone().sub(from);
   const midpoint = from.clone().add(to).multiplyScalar(0.5);
-  const quaternion = new THREE.Quaternion().setFromUnitVectors(
-    new THREE.Vector3(0, 1, 0),
-    direction.clone().normalize()
-  );
+  const unit = direction.clone().normalize();
+  const reference = Math.abs(unit.y) < 0.9
+    ? new THREE.Vector3(0, 1, 0)
+    : new THREE.Vector3(1, 0, 0);
+  const side = new THREE.Vector3().crossVectors(unit, reference).normalize();
+  const offsets = order === 1 ? [0] : order === 2 ? [-0.075, 0.075] : [-0.11, 0, 0.11];
 
   return (
-    <mesh position={midpoint} quaternion={quaternion}>
-      <cylinderGeometry args={[0.035, 0.035, direction.length(), 8]} />
-      <meshStandardMaterial color="#cbd5e1" />
-    </mesh>
+    <group>
+      {offsets.map((offset) => {
+        const position = midpoint.clone().addScaledVector(side, offset);
+        const quaternion = new THREE.Quaternion().setFromUnitVectors(
+          new THREE.Vector3(0, 1, 0),
+          unit
+        );
+        return (
+          <mesh key={offset} position={position} quaternion={quaternion}>
+            <cylinderGeometry args={[0.025, 0.025, direction.length(), 8]} />
+            <meshStandardMaterial color="#cbd5e1" />
+          </mesh>
+        );
+      })}
+    </group>
   );
 }
 
@@ -87,7 +101,9 @@ function StructureModel({ structure, index }: {
       bonds: structure.bonds.flatMap((bond) => {
         const start = byId.get(bond.a);
         const end = byId.get(bond.b);
-        return start && end ? [{ start: start.position, end: end.position }] : [];
+        return start && end
+          ? [{ start: start.position, end: end.position, order: bond.order }]
+          : [];
       }),
     };
   }, [structure]);
@@ -100,7 +116,7 @@ function StructureModel({ structure, index }: {
   return (
     <group position={[x, 0, z]}>
       {model.bonds.map((bond, i) => (
-        <Bond key={i} start={bond.start} end={bond.end} />
+        <Bond key={i} start={bond.start} end={bond.end} order={bond.order} />
       ))}
       {model.atoms.map((atom) => (
         <Atom key={atom.id} element={atom.element} position={atom.position} />
