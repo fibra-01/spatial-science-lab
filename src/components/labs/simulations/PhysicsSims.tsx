@@ -18,6 +18,7 @@ import SimulationWorkbench, {
   type SimulationSelectionProps,
 } from "../SimulationWorkbench";
 import { Control, FormulaBox, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import { CircularMotionLab, ShmWaveLab } from "./PhysicsTopicLabs";
 import {
   CollisionsLab,
   EnergyLab,
@@ -760,6 +761,8 @@ const SIMULATION_CONTENT: Record<
   "lens-mirror": { icon: Sun, element: <LensMirrorLab /> },
   ohm: { icon: Zap, element: <OhmLawLab /> },
   units: { icon: Scale, element: <UnitsLab /> },
+  "circular-motion": { icon: Gauge, element: <CircularMotionLab /> },
+  "shm-interference": { icon: Waves, element: <ShmWaveLab /> },
 };
 
 export default function PhysicsSimulations({
