@@ -7,7 +7,7 @@ export type StructureAtom = {
 export type StructureBond = {
   a: string;
   b: string;
-  order: 1 | 1.5 | 2 | 2.5 | 3;
+  order: 1 | 1.25 | 1.33 | 1.5 | 2 | 2.5 | 3;
 };
 
 export type MoleculeStructure = {
@@ -120,7 +120,7 @@ function atom(id: string, element: string, position: V3): StructureAtom {
   return { id, element, position };
 }
 
-function bond(a: string, b: string, order: 1 | 1.5 | 2 | 2.5 | 3 = 1): StructureBond {
+function bond(a: string, b: string, order: 1 | 1.25 | 1.33 | 1.5 | 2 | 2.5 | 3 = 1): StructureBond {
   return { a, b, order };
 }
 
@@ -164,7 +164,7 @@ function bentAX2(
   terminal: string,
   length: number,
   angleDeg: number,
-  order: 1 | 1.5 | 2 = 1
+  order: 1 | 1.25 | 1.33 | 1.5 | 2 = 1
 ): MoleculeStructure {
   const half = (angleDeg / 2) * DEG;
   const x = length * Math.sin(half);
@@ -628,7 +628,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     axes.forEach((axis, index) => {
       const id = `F${index + 1}`;
       atoms.push(atom(id, "F", v.scale(axis, 1.561)));
-      bonds.push(bond("S1", id));
+      bonds.push(bond("S1", id, 1.5));
     });
     return withMeta(
       {
@@ -653,7 +653,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     TETRA_UNIT.forEach((dir, index) => {
       const id = `Cl${index + 1}`;
       atoms.push(atom(id, ligands[index], v.scale(dir, 1.77)));
-      bonds.push(bond("C1", id));
+      bonds.push(bond("C1", id, 1.33));
     });
     return withMeta(
       {
@@ -743,7 +743,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       const pos = v.fromAngles(polar, i * 120, 1.012);
       const id = `H${i + 1}`;
       atoms.push(atom(id, "H", [pos[0], pos[1], -pos[2]]));
-      bonds.push(bond("N1", id));
+      bonds.push(bond("N1", id, 1.33));
     }
     return withMeta(
       {
@@ -772,7 +772,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       const pos = v.fromAngles(polar, i * 120, 1.42);
       const id = `H${i + 1}`;
       atoms.push(atom(id, "H", [pos[0], pos[1], -pos[2]]));
-      bonds.push(bond("P1", id));
+      bonds.push(bond("P1", id, 1.25));
     }
     return withMeta(
       {
@@ -1286,7 +1286,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     const o2 = v.scale(v.fromAngles(90, 210), 1.21);
     const o3 = v.scale(v.fromAngles(90, 330), 1.41);
     atoms.push(atom("O1", "O", o1), atom("O2", "O", o2), atom("O3", "O", o3));
-    bonds.push(bond("N1", "O1", 2), bond("N1", "O2", 2), bond("N1", "O3"));
+    bonds.push(bond("N1", "O1", 1.5), bond("N1", "O2", 1.5), bond("N1", "O3"));
     const ohDir = bentDirectionInPlane(v.norm(v.sub(n, o3)), 102, 0.97, [0, 0, 1]);
     atoms.push(atom("H1", "H", v.add(o3, ohDir)));
     bonds.push(bond("O3", "H1"));
@@ -1300,7 +1300,7 @@ export const STRUCTURES: MoleculeStructure[] = [
         bondAngles: ["O=N–O 120°", "N–O–H ≈ 102°"],
         polarity: "Polar (strong acid)",
         hybridization: "sp²",
-        notes: "N=O bonds are 1.21 Å and the N–O(H) bond is 1.41 Å in a planar arrangement around nitrogen.",
+        notes: "The two terminal N–O bonds are equivalent in the resonance hybrid (about 1.21 Å; bond order 1.5); the N–O(H) bond is longer (about 1.41 Å).",
       },
       atoms,
       bonds
@@ -1462,7 +1462,7 @@ export const STRUCTURES: MoleculeStructure[] = [
         polarity: "Charged ion (3−)",
         hybridization: "sp³",
         charge: "3-",
-        notes: "A tetrahedral ion with four equivalent P–O bonds of about 1.54 Å; an important buffer and component of DNA and ATP.",
+        notes: "A tetrahedral ion with four equivalent P–O bonds of about 1.54 Å (average bond order 1.25 in a simple resonance description); an important buffer and component of DNA and ATP.",
       },
       atoms,
       bonds
