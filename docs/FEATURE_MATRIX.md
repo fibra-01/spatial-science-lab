@@ -183,3 +183,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Extended **Optics and Light** with concave/convex spherical mirrors and their image properties, vocabulary and a misconception-tested quiz item.
 - Extended **Waves and Sound** with resonance, damping, sound intensity and inverse-square distance behaviour, plus applications and explained quiz checks.
 - The REB crosswalk remains Partial pending exact grade-by-grade unit and assessment mapping.
+
+
+### Chemistry gap closure — mass spectrometry
+
+- Extended **Atomic Structure and the Mole** with mass-to-charge ratio, mass-spectrum axes and peak interpretation, isotope abundance and weighted relative atomic mass.
+- Added a mass-spectrum misconception correction and a regression test. The crosswalk remains Partial pending exact REB S4 outcome and assessment mapping.
