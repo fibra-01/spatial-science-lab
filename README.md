@@ -69,3 +69,8 @@ GitHub Actions runs these checks for pull requests and pushes to the configured 
 ## Deployment
 
 Deploy as a Next.js application on a platform that supports server-side route handlers. Configure the optional `OPENAI_API_KEY` only in the platform's server-side environment settings.
+
+
+### Rwanda curriculum alignment
+
+Spatial Science Lab is designed around secondary-level STEM learning and is being mapped against the REB 2026–2027 S1–S6 syllabi. It is not yet a complete or formally validated REB curriculum implementation. See [the REB curriculum crosswalk](docs/REB_CURRICULUM_CROSSWALK.md) for current partial matches, uncovered topics, Basic/Core Mathematics pathway notes and the remaining validation work. AI Science is supplementary enrichment, not an REB subject.
