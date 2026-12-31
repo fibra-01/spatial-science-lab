@@ -1187,6 +1187,7 @@ export const chemistryLab: LabData = {
         "Relate colour in many transition-metal compounds to electronic transitions in partially filled d subshells.",
         "Describe ligands, coordinate bonds and complex ions using appropriate formulae and charges.",
         "Explain ligand exchange and use standard naming rules for common complex ions.",
+        "Interpret qualitative confirmatory evidence for selected transition-metal ions in a supervised school context.",
         "Describe common complex-ion shapes and recognise simple geometrical stereoisomerism.",
         "Relate unpaired d electrons to the magnetic behaviour of transition-metal ions.",
         "Explain how transition metals and their compounds can act as catalysts.",
@@ -1222,6 +1223,10 @@ export const chemistryLab: LabData = {
         {
           heading: "Magnetic properties",
           body: "Many transition-metal ions have unpaired d electrons and are paramagnetic, meaning they are attracted to a magnetic field. Species with all electrons paired are diamagnetic and are weakly repelled by a magnetic field. The number of unpaired electrons depends on the metal, oxidation state, ligand field and geometry, so electronic configuration must be considered rather than assuming every transition-metal ion is magnetic."
+        },
+        {
+          heading: "Reactions, uses and identifying evidence",
+          body: "Transition metals take part in reactions with oxygen, halogens and selected acids, but their behaviour varies by metal and reaction conditions. Copper is widely used in electrical wiring because of its conductivity and ductility; iron is important in construction and steel; nickel-containing materials are used in alloys and catalysis. In qualitative analysis, characteristic precipitate or colour observations can support the identification of metal ions, but results depend on conditions and possible interfering ions. Interpret test records and confirmatory evidence rather than treating a colour alone as proof; real practical tests belong in approved, teacher-supervised laboratories."
         },
         {
           heading: "Catalysis and applications",
@@ -1312,6 +1317,8 @@ export const chemistryLab: LabData = {
         "Balance nuclear equations by conserving nucleon number and proton number.",
         "Calculate remaining activity or undecayed nuclei using half-life relationships.",
         "Interpret radioactive decay as a random process for individual nuclei but predictable for large populations.",
+        "Explain radioactive decay series and distinguish nuclear fission from nuclear fusion at a conceptual level.",
+        "Apply half-life calculations to suitable age-dating examples.",
         "Discuss beneficial applications, ionising-radiation risks and the principles of safe, professionally controlled use."
       ],
       sections: [
@@ -1325,6 +1332,10 @@ export const chemistryLab: LabData = {
           formula: "α: A → A − 4, Z → Z − 2; β⁻: A unchanged, Z → Z + 1; γ: A and Z unchanged"
         },
         {
+          heading: "Comparing the properties of nuclear emissions",
+          body: "Alpha particles are relatively massive, carry a +2 charge and are strongly ionising but have low penetrating power. Beta-minus particles are much lighter, carry a −1 charge and have intermediate ionising and penetrating behaviour. Gamma rays have no rest mass and no electric charge; they are weakly ionising compared with alpha particles but highly penetrating. Electric and magnetic fields deflect charged alpha and beta particles in opposite directions, while gamma radiation is not deflected. These are comparative properties; actual shielding and exposure controls are determined by radiation-protection professionals."
+        },
+        {
           heading: "Balancing nuclear equations",
           body: "A nuclear equation must conserve total nucleon number and total proton number on both sides. Write each nuclide with its mass number above and atomic number below the element symbol. For alpha emission, subtract 4 from the mass number and 2 from the atomic number; for beta-minus emission, keep the mass number and increase the atomic number by 1. Identify the resulting element from its atomic number."
         },
@@ -1332,6 +1343,14 @@ export const chemistryLab: LabData = {
           heading: "Half-life and activity",
           body: "Half-life is the time taken for the number of undecayed nuclei, or the activity of a sample, to fall to half its initial value. It is a property of a particular radioactive nuclide and is not changed by ordinary temperature, pressure or chemical conditions. After each half-life, the expected remaining amount is halved. Real measurements fluctuate because decay is random, especially when few nuclei remain.",
           formula: "N = N₀(1/2)ⁿ, where n = t / T₁/₂"
+        },
+        {
+          heading: "Decay series, fission and fusion",
+          body: "A radioactive decay series is a sequence of nuclear transformations in which an unstable parent nuclide changes through daughter nuclides until a stable nuclide is reached. Nuclear fission splits a heavy nucleus into smaller nuclei and can release energy and additional neutrons; controlled fission is used in some electricity-generation systems. Nuclear fusion joins light nuclei and releases energy when the products are more tightly bound. Both are nuclear processes, not chemical reactions, and their engineering and safety considerations are complex."
+        },
+        {
+          heading: "Using half-life in age estimation",
+          body: "If the initial activity or parent-to-daughter information is known or can be estimated, half-life calculations can help estimate the age of suitable materials. The method depends on assumptions such as a known starting condition, a closed system and reliable measurements. Carbon-14 dating is used for once-living material over an appropriate age range; other isotope systems are used for much older geological samples. The result is an estimate with uncertainty, not an exact calendar date."
         },
         {
           heading: "Applications, risks and responsible use",
@@ -1398,6 +1417,13 @@ export const chemistryLab: LabData = {
           options: ["Its exact decay time can be predicted", "It decays at a fixed daily schedule", "Its decay is random, while large samples show predictable statistics", "Chemical reactions determine its decay time"],
           answer: 2,
           explanation: "The decay of one nucleus is random; the statistical behaviour of a large population is described by the decay law."
+        },
+        {
+          id: "chem-radio-4",
+          question: "Which statement correctly compares alpha, beta-minus and gamma radiation?",
+          options: ["Gamma is electrically charged", "Alpha has the greatest penetrating power", "Beta-minus is negatively charged and gamma is uncharged", "All three are deflected equally by electric fields"],
+          answer: 2,
+          explanation: "Beta-minus particles are electrons with negative charge; gamma rays are uncharged electromagnetic radiation, while alpha particles carry +2 charge."
         }
       ]
     },
