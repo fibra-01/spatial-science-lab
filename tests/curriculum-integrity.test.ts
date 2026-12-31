@@ -339,6 +339,10 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.sections.some((section) => /Nyungwe National Park/i.test(section.body))).toBe(true);
     expect(lesson?.sections.some((section) => /Akagera National Park/i.test(section.body))).toBe(true);
     expect(lesson?.quiz.some((question) => /Rwandan protected area/i.test(question.question))).toBe(true);
+    expect(lesson?.sections.some((section) => /field sampling and biodiversity measurement/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /quadrat/i.test(section.body) && /transect/i.test(section.body))).toBe(true);
+    expect(lesson?.workedExamples.some((example) => /quadrats/i.test(example.title))).toBe(true);
+    expect(lesson?.quiz.some((question) => /quadrats/i.test(question.question))).toBe(true);
   });
 
   it("includes a practical investigation rubric in Biology research", () => {
