@@ -88,6 +88,43 @@ describe("POST /api/tutor", () => {
     expect(JSON.stringify(payload)).not.toContain("test-server-key");
   });
 
+
+  it("rejects tutor requests larger than the bounded JSON body limit", async () => {
+    const response = await POST(request({
+      subject: "Biology",
+      question: "x".repeat(8200),
+    }));
+
+    expect(response.status).toBe(413);
+    await expect(response.json()).resolves.toMatchObject({
+      error: "The tutor request is too large.",
+    });
+  });
+
+  it("returns a retry delay when a client reaches the request limit", async () => {
+    delete process.env.OPENAI_API_KEY;
+    const makeAddressedRequest = () => new Request("http://localhost/api/tutor", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-forwarded-for": "203.0.113.77",
+      },
+      body: JSON.stringify({
+        subject: "Biology",
+        question: "Explain photosynthesis.",
+      }),
+    });
+
+    const responses = [];
+    for (let index = 0; index < 9; index += 1) {
+      responses.push(await POST(makeAddressedRequest()));
+    }
+
+    expect(responses.slice(0, 8).every((response) => response.status === 200)).toBe(true);
+    expect(responses[8].status).toBe(429);
+    expect(responses[8].headers.get("Retry-After")).toBe("600");
+  });
+
   it("returns a controlled gateway error when the external service fails", async () => {
     process.env.OPENAI_API_KEY = "test-server-key";
     fetchMock.mockRejectedValue(new Error("network unavailable"));
