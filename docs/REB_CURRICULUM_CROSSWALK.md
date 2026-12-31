@@ -2,7 +2,7 @@
 
 **Status:** Initial subject-level audit; not a formal REB endorsement or a claim of full syllabus coverage.  
 **Reviewed:** 31 December 2026  
-**Scope:** General secondary education S1–S6. Upper-secondary Mathematics is split into Basic and Core pathways. The Mathematics laboratory now provides All, Basic and Core views; only explicitly marked Core-only lessons are hidden from the Basic view until the complete REB unit-by-unit pathway mapping is verified.
+**Scope:** General secondary education S1–S6. Upper-secondary Mathematics is split into Basic and Core pathways. The Mathematics laboratory now provides All, Basic and Core views; explicitly marked Core-only lessons and their linked experiments are hidden from the Basic view until the complete REB unit-by-unit pathway mapping is verified.
 
 ## Source and interpretation
 
