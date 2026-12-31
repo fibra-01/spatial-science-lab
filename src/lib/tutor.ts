@@ -92,6 +92,7 @@ const SIMULATION_LABELS: Record<string, string> = {
   dna: "DNA transcription and translation lab",
   "body-explorer": "Human body organ-system explorer",
   ecosystem: "Ecosystem energy pyramid",
+  "classification-key": "Dichotomous identification key",
   "atom-builder": "Atom builder",
   "periodic-table": "Periodic table explorer",
   "molecule-gallery": "3D molecular shapes gallery",
@@ -148,6 +149,7 @@ const SIMULATION_ORDER: Record<string, string[]> = {
     "dna",
     "body-explorer",
     "ecosystem",
+    "classification-key",
   ],
   chemistry: [
     "atom-builder",
