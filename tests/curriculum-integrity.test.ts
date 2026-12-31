@@ -77,6 +77,18 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.sections.some((section) => /not a home experiment|not instructions to obtain or handle chemicals independently/i.test(section.body))).toBe(true);
   });
 
+  it("includes an REB S2-S3 salts and ion-analysis lesson with complete learning checks", () => {
+    const lesson = chemistryLab.lessons.find((item) => item.id === "inorganic-salts");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S2–S3 (REB 2026)");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(5);
+    expect(lesson?.sections.some((section) => /net ionic equation/i.test(section.body))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+    expect(lesson?.sections.some((section) => /qualified teacher supervision/i.test(section.body))).toBe(true);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
