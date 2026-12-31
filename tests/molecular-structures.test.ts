@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { STRUCTURES } from "@/data/chemistry/structures";
+
+describe("3D molecular structure catalogue", () => {
+  it("uses unique structure identifiers and non-empty atom collections", () => {
+    const ids = STRUCTURES.map((structure) => structure.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(STRUCTURES.length).toBeGreaterThan(0);
+
+    for (const structure of STRUCTURES) {
+      expect(structure.name, structure.id).toBeTruthy();
+      expect(structure.formula, structure.id).toBeTruthy();
+      expect(structure.atoms.length, structure.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("uses unique atom IDs and finite 3D coordinates", () => {
+    for (const structure of STRUCTURES) {
+      const atomIds = structure.atoms.map((atom) => atom.id);
+      expect(new Set(atomIds).size, structure.id).toBe(atomIds.length);
+
+      for (const atom of structure.atoms) {
+        expect(atom.element, `${structure.id}/${atom.id}`).toMatch(/^[A-Z][a-z]?$/);
+        expect(atom.position, `${structure.id}/${atom.id}`).toHaveLength(3);
+        expect(atom.position.every(Number.isFinite), `${structure.id}/${atom.id}`).toBe(true);
+      }
+    }
+  });
+
+  it("connects every bond to existing atoms with a supported bond order", () => {
+    for (const structure of STRUCTURES) {
+      const atomIds = new Set(structure.atoms.map((atom) => atom.id));
+      const seenBonds = new Set<string>();
+
+      for (const item of structure.bonds) {
+        expect(atomIds.has(item.a), `${structure.id}: missing atom ${item.a}`).toBe(true);
+        expect(atomIds.has(item.b), `${structure.id}: missing atom ${item.b}`).toBe(true);
+        expect(item.a).not.toBe(item.b);
+        expect([1, 2, 3]).toContain(item.order);
+
+        const key = [item.a, item.b].sort().join("--");
+        expect(seenBonds.has(key), `${structure.id}: duplicate bond ${key}`).toBe(false);
+        seenBonds.add(key);
+      }
+    }
+  });
+
+  it("does not contain zero-length bonds", () => {
+    for (const structure of STRUCTURES) {
+      const atoms = new Map(structure.atoms.map((atom) => [atom.id, atom]));
+      for (const item of structure.bonds) {
+        const start = atoms.get(item.a);
+        const end = atoms.get(item.b);
+        if (!start || !end) continue;
+        const distance = Math.hypot(
+          start.position[0] - end.position[0],
+          start.position[1] - end.position[1],
+          start.position[2] - end.position[2],
+        );
+        expect(distance, `${structure.id}: ${item.a}–${item.b}`).toBeGreaterThan(0);
+      }
+    }
+  });
+});
