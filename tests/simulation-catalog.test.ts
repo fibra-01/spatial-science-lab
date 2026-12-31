@@ -64,6 +64,7 @@ const EXPECTED_SIMULATION_IDS = {
     "equation-solver",
     "geometry",
     "statistics",
+    "complex-plane",
     "sequences",
   ],
   ai: [
@@ -83,9 +84,9 @@ describe("simulation catalog counts", () => {
     expect(getSimulationCount("chemistry")).toBe(11);
     expect(getSimulationCount("biology")).toBe(8);
     expect(getSimulationCount("physics")).toBe(14);
-    expect(getSimulationCount("mathematics")).toBe(10);
+    expect(getSimulationCount("mathematics")).toBe(11);
     expect(getSimulationCount("ai")).toBe(8);
-    expect(getTotalSimulationCount()).toBe(51);
+    expect(getTotalSimulationCount()).toBe(52);
   });
 
   it("maps the expected simulation IDs to each of the five laboratories", () => {
