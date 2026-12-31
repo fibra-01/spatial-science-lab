@@ -225,6 +225,11 @@ export const SIMULATION_CATALOG = {
       blurb: "Mean, median, quartiles and frequency chart.",
     },
     {
+      id: "complex-plane",
+      label: "Complex plane",
+      blurb: "Plot complex numbers, conjugates, modulus and argument.",
+    },
+    {
       id: "sequences",
       label: "Sequences & series",
       blurb: "Arithmetic and geometric progressions.",
