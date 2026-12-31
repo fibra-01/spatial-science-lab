@@ -94,8 +94,15 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       "Designing protected areas and restoring wetlands for biodiversity and water security.",
       "Sustainable fisheries and farming are guided by energy-flow and nutrient-cycling limits.",
       "Monitoring Lake Kivu and Rwanda's watersheds for nutrient pollution and invasive species.",
+      "Comparing Nyungwe's montane rainforest, Akagera's savannah-wetland mosaic and Volcanoes' high-altitude habitats helps connect biodiversity concepts to Rwanda's protected areas.",
+      "Wetland conservation supports habitat diversity, water storage and flood regulation in catchments.",
     ],
     misconceptions: [
+      {
+        claim: "All of Rwanda's protected areas contain the same habitats and species.",
+        correction:
+          "Rwanda contains distinct montane forests, savannahs, volcanic habitats, lakes and wetlands; each supports different communities and conservation needs.",
+      },
       {
         claim: "Energy cycles through an ecosystem like matter.",
         correction:
