@@ -1178,7 +1178,7 @@ export const chemistryLab: LabData = {
       id: "transition-metals",
       title: "Transition Metals, Complex Ions and Catalysis",
       level: "Advanced",
-      stage: "S5–S6 (REB 2026)",
+      stage: "S6 (REB 2026)",
       duration: "45 min",
       summary: "Explain characteristic transition-metal behaviour through partially filled d subshells, variable oxidation states, coloured ions, complex formation and catalytic activity.",
       objectives: [
@@ -1186,6 +1186,9 @@ export const chemistryLab: LabData = {
         "Explain variable oxidation states using the similar energies of the 3d and 4s electrons in transition-metal ions.",
         "Relate colour in many transition-metal compounds to electronic transitions in partially filled d subshells.",
         "Describe ligands, coordinate bonds and complex ions using appropriate formulae and charges.",
+        "Explain ligand exchange and use standard naming rules for common complex ions.",
+        "Describe common complex-ion shapes and recognise simple geometrical stereoisomerism.",
+        "Relate unpaired d electrons to the magnetic behaviour of transition-metal ions.",
         "Explain how transition metals and their compounds can act as catalysts.",
         "Compare characteristic properties with those of typical s-block metals without treating every trend as universal."
       ],
@@ -1193,6 +1196,10 @@ export const chemistryLab: LabData = {
         {
           heading: "Where transition metals are found",
           body: "Transition elements are found in the central d-block of the periodic table. In the usual school-level definition, a transition element forms at least one stable ion with an incomplete d subshell; this is why zinc, whose common Zn²⁺ ion has a full 3d¹⁰ subshell, is often excluded from the strict definition even though it is in the d-block. Transition metals commonly have high densities, high melting points, good electrical conductivity and form alloys, although there are exceptions."
+        },
+        {
+          heading: "Electronic configuration and comparison with s-block metals",
+          body: "The first transition series runs from scandium to zinc. Their electrons are added mainly to the 3d subshell, and the 4s electrons are generally removed first when common cations form. Compare their properties with a typical s-block metal such as calcium: transition metals often have higher densities and melting points, variable oxidation states, coloured compounds, complex formation, catalytic behaviour and magnetic properties. These are broad patterns with exceptions, not rules that apply identically to every element."
         },
         {
           heading: "Variable oxidation states",
@@ -1209,6 +1216,14 @@ export const chemistryLab: LabData = {
           formula: "[Cu(H₂O)₆]²⁺; [Fe(CN)₆]⁴⁻"
         },
         {
+          heading: "Ligand exchange, complex names and shapes",
+          body: "Ligand exchange occurs when one ligand is replaced by another around a central metal ion. For example, ammonia can replace some water ligands in a hexaaquacopper(II) complex. Complex names identify the ligands and central metal, with the oxidation state written in Roman numerals; [Cu(H₂O)₆]²⁺ is the hexaaquacopper(II) ion and [Cu(NH₃)₄]²⁺ is the tetraamminecopper(II) ion. Common coordination geometries include octahedral (six donor atoms), tetrahedral (four) and square planar (four). Some complexes show geometrical isomerism, such as cis/trans arrangements, because ligands can occupy different relative positions."
+        },
+        {
+          heading: "Magnetic properties",
+          body: "Many transition-metal ions have unpaired d electrons and are paramagnetic, meaning they are attracted to a magnetic field. Species with all electrons paired are diamagnetic and are weakly repelled by a magnetic field. The number of unpaired electrons depends on the metal, oxidation state, ligand field and geometry, so electronic configuration must be considered rather than assuming every transition-metal ion is magnetic."
+        },
+        {
           heading: "Catalysis and applications",
           body: "Some transition metals and their compounds catalyse reactions by providing an alternative pathway, often involving temporary adsorption or intermediate complexes. Iron is used as a catalyst in the Haber process, while nickel can catalyse hydrogenation and vanadium(V) oxide is used in the Contact process. A catalyst changes reaction rate by lowering the activation-energy barrier; it is regenerated overall and does not change the equilibrium position."
         }
@@ -1219,6 +1234,8 @@ export const chemistryLab: LabData = {
         { term: "Ligand", meaning: "An ion or molecule that donates a lone pair to a central metal ion." },
         { term: "Complex ion", meaning: "A charged species containing a central metal ion bonded to surrounding ligands." },
         { term: "Coordination number", meaning: "The number of ligand donor atoms directly bonded to the central metal." },
+        { term: "Ligand exchange", meaning: "A reaction in which one or more ligands around a central metal ion are replaced by other ligands." },
+        { term: "Geometrical isomerism", meaning: "Different spatial arrangements of the same ligands around a central metal ion, such as cis and trans forms." },
         { term: "Catalyst", meaning: "A substance that increases reaction rate by providing an alternative pathway and is regenerated overall." }
       ],
       workedExamples: [
@@ -1268,6 +1285,13 @@ export const chemistryLab: LabData = {
         },
         {
           id: "chem-transition-3",
+          question: "Which geometry has six ligand donor atoms around the central metal?",
+          options: ["Linear", "Tetrahedral", "Octahedral", "Square planar"],
+          answer: 2,
+          explanation: "An octahedral complex has six donor atoms arranged around its central metal ion."
+        },
+        {
+          id: "chem-transition-4",
           question: "What does a catalyst change?",
           options: ["The equilibrium constant at fixed temperature", "The overall enthalpy change", "The reaction pathway and activation energy", "The formula of the products"],
           answer: 2,
@@ -1279,7 +1303,7 @@ export const chemistryLab: LabData = {
       id: "radioactivity",
       title: "Radioactivity, Nuclear Equations and Half-Life",
       level: "Advanced",
-      stage: "S4–S6 (REB 2026)",
+      stage: "S6 (REB 2026)",
       duration: "45 min",
       summary: "Understand nuclear stability, alpha, beta and gamma radiation, balance nuclear equations and calculate half-life while evaluating safe applications and limitations.",
       objectives: [
