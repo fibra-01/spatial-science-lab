@@ -1045,5 +1045,49 @@ export const physicsLab: LabData = {
         }
       ]
     },
+    {
+      id: "circular-motion-equilibrium",
+      title: "Circular Motion, Moments and Equilibrium",
+      level: "Advanced",
+      stage: "S5–S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Explain uniform circular motion, centripetal acceleration, turning effects of forces, centre of gravity and static equilibrium.",
+      objectives: [
+        "Distinguish angular displacement, angular speed, period and frequency.",
+        "Calculate centripetal acceleration and centripetal force for uniform circular motion.",
+        "Explain that centripetal force is the resultant inward force, not a new type of force.",
+        "Calculate moments using perpendicular distance from a pivot.",
+        "Apply the conditions for translational and rotational equilibrium.",
+        "Explain centre of gravity and evaluate simple stability situations."
+      ],
+      sections: [
+        { heading: "Describing circular motion", body: "An object moving around a circular path continually changes direction, even when its speed is constant. Angular displacement is measured in radians. One complete revolution is 2π radians. The period T is the time for one revolution and frequency f is the number of revolutions per second. Tangential speed is related to angular speed and radius.", formula: "f = 1/T; ω = 2πf = 2π/T; v = ωr" },
+        { heading: "Centripetal acceleration and force", body: "In uniform circular motion, acceleration points towards the centre of the circular path. Its magnitude is v²/r or ω²r. The resultant inward force is called the centripetal force and has magnitude mv²/r. It is not an additional interaction: tension, friction, gravity or a normal force may provide the required inward resultant, depending on the situation.", formula: "a_c = v²/r = ω²r; F_c = mv²/r" },
+        { heading: "Moments and the turning effect of a force", body: "A force can cause rotation about a pivot. The moment of a force is the product of the force and the perpendicular distance from the pivot to the force's line of action. A larger force or larger perpendicular distance produces a larger turning effect. Use the perpendicular distance, not automatically the length of the object.", formula: "Moment = F × d_perpendicular" },
+        { heading: "Centre of gravity and stability", body: "The centre of gravity is the point through which the resultant gravitational force on a body acts. For a uniform, symmetrical object it is often at the geometric centre, but this is not universal. An object is more stable when its centre of gravity is lower and its base of support is wider. A body topples when the line of action of its weight falls outside its base of support." },
+        { heading: "Conditions for equilibrium", body: "For an object to remain in static equilibrium, the resultant force must be zero and the resultant moment about any chosen point must also be zero. In a simple beam problem, the sum of clockwise moments equals the sum of anticlockwise moments about the pivot. Always draw a clear force diagram and state the pivot and perpendicular distances.", formula: "ΣF = 0; Στ = 0" }
+      ],
+      vocabulary: [
+        { term: "Angular speed", meaning: "Rate of change of angular displacement, measured in radians per second." },
+        { term: "Period", meaning: "Time taken for one complete cycle or revolution." },
+        { term: "Frequency", meaning: "Number of complete cycles or revolutions per second." },
+        { term: "Centripetal acceleration", meaning: "Acceleration directed towards the centre of a circular path." },
+        { term: "Moment", meaning: "Turning effect of a force about a pivot or axis." },
+        { term: "Centre of gravity", meaning: "Point through which the resultant weight of a body acts." },
+        { term: "Equilibrium", meaning: "State in which the resultant force and resultant moment are zero." }
+      ],
+      workedExamples: [
+        { title: "Centripetal acceleration", problem: "A vehicle travels at 12 m/s around a level circular path of radius 24 m. Calculate its centripetal acceleration.", steps: ["Use a_c = v²/r.", "Substitute a_c = 12²/24.", "Calculate a_c = 144/24 = 6.0 m/s²."], answer: "The centripetal acceleration is 6.0 m/s² towards the centre." },
+        { title: "Balancing moments", problem: "A 200 N load acts 0.40 m from a pivot. What perpendicular distance from the pivot must a 100 N force act on the opposite side to balance the moments?", steps: ["Clockwise moment = 200 × 0.40 = 80 N m.", "For equilibrium, the opposing moment must also be 80 N m.", "Set 100 × d = 80, so d = 0.80 m."], answer: "The 100 N force must act 0.80 m from the pivot, measured perpendicularly." }
+      ],
+      guidedPractice: [
+        { prompt: "A 0.50 kg object moves at 4.0 m/s in a circle of radius 2.0 m. Calculate the required centripetal force.", hint: "First calculate a_c = v²/r, then use F_c = ma_c.", solution: "a_c = 4.0²/2.0 = 8.0 m/s². F_c = 0.50 × 8.0 = 4.0 N towards the centre." }
+      ],
+      quiz: [
+        { id: "phys-circular-1", question: "What is the direction of centripetal acceleration?", options: ["Tangential to the path", "Away from the centre", "Towards the centre", "Always vertically down"], answer: 2, explanation: "The velocity direction changes towards the centre, so the acceleration is inward." },
+        { id: "phys-circular-2", question: "Which expression gives the moment of a force?", options: ["Force × perpendicular distance from pivot", "Mass × velocity", "Force ÷ time", "Power × time"], answer: 0, explanation: "Moment equals force multiplied by the perpendicular distance from the pivot to the line of action." },
+        { id: "phys-circular-3", question: "Which conditions are required for static equilibrium?", options: ["Zero resultant force only", "Zero resultant moment only", "Zero resultant force and zero resultant moment", "Constant speed only"], answer: 2, explanation: "Both translational and rotational equilibrium are required." }
+      ]
+    },
   ]),
 };
