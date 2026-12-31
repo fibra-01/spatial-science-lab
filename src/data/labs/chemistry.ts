@@ -950,5 +950,113 @@ export const chemistryLab: LabData = {
         },
       ],
     },
+    {
+      id: "inorganic-salts",
+      title: "Inorganic Salts, Solubility and Ion Identification",
+      level: "Intermediate",
+      stage: "S2–S3 (REB 2026)",
+      duration: "40 min",
+      summary:
+        "Classify common inorganic salts, relate their properties to ionic structure and solubility, and interpret qualitative evidence used to identify ions in an unknown sample.",
+      objectives: [
+        "Define salts and distinguish normal, acidic and basic salts at the introductory level.",
+        "Explain how ionic lattices, hydration and solubility affect the properties and uses of salts.",
+        "Use solubility rules to predict whether a precipitate forms when ionic solutions are mixed.",
+        "Interpret qualitative observations for common anions and cations without treating a single observation as conclusive proof.",
+        "Write balanced formula, complete ionic and net ionic equations for precipitation reactions.",
+        "Evaluate the limits of qualitative tests and the importance of controls, repeat observations and safe teacher supervision.",
+      ],
+      sections: [
+        {
+          heading: "What salts are and how they are classified",
+          body: "A salt is an ionic compound made of cations and anions. Many salts form when the replaceable hydrogen ion(s) of an acid are replaced by metal or ammonium ions. A normal salt contains no replaceable hydrogen in its formula; an acid salt retains hydrogen from partial neutralisation of a polyprotic acid; a basic salt contains hydroxide alongside another anion. Names and formulae must balance total positive and negative charge.",
+        },
+        {
+          heading: "Ionic structure, hydration and solubility",
+          body: "Ions are held in a crystal lattice by electrostatic attraction. When a soluble ionic solid dissolves, polar water molecules surround and stabilise separated ions; this is hydration. Solubility depends on the balance between lattice enthalpy and hydration effects, not simply on whether a compound contains a metal. Common introductory patterns include most nitrates being soluble, while many carbonates and hydroxides are sparingly soluble except for important Group 1 and ammonium exceptions. Always apply the stated solubility table rather than relying on a memorised absolute rule.",
+        },
+        {
+          heading: "Precipitation reactions and ionic equations",
+          body: "A precipitation reaction occurs when dissolved ions combine to form a solid with low solubility. To predict the outcome, identify the ions present, exchange partners, write correct formulae using charge balance, and consult solubility rules. A complete ionic equation separates strong aqueous electrolytes into ions. Spectator ions appear unchanged on both sides and are cancelled to give the net ionic equation. Atom count and total charge must balance.",
+          formula: "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",
+        },
+        {
+          heading: "Qualitative ion analysis as evidence",
+          body: "Qualitative analysis identifies possible ions from a pattern of observations such as a precipitate, colour change or gas test result. In the REB context, learners interpret the characteristic outcomes for common ions including carbonate, sulfate, chloride, nitrate and ammonium, and compare possible cations. A test result is evidence, not a complete identification by itself: sample contamination, concentration, interfering ions and ambiguous observations can produce false conclusions. Confirmatory tests and controls matter.",
+        },
+        {
+          heading: "From observation to a defensible conclusion",
+          body: "A good analysis records the sample label, the observation, the inference and any limitation separately. For example, 'a white precipitate formed' is an observation; naming a specific ion is an inference that requires the relevant test conditions and confirmatory evidence. In a virtual exercise, learners can select an unknown and compare simulated observation sets. Real practical tests must follow the school's approved risk assessment and be performed only under qualified teacher supervision; this lesson does not provide a procedure for independently handling chemicals.",
+        },
+      ],
+      vocabulary: [
+        { term: "Salt", meaning: "An ionic compound containing cations and anions, often formed by replacing acid hydrogen ions." },
+        { term: "Solubility", meaning: "The amount of a substance that can dissolve in a specified solvent under stated conditions." },
+        { term: "Hydration", meaning: "The surrounding and stabilisation of dissolved ions by water molecules." },
+        { term: "Precipitate", meaning: "An insoluble or sparingly soluble solid formed from a solution during a reaction." },
+        { term: "Spectator ion", meaning: "An ion that remains unchanged and appears on both sides of a complete ionic equation." },
+        { term: "Net ionic equation", meaning: "An equation showing only the species that take part in the chemical change." },
+        { term: "Qualitative analysis", meaning: "The identification of substances or ions from characteristic observations." },
+      ],
+      workedExamples: [
+        {
+          title: "Predicting a precipitate",
+          problem: "Aqueous silver ions and chloride ions are mixed. Predict the solid formed and write the net ionic equation.",
+          steps: [
+            "The ions are Ag⁺ and Cl⁻.",
+            "Their charges combine in a 1:1 ratio to form neutral AgCl.",
+            "Silver chloride is sparingly soluble, so it forms a precipitate.",
+            "The net ionic equation is Ag⁺(aq) + Cl⁻(aq) → AgCl(s).",
+          ],
+          answer: "A silver chloride precipitate forms: Ag⁺(aq) + Cl⁻(aq) → AgCl(s).",
+        },
+        {
+          title: "Cancelling spectator ions",
+          problem: "For AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq), identify the spectator ions and write the net ionic equation.",
+          steps: [
+            "Write the aqueous ions: Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → AgCl(s) + Na⁺ + NO₃⁻.",
+            "Na⁺ and NO₃⁻ are unchanged on both sides.",
+            "Cancel the spectator ions.",
+            "The remaining equation is Ag⁺ + Cl⁻ → AgCl(s).",
+          ],
+          answer: "The spectator ions are Na⁺ and NO₃⁻. Net ionic equation: Ag⁺(aq) + Cl⁻(aq) → AgCl(s).",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "A learner reports only that an unknown solution produced a white precipitate. Explain why this observation alone is not enough to identify a particular ion.",
+          hint: "Consider how several different ions can form white precipitates and why confirmatory evidence is needed.",
+          solution: "Several different ions can produce white precipitates with suitable reagents. The observation must be interpreted with the test conditions, possible interfering ions, controls and a confirmatory test before identifying the unknown.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-salts-1",
+          question: "What is a precipitate?",
+          options: ["A gas dissolved in water", "A solid formed from a solution during a reaction", "An ion that never reacts", "A liquid solvent"],
+          answer: 1,
+          explanation: "A precipitate is a solid product that forms when dissolved ions combine to make a compound with low solubility.",
+        },
+        {
+          id: "chem-salts-2",
+          question: "Which ions are spectators in the complete ionic equation for AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)?",
+          options: ["Ag⁺ and Cl⁻", "Na⁺ and NO₃⁻", "Ag⁺ and NO₃⁻", "Na⁺ and Cl⁻"],
+          answer: 1,
+          explanation: "Na⁺ and NO₃⁻ remain dissolved and unchanged on both sides, so they are cancelled from the net ionic equation.",
+        },
+        {
+          id: "chem-salts-3",
+          question: "Why should a qualitative ion test be confirmed with additional evidence?",
+          options: [
+            "All precipitates have the same composition",
+            "A single observation can be ambiguous or affected by interfering ions",
+            "Observations are never useful",
+            "The charge of an ion changes during every test",
+          ],
+          answer: 1,
+          explanation: "A visible result may be shared by several ions or affected by sample conditions, so controls and confirmatory evidence are needed.",
+        },
+      ],
+    },
   ]),
 };
