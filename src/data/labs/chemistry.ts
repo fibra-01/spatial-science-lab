@@ -1639,5 +1639,52 @@ export const chemistryLab: LabData = {
         { id: "chem-carbon-3", question: "What are the products when calcium carbonate reacts with hydrochloric acid?", options: ["Calcium chloride, water and carbon dioxide", "Calcium oxide and hydrogen", "Calcium metal and chlorine", "Calcium hydroxide and oxygen"], answer: 0, explanation: "A carbonate reacting with an acid forms a salt, water and carbon dioxide." }
       ]
     },
+    {
+      id: "acid-base-equilibria",
+      title: "Acid–Base Equilibria, Buffers and Salt Hydrolysis",
+      level: "Advanced",
+      stage: "S6 (REB 2026)",
+      duration: "50 min",
+      simulationId: "ph-lab",
+      summary: "Extend acid-base theory to weak-acid equilibria, conjugate pairs, buffer action, salt hydrolysis and quantitative pH models.",
+      objectives: [
+        "Compare Brønsted–Lowry and Lewis definitions of acids and bases.",
+        "Explain weak-acid and weak-base dissociation using equilibrium constants.",
+        "Relate Ka, Kb, pKa and conjugate acid-base pairs.",
+        "Explain how buffer solutions resist pH changes when small amounts of acid or base are added.",
+        "Use the Henderson–Hasselbalch relationship for suitable buffer calculations.",
+        "Predict whether salts of weak acids or weak bases produce acidic or alkaline solutions through hydrolysis."
+      ],
+      sections: [
+        { heading: "Brønsted–Lowry and Lewis acid-base theories", body: "The Brønsted–Lowry model defines an acid as a proton donor and a base as a proton acceptor. Conjugate acid-base pairs differ by one proton. The Lewis model is broader: a Lewis acid accepts an electron pair and a Lewis base donates an electron pair to form a coordinate bond. These models describe different but related ways to understand acid-base reactions." },
+        { heading: "Weak-acid and weak-base equilibria", body: "Weak acids and bases ionise only partially in water and establish dynamic equilibria. The acid dissociation constant Ka measures the extent of acid ionisation; a larger Ka means a stronger weak acid. pKa = −log₁₀Ka, so a smaller pKa corresponds to a stronger acid. Similar ideas apply to Kb for weak bases. For a conjugate acid-base pair at a fixed temperature, Ka × Kb = Kw.", formula: "HA ⇌ H⁺ + A⁻;  Ka = [H⁺][A⁻]/[HA];  pKa = −log₁₀Ka" },
+        { heading: "Buffer solutions and buffer action", body: "A buffer resists large changes in pH when small amounts of acid or base are added. An acidic buffer commonly contains a weak acid and its conjugate base, such as ethanoic acid and ethanoate ions. Added H⁺ is consumed by the conjugate base; added OH⁻ is neutralised by the weak acid. Buffer capacity is finite and depends on concentrations and the ratio of the pair.", formula: "pH = pKa + log₁₀([A⁻]/[HA])" },
+        { heading: "Using the Henderson–Hasselbalch relationship", body: "For a suitable buffer, the Henderson–Hasselbalch equation relates pH to pKa and the ratio of conjugate base to weak acid concentrations. It is most useful when both components are present in appreciable amounts and the equilibrium assumptions are appropriate. When the ratio is one, pH equals pKa. Always use consistent concentration units and state the assumptions of the model." },
+        { heading: "Salt hydrolysis and solution pH", body: "Some ions from dissolved salts react with water and alter pH. A salt formed from a strong acid and strong base is approximately neutral at 25°C. A salt containing the conjugate acid of a weak base can produce an acidic solution; a salt containing the conjugate base of a weak acid can produce an alkaline solution. Salts from a weak acid and weak base depend on the relative Ka and Kb values. These are equilibrium effects, not simply the presence of the word acid or base in a salt's name." },
+        { heading: "Titration curves and indicator choice", body: "A titration curve plots pH against the volume of titrant added. Its shape depends on the strengths of the acid and base and their concentrations. Strong acid–strong base titrations have a steep pH change around the equivalence point; weak-acid/strong-base curves have a buffer region and an equivalence pH above 7 at 25°C. An indicator is suitable when its colour-change interval lies within the steep region. The existing virtual pH bench models selected simplified acid/base systems; it does not yet model every buffer or salt-hydrolysis equilibrium." }
+      ],
+      vocabulary: [
+        { term: "Lewis acid", meaning: "An electron-pair acceptor." },
+        { term: "Lewis base", meaning: "An electron-pair donor." },
+        { term: "Acid dissociation constant (Ka)", meaning: "Equilibrium constant describing the ionisation of a weak acid in water." },
+        { term: "pKa", meaning: "Negative base-ten logarithm of Ka; lower pKa indicates a stronger acid." },
+        { term: "Buffer", meaning: "Solution that resists large pH changes when small amounts of acid or base are added." },
+        { term: "Conjugate pair", meaning: "Acid and base species that differ by one proton." },
+        { term: "Hydrolysis", meaning: "Reaction of an ion with water that can alter solution pH." },
+        { term: "Equivalence point", meaning: "Point in a titration where reacting amounts are in the stoichiometric ratio." }
+      ],
+      workedExamples: [
+        { title: "Buffer pH from a conjugate-pair ratio", problem: "An acidic buffer has pKa = 4.76 and equal concentrations of ethanoate and ethanoic acid. Estimate its pH.", steps: ["Use pH = pKa + log₁₀([A⁻]/[HA]).", "The concentration ratio is 1, and log₁₀(1) = 0.", "Therefore pH = 4.76 + 0."], answer: "The estimated buffer pH is 4.76." },
+        { title: "Classifying salt hydrolysis", problem: "Predict whether an aqueous solution of ammonium chloride is acidic, neutral or alkaline. Explain.", steps: ["Ammonium chloride is formed from the weak base ammonia and the strong acid hydrochloric acid.", "The ammonium ion is the conjugate acid of a weak base and can donate a proton to water.", "This produces hydronium ions, so the solution is acidic."], answer: "The solution is acidic because NH₄⁺ hydrolyses water to produce H₃O⁺." }
+      ],
+      guidedPractice: [
+        { prompt: "A buffer has pKa = 5.00 and [A⁻]/[HA] = 10. Estimate its pH.", hint: "Use pH = pKa + log₁₀([A⁻]/[HA]).", solution: "pH = 5.00 + log₁₀(10) = 6.00." }
+      ],
+      quiz: [
+        { id: "chem-buffer-1", question: "What is a Lewis acid?", options: ["A proton donor only", "An electron-pair acceptor", "An electron-pair donor", "A substance with pH exactly 7"], answer: 1, explanation: "A Lewis acid accepts an electron pair to form a coordinate bond." },
+        { id: "chem-buffer-2", question: "What happens to pH when [A⁻] and [HA] are equal in a suitable buffer?", options: ["pH = 0", "pH = pKa", "pH = 14", "pH is undefined"], answer: 1, explanation: "The ratio is one, so log₁₀(1) = 0 and the Henderson–Hasselbalch equation gives pH = pKa." },
+        { id: "chem-buffer-3", question: "Why is an ammonium chloride solution acidic?", options: ["Cl⁻ is a strong base", "NH₄⁺ can donate a proton to water", "The salt contains no ions", "All salts are acidic"], answer: 1, explanation: "NH₄⁺ is the conjugate acid of the weak base ammonia and hydrolyses water, increasing hydronium concentration." }
+      ]
+    },
   ]),
 };
