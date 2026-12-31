@@ -1250,5 +1250,52 @@ export const mathematicsLab: LabData = {
         { id: "math-complex-3", question: "What is the modulus of 6 + 8i?", options: ["10", "14", "2", "100"], answer: 0, explanation: "|z| = √(6² + 8²) = √100 = 10." }
       ]
     },
+    {
+      id: "probability-distributions",
+      title: "Conditional Probability and Random Variables",
+      level: "Advanced",
+      stage: "S5–S6 Core (REB 2026)",
+      duration: "50 min",
+      simulationId: "probability",
+      summary: "Use conditional probability, discrete random variables, expectation and standard probability distributions to model uncertain outcomes.",
+      objectives: [
+        "Distinguish mutually exclusive and independent events.",
+        "Calculate conditional probabilities from tables, tree diagrams and set relationships.",
+        "Use the multiplication rule and recognise when events are dependent.",
+        "Define a discrete random variable and construct its probability distribution.",
+        "Calculate the expectation and variance of a discrete random variable.",
+        "Identify suitable binomial and normal distribution models and state their assumptions."
+      ],
+      sections: [
+        { heading: "Events, independence and conditional probability", body: "The probability of an event A given that B has occurred is written P(A|B). It is calculated by restricting attention to outcomes in B. Events A and B are independent when learning that B occurred does not change the probability of A. Mutually exclusive events cannot occur together; they are not generally independent unless one event has probability zero.", formula: "P(A|B) = P(A ∩ B)/P(B), for P(B) > 0" },
+        { heading: "Multiplication rule and tree diagrams", body: "The multiplication rule connects joint and conditional probabilities. For a sequence of events, multiply along a branch of a probability tree, then add the probabilities of mutually exclusive branches that satisfy the required outcome. For independent events, the conditional probability equals the original probability. For sampling without replacement, probabilities usually change after each selection.", formula: "P(A ∩ B) = P(A)P(B|A)" },
+        { heading: "Discrete random variables", body: "A random variable assigns a numerical value to each outcome of a random process. A discrete random variable takes a countable set of possible values. A probability distribution lists each value and its probability. All probabilities must be between zero and one and their total must equal one.", formula: "ΣP(X = x) = 1" },
+        { heading: "Expectation and variance", body: "The expected value is the long-run average value over many repetitions, not a promise about the next result. For a discrete variable, multiply each possible value by its probability and add. Variance measures spread around the expected value; standard deviation is the square root of variance.", formula: "E(X) = ΣxP(X=x);  Var(X) = E(X²) − [E(X)]²" },
+        { heading: "Binomial distribution", body: "A binomial model counts the number of successes in a fixed number n of independent trials, each with the same success probability p. Each trial has two outcomes for the model, and the trials must satisfy the independence and constant-probability assumptions. If these assumptions do not hold, a binomial model may be inappropriate.", formula: "P(X = r) = ⁿCᵣ pʳ(1−p)ⁿ⁻ʳ;  E(X)=np;  Var(X)=np(1−p)" },
+        { heading: "Normal distribution and model choice", body: "The normal distribution is a continuous, symmetric, bell-shaped model described by its mean μ and standard deviation σ. Standardisation converts a value to a z-score, measuring how many standard deviations it lies from the mean. A model should be chosen because its assumptions fit the context, not simply because it makes a calculation convenient.", formula: "z = (x − μ)/σ" }
+      ],
+      vocabulary: [
+        { term: "Conditional probability", meaning: "Probability of an event when another event is known to have occurred." },
+        { term: "Independent events", meaning: "Events where the occurrence of one does not change the probability of the other." },
+        { term: "Random variable", meaning: "A numerical value assigned to each outcome of a random process." },
+        { term: "Probability distribution", meaning: "A listing or model of the possible values of a random variable and their probabilities." },
+        { term: "Expectation", meaning: "The probability-weighted long-run average value of a random variable." },
+        { term: "Variance", meaning: "A measure of the spread of a random variable around its expected value." },
+        { term: "Binomial distribution", meaning: "Distribution for the number of successes in a fixed number of independent, identical-probability trials." },
+        { term: "Normal distribution", meaning: "A continuous symmetric distribution described by its mean and standard deviation." }
+      ],
+      workedExamples: [
+        { title: "Conditional probability without replacement", problem: "A bag contains 3 red and 2 blue counters. Two counters are selected without replacement. Given that the first is red, what is the probability that the second is red?", steps: ["After a red counter is selected, 2 red and 2 blue counters remain.", "There are 4 counters remaining, of which 2 are red.", "P(second red | first red) = 2/4 = 1/2."], answer: "The conditional probability is 1/2." },
+        { title: "Expected value of a discrete variable", problem: "A random variable X takes values 0, 1 and 2 with probabilities 0.2, 0.5 and 0.3. Find E(X).", steps: ["Use E(X) = ΣxP(X=x).", "E(X) = 0(0.2) + 1(0.5) + 2(0.3).", "E(X) = 0 + 0.5 + 0.6 = 1.1."], answer: "E(X) = 1.1." }
+      ],
+      guidedPractice: [
+        { prompt: "A fair coin is tossed 4 times. Let X be the number of heads. State n and p for a binomial model, then calculate the expected number of heads.", hint: "There are four independent trials, and the probability of a head on each trial is one half.", solution: "n = 4 and p = 0.5. E(X) = np = 4 × 0.5 = 2 heads." }
+      ],
+      quiz: [
+        { id: "math-prob-dist-1", question: "What does P(A|B) mean?", options: ["Probability of A and B both not occurring", "Probability of A given that B has occurred", "Probability of A or B only", "Probability that A and B are mutually exclusive"], answer: 1, explanation: "The vertical bar means 'given'; the sample space is restricted to outcomes where B occurred." },
+        { id: "math-prob-dist-2", question: "Which condition is required for a binomial model?", options: ["The success probability changes every trial", "Trials are independent with a constant success probability", "There must be three outcomes per trial", "The number of trials is unlimited"], answer: 1, explanation: "A binomial model requires a fixed number of independent trials with the same success probability and two model outcomes per trial." },
+        { id: "math-prob-dist-3", question: "What does the expected value represent?", options: ["The guaranteed result of the next trial", "The most likely individual outcome in every distribution", "The long-run probability-weighted average", "The largest possible value"], answer: 2, explanation: "Expectation is the long-run average over repeated trials, not a guaranteed next outcome." }
+      ]
+    },
   ]),
 };
