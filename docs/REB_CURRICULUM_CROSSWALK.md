@@ -35,7 +35,7 @@ REB's broad progression includes biodiversity/classification, ecology and conser
 
 | REB topic area | Existing lesson(s) | Initial status | Work still required |
 |---|---|---|---|
-| Biodiversity and classification | Classification, Biodiversity and Identification; Ecology, Ecosystems and Conservation | Partial | New S1–S3 lesson adds taxonomic ranks, broad organism groups, dichotomous keys and conservation; Ecology now compares Nyungwe montane rainforest, Akagera savannah/wetlands, Volcanoes high-altitude habitats and Rwandan wetlands. District-level field datasets, local species identification and full unit mapping remain. |
+| Biodiversity and classification | Classification, Biodiversity and Identification; Ecology, Ecosystems and Conservation | Partial | New S1–S3 lesson adds taxonomic ranks, broad organism groups, dichotomous keys and conservation; Ecology now compares Nyungwe montane rainforest, Akagera savannah/wetlands, Volcanoes high-altitude habitats and Rwandan wetlands. Quadrat/transect sampling is now taught, while district-level field datasets, local species inventories and full unit mapping remain. |
 | Ecology and conservation | Ecology, Ecosystems and Conservation | Partial | Map S1–S6 ecosystem concepts, population/community relationships, human impacts, conservation practice and data interpretation. |
 | Organisation and maintenance of life | Cell Biology; Human Biology; Plant Biology | Partial | Check chemical basis of life, plant/animal structure, transport, nutrition, gas exchange and homeostasis against each grade's outcomes. |
 | Reproduction | Reproduction and Development | Partial | Separate plant and animal reproduction outcomes, development, inheritance links and age-appropriate health content. |
