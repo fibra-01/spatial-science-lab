@@ -44,6 +44,11 @@ export const SIMULATION_CATALOG = {
       blurb: "Organs, functions and homeostasis by organ system.",
     },
     {
+      id: "classification-key",
+      label: "Dichotomous key",
+      blurb: "Identify broad organism groups through observable features.",
+    },
+    {
       id: "ecosystem",
       label: "Energy pyramid",
       blurb: "Trophic levels and the 10% energy rule.",
