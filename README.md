@@ -8,6 +8,7 @@ An interactive science learning site for exploring molecular structures, chemica
 - Reaction models for water synthesis, methane combustion, neutralisation, and ammonia synthesis, including limiting-reactant and theoretical-yield estimates.
 - DNA coding-strand translation with GC-content analysis.
 - Projectile-motion simulations for Earth, Mars, and the Moon.
+- Student dashboard with lesson progress, quiz history, mastery insights, resume links and a private JSON progress backup.
 - Optional AI science tutor. Tutor requests are sent through a server route; the OpenAI API key is never exposed to the browser.
 
 ## Run locally
@@ -34,8 +35,10 @@ Restart the development server after adding the variable. In production, set `OP
 ## Quality checks
 
 ```bash
-npm run lint
+npm run typecheck
+npm test
 npm run build
+npm run lint
 ```
 
 ## Deployment
