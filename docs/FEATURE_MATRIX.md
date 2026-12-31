@@ -156,3 +156,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Added a circular-motion and moments bench with adjustable mass, speed, radius, clockwise/anticlockwise forces and perpendicular distances. It reports centripetal acceleration/force, period, individual moments and the net turning effect.
 - Added an SHM and interference bench with adjustable amplitude, frequency, oscillator phase and wave path difference. It displays displacement, velocity, acceleration, phase difference and resultant amplitude.
 - Registered both simulations in the Physics catalogue and linked the corresponding new lessons to the simulations. Catalog count and lesson-to-simulation integrity tests were updated.
+
+
+### Mathematics gap closure — probability and random variables
+
+- Added **Conditional Probability and Random Variables** (S5–S6 Core): conditional probability, independence, tree diagrams, discrete distributions, expectation, variance, binomial and normal models.
+- Linked the lesson to the existing dice probability simulation. Added worked examples, guided practice, quizzes, applications and misconception corrections. The crosswalk remains Partial pending two-variable statistics, full REB unit mapping and teacher review.
