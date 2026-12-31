@@ -1047,6 +1047,7 @@ export const physicsLab: LabData = {
     },
     {
       id: "circular-motion-equilibrium",
+      simulationId: "circular-motion",
       title: "Circular Motion, Moments and Equilibrium",
       level: "Advanced",
       stage: "S5–S6 (REB 2026)",
@@ -1091,6 +1092,7 @@ export const physicsLab: LabData = {
     },
     {
       id: "shm-wave-interference",
+      simulationId: "shm-interference",
       title: "Simple Harmonic Motion, Superposition and Interference",
       level: "Advanced",
       stage: "S5–S6 (REB 2026)",
