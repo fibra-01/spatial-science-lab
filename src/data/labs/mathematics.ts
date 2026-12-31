@@ -1209,6 +1209,7 @@ export const mathematicsLab: LabData = {
     },
     {
       id: "complex-numbers",
+      simulationId: "complex-plane",
       title: "Complex Numbers and the Argand Plane",
       level: "Advanced",
       stage: "S6 Core (REB 2026)",
