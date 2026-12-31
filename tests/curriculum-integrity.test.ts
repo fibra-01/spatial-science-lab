@@ -282,6 +282,32 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.some((question) => /mass spectrum/i.test(question.question))).toBe(true);
   });
 
+
+  it("includes S1-S3 Chemistry in society and waste-management learning", () => {
+    const lesson = chemistryLab.lessons.find((item) => item.id === "chemistry-society-waste");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S1–S3 (REB 2026)");
+    expect(lesson?.simulationId).toBe("carbon");
+    expect(lesson?.sections.some((section) => /waste hierarchy/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /environmental and health considerations/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("includes carbon allotropes, oxides and carbonate reactions", () => {
+    const lesson = chemistryLab.lessons.find((item) => item.id === "carbon-inorganic-compounds");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S3–S4 (REB 2026)");
+    expect(lesson?.simulationId).toBe("reaction-library");
+    expect(lesson?.sections.some((section) => /carbon allotropes/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /carbon dioxide and carbon monoxide/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /carbonates and hydrogencarbonates/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
