@@ -97,6 +97,13 @@ describe("3D molecular structure catalogue", () => {
     expect(orders("nitric-acid")?.slice(0, 3)).toEqual([1.5, 1.5, 1]);
   });
 
+  it("does not present the traditional SF6 sp3d2 shorthand as literal d-orbital hybridisation", () => {
+    const sulfurHexafluoride = STRUCTURES.find((item) => item.id === "sulfur-hexafluoride");
+    expect(sulfurHexafluoride).toBeDefined();
+    expect(sulfurHexafluoride?.hybridization).not.toMatch(/sp³d²/i);
+    expect(sulfurHexafluoride?.notes).toMatch(/not a literal d-orbital/i);
+  });
+
   it("does not contain zero-length bonds", () => {
     for (const structure of STRUCTURES) {
       const atoms = new Map(structure.atoms.map((atom) => [atom.id, atom]));
