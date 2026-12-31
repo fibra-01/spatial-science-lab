@@ -18,7 +18,7 @@ type Molecule = {
   shape: string;
   polarity: string;
   atoms: AtomData[];
-  bonds: [string, string][];
+  bonds: { a: string; b: string; order: 1 | 2 | 3 }[];
 };
 
 const molecules: Molecule[] = [
@@ -33,7 +33,7 @@ const molecules: Molecule[] = [
       { id: "H1", element: "H", position: [0.759, 0, 0.588] },
       { id: "H2", element: "H", position: [-0.759, 0, 0.588] },
     ],
-    bonds: [["O1", "H1"], ["O1", "H2"]],
+    bonds: [{ a: "O1", b: "H1", order: 1 }, { a: "O1", b: "H2", order: 1 }],
   },
   {
     id: "carbon-dioxide",
@@ -46,7 +46,7 @@ const molecules: Molecule[] = [
       { id: "C1", element: "C", position: [0, 0, 0] },
       { id: "O2", element: "O", position: [1.16, 0, 0] },
     ],
-    bonds: [["C1", "O1"], ["C1", "O2"]],
+    bonds: [{ a: "C1", b: "O1", order: 2 }, { a: "C1", b: "O2", order: 2 }],
   },
   {
     id: "ammonia",
@@ -60,7 +60,7 @@ const molecules: Molecule[] = [
       { id: "H2", element: "H", position: [-0.4725, 0.8185, 0.361] },
       { id: "H3", element: "H", position: [-0.4725, -0.8185, 0.361] },
     ],
-    bonds: [["N1", "H1"], ["N1", "H2"], ["N1", "H3"]],
+    bonds: [{ a: "N1", b: "H1", order: 1 }, { a: "N1", b: "H2", order: 1 }, { a: "N1", b: "H3", order: 1 }],
   },
   {
     id: "methane",
@@ -75,7 +75,7 @@ const molecules: Molecule[] = [
       { id: "H3", element: "H", position: [-0.63, 0.63, -0.63] },
       { id: "H4", element: "H", position: [0.63, -0.63, -0.63] },
     ],
-    bonds: [["C1", "H1"], ["C1", "H2"], ["C1", "H3"], ["C1", "H4"]],
+    bonds: [{ a: "C1", b: "H1", order: 1 }, { a: "C1", b: "H2", order: 1 }, { a: "C1", b: "H3", order: 1 }, { a: "C1", b: "H4", order: 1 }],
   },
 ];
 
@@ -219,21 +219,38 @@ function AtomLabel({
   );
 }
 
-function Bond({ start, end }: { start: AtomData; end: AtomData }) {
-  const midpoint = new THREE.Vector3(...start.position)
-    .add(new THREE.Vector3(...end.position))
-    .multiplyScalar(0.5);
-  const direction = new THREE.Vector3(...end.position).sub(new THREE.Vector3(...start.position));
-  const quaternion = new THREE.Quaternion().setFromUnitVectors(
-    new THREE.Vector3(0, 1, 0),
-    direction.clone().normalize(),
-  );
+function Bond({ start, end, order }: {
+  start: AtomData;
+  end: AtomData;
+  order: 1 | 2 | 3;
+}) {
+  const from = new THREE.Vector3(...start.position);
+  const to = new THREE.Vector3(...end.position);
+  const direction = to.clone().sub(from);
+  const midpoint = from.clone().add(to).multiplyScalar(0.5);
+  const unit = direction.clone().normalize();
+  const reference = Math.abs(unit.y) < 0.9
+    ? new THREE.Vector3(0, 1, 0)
+    : new THREE.Vector3(1, 0, 0);
+  const side = new THREE.Vector3().crossVectors(unit, reference).normalize();
+  const offsets = order === 1 ? [0] : order === 2 ? [-0.075, 0.075] : [-0.11, 0, 0.11];
 
   return (
-    <mesh position={midpoint} quaternion={quaternion}>
-      <cylinderGeometry args={[0.045, 0.045, direction.length(), 16]} />
-      <meshStandardMaterial color="#cbd5e1" />
-    </mesh>
+    <group>
+      {offsets.map((offset) => (
+        <mesh
+          key={offset}
+          position={midpoint.clone().addScaledVector(side, offset)}
+          quaternion={new THREE.Quaternion().setFromUnitVectors(
+            new THREE.Vector3(0, 1, 0),
+            unit,
+          )}
+        >
+          <cylinderGeometry args={[0.045, 0.045, direction.length(), 16]} />
+          <meshStandardMaterial color="#cbd5e1" />
+        </mesh>
+      ))}
+    </group>
   );
 }
 
@@ -312,11 +329,11 @@ export default function MoleculeViewer() {
           <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
             <ambientLight intensity={1.2} />
             <directionalLight position={[3, 4, 5]} intensity={2} />
-            {molecule.bonds.map(([startId, endId]) => {
-              const start = atomById.get(startId);
-              const end = atomById.get(endId);
+            {molecule.bonds.map(({ a, b, order }) => {
+              const start = atomById.get(a);
+              const end = atomById.get(b);
               return start && end ? (
-                <Bond key={`${startId}-${endId}`} start={start} end={end} />
+                <Bond key={`${a}-${b}`} start={start} end={end} order={order} />
               ) : null;
             })}
             {molecule.atoms.map((atom) => (
