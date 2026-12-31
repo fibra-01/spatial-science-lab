@@ -534,6 +534,7 @@ export const physicsLab: LabData = {
         "Use the wave equation v = fλ to solve problems.",
         "Compare transverse and longitudinal waves and explain sound as a longitudinal wave.",
         "Explain reflection, refraction, diffraction and the Doppler effect qualitatively.",
+        "Explain resonance, damping and how sound intensity changes with distance.",
       ],
       sections: [
         {
@@ -554,6 +555,11 @@ export const physicsLab: LabData = {
           heading: "Doppler effect and applications",
           body: "The Doppler effect is the change in observed frequency when a wave source or observer moves relative to the other. Approaching sources have higher observed frequency; receding sources have lower observed frequency. Applications include ultrasound imaging, radar speed measurement and detecting motion of stars. Ultrasound uses high-frequency sound above human hearing for medical imaging and cleaning.",
         },
+        {
+          heading: "Resonance and sound intensity",
+          body: "Resonance occurs when a system is driven near one of its natural frequencies, producing a larger oscillation when energy is transferred efficiently. Damping removes energy from an oscillation and reduces its amplitude. Sound intensity is power transmitted per unit area; for an ideal point source radiating uniformly, intensity decreases with the square of distance. Amplitude and intensity are related, but perceived loudness also depends on frequency and human hearing.",
+          formula: "I = P ÷ A;  for an ideal point source, I ∝ 1/r²",
+        },
       ],
       vocabulary: [
         { term: "Wavelength", meaning: "The distance between two successive corresponding points on a wave." },
@@ -562,6 +568,9 @@ export const physicsLab: LabData = {
         { term: "Transverse wave", meaning: "A wave whose oscillations are perpendicular to the direction of energy transfer." },
         { term: "Longitudinal wave", meaning: "A wave whose oscillations are parallel to the direction of energy transfer." },
         { term: "Diffraction", meaning: "The spreading of waves as they pass through a gap or around an obstacle." },
+        { term: "Resonance", meaning: "Large response when a system is driven at or near a natural frequency." },
+        { term: "Damping", meaning: "Reduction in oscillation amplitude as energy is transferred away from the oscillating system." },
+        { term: "Sound intensity", meaning: "Sound power transmitted per unit area, measured in W/m²." },
       ],
       workedExamples: [
         {
@@ -604,6 +613,20 @@ export const physicsLab: LabData = {
           explanation: "v = fλ = 5 × 2 = 10 m/s.",
         },
         {
+          id: "phys-wave-3",
+          question: "What happens at resonance?",
+          options: ["The system stops oscillating", "The driving frequency is near a natural frequency and the response can become large", "The wave speed becomes zero", "Damping disappears in every real system"],
+          answer: 1,
+          explanation: "Resonance occurs when the driving frequency is near a natural frequency, allowing efficient energy transfer and a larger response."
+        },
+        {
+          id: "phys-wave-4",
+          question: "For an ideal point source radiating uniformly, what happens to intensity when distance doubles?",
+          options: ["It doubles", "It halves", "It becomes one quarter", "It becomes four times larger"],
+          answer: 2,
+          explanation: "Intensity follows the inverse-square relationship, so doubling distance reduces intensity to one quarter."
+        },
+        {
           id: "phys-wave-2",
           question: "Which statement about sound is correct?",
           options: [
@@ -631,6 +654,7 @@ export const physicsLab: LabData = {
         "Explain reflection and refraction using wave ideas.",
         "Apply Snell's law and calculate refractive index.",
         "Describe how converging and diverging lenses form images.",
+        "Compare image formation by concave and convex spherical mirrors.",
         "Use the lens equation to calculate image position and magnification.",
       ],
       sections: [
@@ -653,6 +677,10 @@ export const physicsLab: LabData = {
           heading: "The eye and colour",
           body: "The eye focuses light using the cornea and a flexible lens, forming a real inverted image on the retina. Short-sightness (myopia) is corrected with diverging lenses; long-sightness (hyperopia) with converging lenses. White light can be dispersed into colours because different wavelengths refract by different amounts. Colour depends on wavelength; objects appear coloured because they reflect certain wavelengths and absorb others.",
         },
+        {
+          heading: "Curved mirrors and image formation",
+          body: "A concave mirror curves inward and can converge parallel rays towards a principal focus. Depending on object distance, it can form real inverted images or virtual upright magnified images. A convex mirror curves outward and diverges reflected rays; it forms virtual, upright and diminished images over ordinary object positions, giving a wide field of view in applications such as vehicle mirrors. Ray diagrams use the principal axis, centre of curvature and focal point to predict image position and nature. The sign convention must be stated before using a mirror equation.",
+        },
       ],
       vocabulary: [
         { term: "Refraction", meaning: "The change in direction of a wave when its speed changes on entering a different medium." },
@@ -661,6 +689,8 @@ export const physicsLab: LabData = {
         { term: "Focal point", meaning: "The point where parallel rays converge after passing through a converging lens." },
         { term: "Real image", meaning: "An image formed where light rays actually meet, which can be projected on a screen." },
         { term: "Dispersion", meaning: "The separation of white light into its component colours due to different refractive indices." },
+        { term: "Concave mirror", meaning: "A spherical mirror with an inward-curving reflecting surface that can converge parallel rays." },
+        { term: "Convex mirror", meaning: "A spherical mirror with an outward-curving reflecting surface that diverges reflected rays." },
       ],
       workedExamples: [
         {
@@ -710,6 +740,13 @@ export const physicsLab: LabData = {
           answer: 1,
           explanation:
             "Glass is optically denser, so light slows down and bends towards the normal.",
+        },
+        {
+          id: "phys-optics-3",
+          question: "What type of image does a convex mirror form for an ordinary real object?",
+          options: ["Real, inverted and enlarged", "Virtual, upright and diminished", "Real, upright and enlarged", "Virtual, inverted and diminished"],
+          answer: 1,
+          explanation: "A convex mirror diverges reflected rays and forms a virtual, upright and diminished image."
         },
         {
           id: "phys-optics-2",
