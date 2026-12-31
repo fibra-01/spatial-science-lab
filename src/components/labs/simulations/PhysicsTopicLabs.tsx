@@ -91,7 +91,8 @@ export function ShmWaveLab() {
   const velocity = -amplitude * omega * Math.sin(theta);
   const acceleration = -omega * omega * displacement;
   const phaseDifference = 2 * Math.PI * pathDifference;
-  const resultantAmplitude = 2 * Math.abs(Math.cos(phaseDifference / 2));
+  const signedResultantFactor = Math.cos(phaseDifference / 2);
+  const resultantAmplitude = 2 * Math.abs(signedResultantFactor);
   const wavePath = (shift: number, scale = 1) => Array.from({ length: 81 }, (_, index) => {
     const x = index / 80;
     const y = 72 - 28 * scale * Math.sin(4 * Math.PI * x - shift);
@@ -143,7 +144,7 @@ export function ShmWaveLab() {
             <line x1="24" y1="75" x2="316" y2="75" stroke="#c8c1b4" />
             <path d={wavePath(0)} fill="none" stroke="#5b6f8f" strokeWidth="1.8" />
             <path d={wavePath(phaseDifference)} fill="none" stroke="#7a9a78" strokeWidth="1.8" />
-            <path d={wavePath(phaseDifference / 2, resultantAmplitude / 2)} fill="none" stroke="#b9755f" strokeWidth="2.6" />
+            <path d={wavePath(phaseDifference / 2, signedResultantFactor)} fill="none" stroke="#b9755f" strokeWidth="2.6" />
             <text x="24" y="132" fontSize="9" fill="#5b6f8f">Wave 1</text>
             <text x="104" y="132" fontSize="9" fill="#7a9a78">Wave 2</text>
             <text x="190" y="132" fontSize="9" fill="#b9755f">Resultant</text>
