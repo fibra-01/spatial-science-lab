@@ -21,3 +21,10 @@ export function getMathematicsLessonsForPathway(
   if (pathway !== "basic") return [...lessons];
   return lessons.filter((lesson) => !coreOnlyIds.has(lesson.id));
 }
+
+
+export function getHiddenMathematicsSimulationIds(
+  pathway: MathematicsPathway,
+): string[] {
+  return pathway === "basic" ? ["complex-plane"] : [];
+}
