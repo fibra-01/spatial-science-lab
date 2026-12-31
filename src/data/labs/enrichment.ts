@@ -1187,6 +1187,20 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ]
   },
 
+
+  "acid-base-equilibria": {
+    realWorldApplications: [
+      "Blood and other biological fluids use buffer systems to limit pH changes within narrow operating ranges.",
+      "Industrial and environmental water treatment uses acid-base equilibria to control corrosion, precipitation and water quality.",
+      "Buffer solutions are used in analytical chemistry and laboratory calibration."
+    ],
+    misconceptions: [
+      { claim: "A buffer keeps pH perfectly constant no matter how much acid or base is added.", correction: "Buffer capacity is finite; sufficiently large additions overwhelm the conjugate acid-base pair and cause substantial pH change." },
+      { claim: "Every salt dissolves to produce a neutral solution.", correction: "Ions from salts of weak acids or weak bases can react with water and make the solution acidic or alkaline." },
+      { claim: "A lower pKa means a weaker acid.", correction: "A lower pKa corresponds to a larger Ka and a stronger acid under the same conditions." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {
