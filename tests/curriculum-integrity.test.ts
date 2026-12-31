@@ -258,6 +258,22 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
   });
 
+
+  it("covers curved-mirror image formation in the optics lesson", () => {
+    const lesson = physicsLab.lessons.find((item) => item.id === "optics-light");
+    expect(lesson?.objectives.some((objective) => /concave and convex spherical mirrors/i.test(objective))).toBe(true);
+    expect(lesson?.sections.some((section) => /curved mirrors and image formation/i.test(section.heading))).toBe(true);
+    expect(lesson?.quiz.some((question) => /convex mirror/i.test(question.question))).toBe(true);
+  });
+
+  it("covers sound resonance and intensity outcomes", () => {
+    const lesson = physicsLab.lessons.find((item) => item.id === "waves-sound");
+    expect(lesson?.objectives.some((objective) => /resonance, damping and how sound intensity/i.test(objective))).toBe(true);
+    expect(lesson?.sections.some((section) => /resonance and sound intensity/i.test(section.heading))).toBe(true);
+    expect(lesson?.quiz.some((question) => /resonance/i.test(question.question))).toBe(true);
+    expect(lesson?.quiz.some((question) => /intensity when distance doubles/i.test(question.question))).toBe(true);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
