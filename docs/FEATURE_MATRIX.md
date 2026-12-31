@@ -226,5 +226,5 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 ### Mathematics Basic/Core pathway views
 
 - Added an accessible pathway selector to the Mathematics laboratory: All content, Basic Mathematics and Core Mathematics.
-- The Basic view hides only explicitly marked Core-only lessons (currently complex numbers and conditional probability/random variables); Core and All views retain the full lesson collection. Other topics remain visible pending exact REB pathway mapping, avoiding unsupported assumptions about the Basic syllabus.
+- The Basic view hides explicitly marked Core-only lessons (currently complex numbers and conditional probability/random variables) and the linked complex-plane experiment; Core and All views retain the full lesson and simulation collection. Other topics remain visible pending exact REB pathway mapping, avoiding unsupported assumptions about the Basic syllabus.
 - Added pure filtering tests to verify the views and ensure the source curriculum array is not mutated.
