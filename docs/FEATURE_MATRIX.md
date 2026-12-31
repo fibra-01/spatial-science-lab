@@ -230,3 +230,5 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Added pure filtering tests to verify the views and ensure the source curriculum array is not mutated.
 
 - Extended the pH virtual lab with a **Salt Hydrolysis Explorer** comparing idealised strong-acid/strong-base, weak-acid/strong-base and strong-acid/weak-base salts. The calculation helper and tests cover neutral, alkaline and acidic outcomes; the UI explicitly documents its equilibrium approximations and limitations.
+
+- Extended the Physics units virtual lab with a measurement-uncertainty bench (measured interval and percentage uncertainty) and a graph-gradient explorer. These interactive controls complement the measurement lesson's uncertainty propagation and practical graph-analysis outcomes.
