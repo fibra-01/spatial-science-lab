@@ -1030,5 +1030,49 @@ export const biologyLab: LabData = {
         },
       ],
     },
+    {
+      id: "classification-biodiversity",
+      title: "Classification, Biodiversity and Identification",
+      level: "Foundation",
+      stage: "S1–S3 (REB 2026)",
+      duration: "40 min",
+      summary: "Classify living organisms using shared characteristics, interpret taxonomic ranks and identification keys, and explain the value of biodiversity and conservation.",
+      objectives: [
+        "Explain why biologists classify organisms and how classification systems support communication.",
+        "Distinguish the major taxonomic ranks and use binomial naming conventions.",
+        "Compare broad characteristics of prokaryotes, protists, fungi, plants and animals.",
+        "Use a simple dichotomous key to identify an unfamiliar organism from observable features.",
+        "Explain biodiversity at genetic, species and ecosystem levels.",
+        "Identify threats to biodiversity and compare conservation approaches."
+      ],
+      sections: [
+        { heading: "Why classify living organisms?", body: "Classification organises the diversity of life into groups based on shared characteristics and evolutionary relationships. A useful system helps scientists identify organisms, communicate consistently and investigate patterns of relatedness. Classification systems can change when new evidence from cell biology, anatomy, fossils and molecular comparisons becomes available." },
+        { heading: "Taxonomic ranks and scientific names", body: "A common hierarchy is domain, kingdom, phylum, class, order, family, genus and species. Each lower rank generally groups organisms with more shared characteristics. Binomial nomenclature gives each species a two-part scientific name: the genus begins with a capital letter and the specific epithet begins with a lowercase letter; both are conventionally italicised when typed." },
+        { heading: "Broad groups of organisms", body: "Bacteria and Archaea are prokaryotes whose cells lack a membrane-bound nucleus. Eukaryotes include diverse groups such as protists, fungi, plants and animals. Fungi absorb nutrients and have cell walls containing chitin; plants generally photosynthesise and have cellulose cell walls; animals ingest food and lack cell walls. These broad characteristics are useful for introductory comparison, while modern classification is more detailed." },
+        { heading: "Identification keys", body: "A dichotomous key identifies an organism through a sequence of paired, contrasting statements. At each step, choose the statement that best matches an observable feature and follow its direction. Good keys use clear, observable features and avoid assumptions based on habitat or common names. If the specimen does not fit either statement, reconsider the observation rather than forcing a choice." },
+        { heading: "Biodiversity and conservation", body: "Biodiversity exists at genetic, species and ecosystem levels. It supports ecosystem processes, food systems, livelihoods and resilience. Threats include habitat loss and fragmentation, pollution, overexploitation, invasive species and climate change. Conservation can be in situ, protecting organisms in their natural habitats, or ex situ, such as seed banks and carefully managed breeding programmes. Effective decisions use evidence and consider local communities and long-term ecosystem health." }
+      ],
+      vocabulary: [
+        { term: "Classification", meaning: "Organising organisms into groups based on shared characteristics and relationships." },
+        { term: "Taxonomy", meaning: "The science of naming, describing and classifying organisms." },
+        { term: "Binomial nomenclature", meaning: "A two-part scientific naming system using genus and specific epithet." },
+        { term: "Dichotomous key", meaning: "An identification tool that uses successive pairs of contrasting statements." },
+        { term: "Biodiversity", meaning: "Variety of life at genetic, species and ecosystem levels." },
+        { term: "In situ conservation", meaning: "Protecting organisms within their natural habitats." },
+        { term: "Ex situ conservation", meaning: "Conserving organisms outside their natural habitats, such as in seed banks." }
+      ],
+      workedExamples: [
+        { title: "Reading a scientific name", problem: "A species is written as Panthera leo. Identify its genus and explain how the name should be formatted.", steps: ["The first word is the genus: Panthera.", "The second word is the specific epithet: leo.", "When typed, both words are italicised; the genus starts with a capital letter and the epithet with a lowercase letter."], answer: "Genus: Panthera; specific epithet: leo; formatted as *Panthera leo*." },
+        { title: "Choosing a conservation strategy", problem: "A threatened plant survives in a small natural habitat and seeds are also stored in a seed bank. Identify the two conservation approaches.", steps: ["Protection in the natural habitat is in situ conservation.", "Storing seeds outside the habitat is ex situ conservation.", "The approaches can complement each other but do not replace habitat protection."], answer: "Natural habitat protection is in situ; seed storage is ex situ." }
+      ],
+      guidedPractice: [
+        { prompt: "A simple key separates organisms first by whether they have a backbone, then by whether they have feathers. Explain why each step should use an observable, clearly defined feature.", hint: "Think about repeatability and whether different observers can make the same decision.", solution: "Observable, clearly defined features reduce subjective judgement and make identification repeatable. A good key uses contrasting statements that can be checked directly on the specimen." }
+      ],
+      quiz: [
+        { id: "bio-classification-1", question: "Which taxonomic rank is immediately below genus?", options: ["Family", "Species", "Order", "Class"], answer: 1, explanation: "Species is the next rank below genus in the standard hierarchy." },
+        { id: "bio-classification-2", question: "What is the main purpose of a dichotomous key?", options: ["To measure population size", "To identify organisms using paired choices", "To determine an organism's age", "To measure photosynthesis"], answer: 1, explanation: "A dichotomous key guides identification through successive pairs of contrasting statements." },
+        { id: "bio-classification-3", question: "Which is an example of ex situ conservation?", options: ["Protecting a forest reserve", "Restoring a wetland", "Storing seeds in a seed bank", "Protecting a natural breeding site"], answer: 2, explanation: "A seed bank conserves plant genetic material outside its natural habitat." }
+      ]
+    },
   ]),
 };
