@@ -162,6 +162,33 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(4);
   });
 
+
+  it("includes a complete circular-motion and equilibrium lesson", () => {
+    const lesson = physicsLab.lessons.find((item) => item.id === "circular-motion-equilibrium");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S5–S6 (REB 2026)");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
+    expect(lesson?.sections.some((section) => /centripetal acceleration/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /moments and the turning effect/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /conditions for equilibrium/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("includes SHM, superposition, interference and diffraction learning checks", () => {
+    const lesson = physicsLab.lessons.find((item) => item.id === "shm-wave-interference");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S5–S6 (REB 2026)");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
+    expect(lesson?.sections.some((section) => /simple harmonic motion/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /superposition and interference/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /diffraction/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(4);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
