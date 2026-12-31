@@ -210,6 +210,7 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       "Radiocarbon dating uses radioactive isotopes such as carbon-14.",
       "Medical tracers and radiotherapy use isotopes such as technetium-99m and iodine-131.",
       "Molar calculations are used in laboratories to prepare solutions and measure yields.",
+      "Mass spectrometry supports isotope identification, chemical analysis and quality control in research and industry.",
     ],
     misconceptions: [
       {
@@ -221,6 +222,11 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
         claim: "One mole of any substance has the same mass.",
         correction:
           "One mole always contains 6.02 × 10²³ particles, but its mass equals the molar mass, which differs from substance to substance.",
+      },
+      {
+        claim: "The tallest peak in a mass spectrum always represents the heaviest isotope.",
+        correction:
+          "Peak position indicates mass-to-charge ratio; peak intensity represents relative abundance or signal strength. The most abundant isotope often gives the base peak, not necessarily the heaviest isotope.",
       },
     ],
   },
