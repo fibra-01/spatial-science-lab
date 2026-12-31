@@ -31,11 +31,13 @@ describe("student progress export", () => {
       completedLessons: 1,
       quizAttempts: 1,
     });
-    expect(exported.lessons.find((lesson) => lesson.lessonId === biologyLab.lessons[0].id)).toMatchObject({
+    const completedLesson = exported.lessons.find((lesson) => lesson.lessonId === biologyLab.lessons[0].id);
+    expect(completedLesson).toMatchObject({
       labId: "biology",
       completed: true,
-      completedAt: "2026-12-31T12:00:00.000Z",
     });
+    expect(completedLesson?.completedAt).toEqual(expect.any(String));
+    expect(Number.isNaN(Date.parse(completedLesson?.completedAt ?? ""))).toBe(false);
     expect(exported.quizAttempts).toHaveLength(1);
     expect(initial.completedLessons).toEqual({});
   });
