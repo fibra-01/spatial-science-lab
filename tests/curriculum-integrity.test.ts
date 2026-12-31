@@ -1,0 +1,78 @@
+import { describe, expect, it } from "vitest";
+import { curriculum, curriculumById, unitsForLab } from "@/data/curriculum";
+import { aiLab } from "@/data/labs/ai";
+import { biologyLab } from "@/data/labs/biology";
+import { chemistryLab } from "@/data/labs/chemistry";
+import { mathematicsLab } from "@/data/labs/mathematics";
+import { physicsLab } from "@/data/labs/physics";
+import { getSimulationCatalog } from "@/data/labs/simulationCatalog";
+import type { LabData } from "@/data/labs/types";
+
+const labs: LabData[] = [biologyLab, chemistryLab, physicsLab, mathematicsLab, aiLab];
+
+describe("connected five-laboratory curriculum", () => {
+  it("derives one curriculum unit for every real lesson", () => {
+    const lessonCount = labs.reduce((total, lab) => total + lab.lessons.length, 0);
+    expect(curriculum).toHaveLength(lessonCount);
+    expect(curriculumById.size).toBe(lessonCount);
+
+    for (const lab of labs) {
+      expect(unitsForLab(lab.id)).toHaveLength(lab.lessons.length);
+      for (const lesson of lab.lessons) {
+        const unit = curriculumById.get(`${lab.id}:${lesson.id}`);
+        expect(unit).toBeDefined();
+        expect(unit).toMatchObject({
+          labId: lab.id,
+          lessonId: lesson.id,
+          title: lesson.title,
+          href: `/labs/${lab.id}#${lesson.id}`,
+        });
+      }
+    }
+  });
+
+  it("keeps lesson IDs, objectives, explanations and quiz answers valid", () => {
+    for (const lab of labs) {
+      const lessonIds = lab.lessons.map((lesson) => lesson.id);
+      expect(new Set(lessonIds).size, lab.id).toBe(lessonIds.length);
+
+      for (const lesson of lab.lessons) {
+        expect(lesson.objectives.length, `${lab.id}/${lesson.id}`).toBeGreaterThan(0);
+        expect(lesson.sections.length, `${lab.id}/${lesson.id}`).toBeGreaterThan(0);
+        expect(lesson.workedExamples.length, `${lab.id}/${lesson.id}`).toBeGreaterThan(0);
+        expect(lesson.guidedPractice.length, `${lab.id}/${lesson.id}`).toBeGreaterThan(0);
+
+        const questionIds = lesson.quiz.map((question) => question.id);
+        expect(new Set(questionIds).size, `${lab.id}/${lesson.id}`).toBe(questionIds.length);
+        for (const question of lesson.quiz) {
+          expect(question.options.length, question.id).toBeGreaterThanOrEqual(2);
+          expect(question.answer, question.id).toBeGreaterThanOrEqual(0);
+          expect(question.answer, question.id).toBeLessThan(question.options.length);
+          expect(question.explanation.trim(), question.id).not.toBe("");
+        }
+      }
+    }
+  });
+
+  it("links every lesson simulation to a real simulation in the same laboratory", () => {
+    for (const lab of labs) {
+      const simulationIds = new Set(getSimulationCatalog(lab.id).map((item) => item.id));
+      for (const lesson of lab.lessons) {
+        if (lesson.simulationId) {
+          expect(simulationIds.has(lesson.simulationId), `${lab.id}/${lesson.id}: ${lesson.simulationId}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("keeps the five subject IDs distinct", () => {
+    expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
+    expect(labs.map((lab) => lab.id).sort()).toEqual([
+      "ai",
+      "biology",
+      "chemistry",
+      "mathematics",
+      "physics",
+    ]);
+  });
+});
