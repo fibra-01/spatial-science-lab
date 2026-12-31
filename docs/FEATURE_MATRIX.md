@@ -129,3 +129,10 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Added **Galaxies, Cosmology and the Expanding Universe** (S6): galaxy classes and clusters, the Milky Way, Kepler's laws, cosmological redshift, Hubble's law, Big Bang evidence and broad stellar-evolution pathways.
 - Includes worked calculations, guided practice, quiz explanations, applications and misconception corrections. The REB crosswalk marks the broader Solar System/cosmology strand Partial because the full unit-by-unit Solar System scope still needs review.
+
+
+### Physics gap closure — circular motion, equilibrium and waves
+
+- Added **Circular Motion, Moments and Equilibrium** (S5–S6): angular speed, period/frequency, centripetal acceleration and resultant force, moments, centre of gravity, stability and static equilibrium.
+- Added **Simple Harmonic Motion, Superposition and Interference** (S5–S6): SHM equations and phase relationships, mass-spring and small-angle pendulum periods, superposition, constructive/destructive interference, standing waves and diffraction.
+- Both lessons include worked calculations, guided practice, quizzes, real-world applications and misconception corrections. The REB crosswalk remains Partial pending full unit-level mapping and teacher review.
