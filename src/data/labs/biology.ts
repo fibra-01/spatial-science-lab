@@ -1032,6 +1032,7 @@ export const biologyLab: LabData = {
     },
     {
       id: "classification-biodiversity",
+      simulationId: "classification-key",
       title: "Classification, Biodiversity and Identification",
       level: "Foundation",
       stage: "S1–S3 (REB 2026)",
