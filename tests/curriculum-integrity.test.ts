@@ -228,6 +228,21 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
   });
 
+
+  it("includes S5-S6 Core conditional probability and random-variable learning", () => {
+    const lesson = mathematicsLab.lessons.find((item) => item.id === "probability-distributions");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S5–S6 Core (REB 2026)");
+    expect(lesson?.simulationId).toBe("probability");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
+    expect(lesson?.sections.some((section) => /conditional probability/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /expectation and variance/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /binomial distribution/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
