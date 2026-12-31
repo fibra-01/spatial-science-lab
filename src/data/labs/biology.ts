@@ -937,6 +937,7 @@ export const biologyLab: LabData = {
         "Select appropriate biological measurement and microscopy techniques while following safety rules.",
         "Record and analyse data using tables, means, anomalies and simple graphs.",
         "Evaluate reliability, validity and bias, then communicate conclusions supported by evidence.",
+        "Apply a structured practical-investigation rubric covering planning, safe method, data handling, analysis and evaluation.",
       ],
       sections: [
         {
@@ -958,6 +959,10 @@ export const biologyLab: LabData = {
           heading: "Evaluating evidence and communicating findings",
           body: "Reliability describes how consistent repeated measurements are; validity describes whether the experiment actually measures what it claims to measure. Accuracy is closeness to the true value, while precision is how closely repeated values agree. Scientists evaluate sample size, bias, control of variables and uncertainty before trusting a conclusion. A scientific report includes the aim, hypothesis, method, results, analysis, conclusion and evaluation. Responsible research also considers ethics, safety, consent and who benefits from the knowledge produced.",
         },
+        {
+          heading: "Practical investigation skills and assessment rubric",
+          body: "A strong practical investigation can be assessed against six linked criteria: (1) question and hypothesis are clear and testable; (2) variables, controls, sample choice and repeats are justified; (3) the method and equipment are appropriate and safety risks are considered with teacher guidance; (4) observations and measurements are recorded in labelled tables with units and suitable precision; (5) calculations, graphs and patterns are analysed using evidence and uncertainty; and (6) conclusions answer the question while evaluation identifies limitations and realistic improvements. A report should allow another learner to understand what was done and how the evidence supports the conclusion. The rubric assesses the quality of scientific reasoning, not whether the result matches a predicted outcome.",
+        },
       ],
       vocabulary: [
         { term: "Hypothesis", meaning: "A testable proposed explanation that leads to a prediction." },
@@ -967,6 +972,8 @@ export const biologyLab: LabData = {
         { term: "Reliability", meaning: "How consistent a measurement is when the procedure is repeated." },
         { term: "Validity", meaning: "Whether an experiment or measurement truly tests what it is intended to test." },
         { term: "Magnification", meaning: "How many times larger an image appears compared with the actual object." },
+        { term: "Anomaly", meaning: "A result that differs noticeably from the pattern of other measurements and needs investigation." },
+        { term: "Systematic error", meaning: "A consistent bias that shifts measurements in the same direction." },
       ],
       workedExamples: [
         {
@@ -1018,6 +1025,13 @@ export const biologyLab: LabData = {
           answer: 0,
           explanation:
             "The independent variable is the factor the investigator deliberately changes—here, light intensity. Oxygen production is the dependent variable and temperature is a controlled variable.",
+        },
+        {
+          id: "bio-research-3",
+          question: "Which feature makes a practical report most useful to another learner?",
+          options: ["A conclusion without recorded data", "A method, labelled results, analysis and evaluation that can be followed", "Changing results to match a prediction", "Removing all unexpected measurements"],
+          answer: 1,
+          explanation: "A clear method and traceable data, analysis and evaluation allow others to understand and assess the investigation."
         },
         {
           id: "bio-research-2",
