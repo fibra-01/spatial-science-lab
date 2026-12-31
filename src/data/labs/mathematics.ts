@@ -1222,8 +1222,8 @@ export const mathematicsLab: LabData = {
       quiz: [
         { id: "math-sets-1", question: "What does A ∩ B represent?", options: ["Elements in A or B", "Elements common to A and B", "Elements outside A", "All elements in the universal set"], answer: 1, explanation: "The intersection contains elements that belong to both sets." },
         { id: "math-sets-2", question: "When should a combination be used?", options: ["When order matters", "When selecting without regard to order", "Only when repetition is allowed", "Only for two objects"], answer: 1, explanation: "A combination counts selections where changing the order does not create a new outcome." },
-        { id: "math-sets-3", question: "If two successive choices have 3 and 5 options, how many outcomes are possible when every pairing is allowed?", options: ["8", "15", "2", "35"], answer: 1, explanation: "The multiplication principle gives 3 × 5 = 15 outcomes." }
-        ,{ id: "math-sets-4", question: "When is an implication p → q false?", options: ["When p and q are both true", "When p is false and q is true", "When p is true and q is false", "When both are false"], answer: 2, explanation: "A conditional p → q is false only when its antecedent p is true and its consequent q is false." }
+        { id: "math-sets-3", question: "If two successive choices have 3 and 5 options, how many outcomes are possible when every pairing is allowed?", options: ["8", "15", "2", "35"], answer: 1, explanation: "The multiplication principle gives 3 × 5 = 15 outcomes." },
+        { id: "math-sets-4", question: "When is an implication p → q false?", options: ["When p and q are both true", "When p is false and q is true", "When p is true and q is false", "When both are false"], answer: 2, explanation: "A conditional p → q is false only when its antecedent p is true and its consequent q is false." }
       ]
     },
     {
