@@ -28,6 +28,9 @@ export const physicsLab: LabData = {
         "Distinguish scalars from vectors with examples.",
         "Resolve a vector into perpendicular components using trigonometry.",
         "Add perpendicular vectors to find a resultant magnitude and direction.",
+        "Estimate instrument resolution and distinguish random from systematic errors.",
+        "Combine absolute or percentage uncertainties appropriately in calculated quantities.",
+        "Use graph gradients and intercepts to interpret experimental relationships with units.",
       ],
       sections: [
         {
@@ -49,6 +52,19 @@ export const physicsLab: LabData = {
           body: "When reading instruments, estimate uncertainty from the smallest scale division; for example a ruler marked in millimetres may have ±0.05 cm uncertainty. In calculations, keep appropriate significant figures and quote uncertainties sensibly. Percentage uncertainty = (uncertainty ÷ reading) × 100%.",
           formula: "% uncertainty = (absolute uncertainty ÷ measured value) × 100%",
         },
+        {
+          heading: "Instrument resolution and sources of error",
+          body: "The resolution of an instrument is the smallest change it can display or reliably distinguish. For an analogue scale, a reading uncertainty is often estimated as half the smallest division; for a digital display, a common starting estimate is one unit in the last displayed digit, unless the instrument specification states otherwise. Random errors cause readings to vary and can be reduced by repeats; systematic errors shift results consistently and are not removed by averaging. Record the instrument, units and uncertainty with the measurement.",
+        },
+        {
+          heading: "Combining uncertainties",
+          body: "For a sum or difference, add the absolute uncertainties as a conservative estimate. For a product or quotient, add the percentage uncertainties. Convert a percentage uncertainty back to an absolute uncertainty using the calculated result. These rules provide an estimate of the uncertainty range and should be applied consistently with the measurement model and significant figures.",
+          formula: "For addition/subtraction: ΔQ ≈ ΔA + ΔB; for multiplication/division: %ΔQ ≈ %ΔA + %ΔB",
+        },
+        {
+          heading: "Graph-based experimental analysis",
+          body: "Plot the dependent variable against the independent variable, with labelled axes, units and an appropriate scale. Use a line or curve of best fit rather than joining every point mechanically. The gradient is the change in vertical quantity divided by the change in horizontal quantity, so its units follow from the axes. The intercept may have a physical meaning, such as an initial value or offset. Compare the pattern with the model and consider scatter and uncertainty before drawing a conclusion.",
+        },
       ],
       vocabulary: [
         { term: "Scalar", meaning: "A quantity with magnitude only." },
@@ -57,6 +73,9 @@ export const physicsLab: LabData = {
         { term: "Component", meaning: "The part of a vector along a chosen axis." },
         { term: "SI unit", meaning: "A standard internationally agreed unit of measurement." },
         { term: "Uncertainty", meaning: "The range within which a measured value is likely to lie." },
+        { term: "Resolution", meaning: "The smallest change in a quantity that an instrument can distinguish or display." },
+        { term: "Random error", meaning: "Unpredictable variation between repeated measurements." },
+        { term: "Systematic error", meaning: "A consistent bias that shifts measurements in the same direction." },
       ],
       workedExamples: [
         {
@@ -69,6 +88,18 @@ export const physicsLab: LabData = {
             "Vertical component F_y = F sin θ = 50 × sin 30° = 50 × 0.5 = 25 N.",
           ],
           answer: "Horizontal ≈ 43.3 N; vertical = 25 N.",
+        },
+        {
+          title: "Combining measurement uncertainties",
+          problem: "A rectangle has measured length 10.0 ± 0.1 cm and width 5.0 ± 0.1 cm. Estimate its area and percentage uncertainty.",
+          steps: [
+            "Area A = length × width = 10.0 × 5.0 = 50.0 cm².",
+            "Percentage uncertainty in length = (0.1/10.0) × 100% = 1%.",
+            "Percentage uncertainty in width = (0.1/5.0) × 100% = 2%.",
+            "For a product, add percentage uncertainties: 1% + 2% = 3%.",
+            "Absolute uncertainty in area = 3% of 50.0 = 1.5 cm²."
+          ],
+          answer: "Area ≈ 50.0 ± 1.5 cm² (about 3% uncertainty)."
         },
         {
           title: "Adding perpendicular vectors",
@@ -84,6 +115,11 @@ export const physicsLab: LabData = {
       ],
       guidedPractice: [
         {
+          prompt: "A time measurement is 2.50 ± 0.01 s. Calculate its percentage uncertainty.",
+          hint: "Percentage uncertainty = (absolute uncertainty ÷ measured value) × 100%.",
+          solution: "(0.01 ÷ 2.50) × 100% = 0.4%."
+        },
+        {
           prompt:
             "A force of 80 N acts at 60° to the horizontal. Calculate its vertical component.",
           hint: "Vertical component uses sin θ.",
@@ -98,6 +134,13 @@ export const physicsLab: LabData = {
           answer: 2,
           explanation:
             "Displacement has both magnitude (how far) and direction, so it is a vector. The others are scalars.",
+        },
+        {
+          id: "phys-meas-3",
+          question: "When estimating uncertainty for a product of two measured quantities, which approach is commonly used?",
+          options: ["Add the absolute uncertainties only", "Add the percentage uncertainties", "Subtract the percentage uncertainties", "Ignore the uncertainty of the smaller value"],
+          answer: 1,
+          explanation: "For a product or quotient, percentage uncertainties are added as a conservative estimate."
         },
         {
           id: "phys-meas-2",
