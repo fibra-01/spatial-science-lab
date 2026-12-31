@@ -65,6 +65,18 @@ describe("connected five-laboratory curriculum", () => {
     }
   });
 
+  it("includes an REB S5 solutions and titration lesson with complete learning checks", () => {
+    const lesson = chemistryLab.lessons.find((item) => item.id === "solutions-titration");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S5 (REB 2026)");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(5);
+    expect(lesson?.sections.some((section) => /equivalence point/i.test(section.body))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+    expect(lesson?.sections.some((section) => /not a home experiment|not instructions to obtain or handle chemicals independently/i.test(section.body))).toBe(true);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
