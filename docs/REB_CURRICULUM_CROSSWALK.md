@@ -117,3 +117,12 @@ AI Science is a deliberate enrichment laboratory. Its foundations, data science,
 ## Current honesty statement
 
 Spatial Science Lab currently offers a broad secondary-level STEM learning collection with some strong topic matches to the REB 2026 curriculum. It is **not yet a complete or formally validated REB S1–S6 curriculum implementation**. The crosswalk above is an implementation backlog and must be updated as unit-level evidence is verified.
+
+
+### Rwanda biodiversity case-study references
+
+- Rwanda Environment Management Authority (REMA), [Biodiversity](https://www.rema.gov.rw/biodiversity): ecosystem, species and genetic diversity and Rwanda's major habitat types.
+- Rwanda Development Board (RDB), [Nyungwe National Park inscribed on the UNESCO World Heritage List](https://rdb.rw/nyungwe-national-park-inscribed-on-unesco-world-heritage-list/): Nyungwe's montane forest, plant, bird and primate diversity.
+- African Parks, [Akagera biodiversity conservation](https://www.africanparks.org/the-parks/akagera/biodiversity-conservation): Akagera's savannah, wetland and lake habitats and conservation work.
+- RDB, [Volcanoes National Park and mountain gorilla tracking](https://www.visitrwandabookings.rdb.rw/rdbportal/web/rdb/mountain-gorilla-tracking): mountain gorilla habitat on the bamboo-covered slopes of the Virunga Mountains.
+- REMA, [Wetlands](https://www.rema.gov.rw/our-work-1/projects/ldcf-iii-7-1) and Ramsar, [Rugezi–Burera–Ruhondo site](https://rsis.ramsar.org/ris/1589): wetland ecosystem services, water storage and biodiversity.
