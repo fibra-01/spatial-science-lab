@@ -189,3 +189,10 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Extended **Atomic Structure and the Mole** with mass-to-charge ratio, mass-spectrum axes and peak interpretation, isotope abundance and weighted relative atomic mass.
 - Added a mass-spectrum misconception correction and a regression test. The crosswalk remains Partial pending exact REB S4 outcome and assessment mapping.
+
+
+### Chemistry gap closure — society, waste and inorganic carbon
+
+- Added **Chemistry in Society, Materials and Waste Management** (S1–S3): everyday chemistry, waste streams, waste hierarchy, hazardous-waste separation, life-cycle trade-offs and community circular-material choices.
+- Added **Carbon, Oxides, Carbonates and Inorganic Carbon Chemistry** (S3–S4): carbon allotropes, complete/incomplete combustion, carbon monoxide hazards, carbon dioxide reactions, carbonate/hydrogencarbonate chemistry, limestone and the carbon cycle.
+- Both lessons include worked examples, guided practice, explained quizzes, real-world applications and misconception corrections. The crosswalk remains Partial pending local case studies and unit-level REB review.
