@@ -329,3 +329,74 @@ export function calculateBufferPH(
     conjugateBaseMolesAfter,
   };
 }
+
+
+export type SaltHydrolysisType =
+  | "strong-acid-strong-base"
+  | "weak-acid-strong-base"
+  | "strong-acid-weak-base";
+
+export type SaltHydrolysisResult = {
+  pH: number;
+  classification: "acidic" | "neutral" | "alkaline";
+  hydrolysisIonConcentration: number;
+};
+
+/**
+ * Estimate salt-solution pH at 25 °C for common strong/weak acid-base pairs.
+ * For weak-acid anions and weak-base cations, uses the simple quadratic
+ * equilibrium approximation and neglects activity effects and water
+ * autoionisation. Returns null for invalid inputs.
+ */
+export function calculateSaltHydrolysisPH(
+  type: SaltHydrolysisType,
+  concentration: number,
+  pKaOrPKb = 4.76,
+): SaltHydrolysisResult | null {
+  const kw = 1e-14;
+  if (
+    !Number.isFinite(concentration) ||
+    concentration <= 0 ||
+    !Number.isFinite(pKaOrPKb) ||
+    pKaOrPKb < 0 ||
+    pKaOrPKb > 14
+  ) {
+    return null;
+  }
+
+  if (type === "strong-acid-strong-base") {
+    return {
+      pH: 7,
+      classification: "neutral",
+      hydrolysisIonConcentration: 0,
+    };
+  }
+
+  if (type === "weak-acid-strong-base") {
+    const ka = 10 ** -pKaOrPKb;
+    const kb = kw / ka;
+    const hydroxide = (-kb + Math.sqrt(kb * kb + 4 * kb * concentration)) / 2;
+    if (!Number.isFinite(hydroxide) || hydroxide <= 0) return null;
+    const pH = 14 + Math.log10(hydroxide);
+    return {
+      pH,
+      classification: pH > 7 ? "alkaline" : "neutral",
+      hydrolysisIonConcentration: hydroxide,
+    };
+  }
+
+  if (type === "strong-acid-weak-base") {
+    const kb = 10 ** -pKaOrPKb;
+    const ka = kw / kb;
+    const hydronium = (-ka + Math.sqrt(ka * ka + 4 * ka * concentration)) / 2;
+    if (!Number.isFinite(hydronium) || hydronium <= 0) return null;
+    const pH = -Math.log10(hydronium);
+    return {
+      pH,
+      classification: pH < 7 ? "acidic" : "neutral",
+      hydrolysisIonConcentration: hydronium,
+    };
+  }
+
+  return null;
+}
