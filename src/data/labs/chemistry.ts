@@ -1173,5 +1173,209 @@ export const chemistryLab: LabData = {
         },
       ],
     },
+
+    {
+      id: "transition-metals",
+      title: "Transition Metals, Complex Ions and Catalysis",
+      level: "Advanced",
+      stage: "S5–S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Explain characteristic transition-metal behaviour through partially filled d subshells, variable oxidation states, coloured ions, complex formation and catalytic activity.",
+      objectives: [
+        "Locate the d-block and distinguish transition elements from the wider set of d-block elements.",
+        "Explain variable oxidation states using the similar energies of the 3d and 4s electrons in transition-metal ions.",
+        "Relate colour in many transition-metal compounds to electronic transitions in partially filled d subshells.",
+        "Describe ligands, coordinate bonds and complex ions using appropriate formulae and charges.",
+        "Explain how transition metals and their compounds can act as catalysts.",
+        "Compare characteristic properties with those of typical s-block metals without treating every trend as universal."
+      ],
+      sections: [
+        {
+          heading: "Where transition metals are found",
+          body: "Transition elements are found in the central d-block of the periodic table. In the usual school-level definition, a transition element forms at least one stable ion with an incomplete d subshell; this is why zinc, whose common Zn²⁺ ion has a full 3d¹⁰ subshell, is often excluded from the strict definition even though it is in the d-block. Transition metals commonly have high densities, high melting points, good electrical conductivity and form alloys, although there are exceptions."
+        },
+        {
+          heading: "Variable oxidation states",
+          body: "The 3d and 4s electrons are close in energy, so transition elements can lose different numbers of electrons in reactions. Iron commonly forms Fe²⁺ and Fe³⁺; copper commonly forms Cu⁺ and Cu²⁺. Oxidation state is a formal accounting charge, not always the actual charge concentrated on one atom in a covalent complex. Balance total charge when writing formulae and equations.",
+          formula: "Fe²⁺ / Fe³⁺; Cu⁺ / Cu²⁺"
+        },
+        {
+          heading: "Colour and electronic transitions",
+          body: "Many transition-metal ions form coloured solutions because visible light can promote electrons between split d-energy levels. The energy difference depends on the metal ion, oxidation state, ligand and geometry, so colour is not a unique identification test. Ions with d⁰ or d¹⁰ configurations often lack these d–d transitions and are commonly colourless, though other processes can produce colour in some compounds."
+        },
+        {
+          heading: "Ligands and complex ions",
+          body: "A ligand is an ion or molecule that donates a lone pair of electrons to a central metal ion, forming a coordinate (dative covalent) bond. A complex ion contains a central metal ion surrounded by ligands. Examples include [Cu(H₂O)₆]²⁺ and [Fe(CN)₆]⁴⁻. Coordination number counts the donor atoms bonded to the central metal; it is not necessarily the number of ligand molecules when a ligand has more than one donor atom.",
+          formula: "[Cu(H₂O)₆]²⁺; [Fe(CN)₆]⁴⁻"
+        },
+        {
+          heading: "Catalysis and applications",
+          body: "Some transition metals and their compounds catalyse reactions by providing an alternative pathway, often involving temporary adsorption or intermediate complexes. Iron is used as a catalyst in the Haber process, while nickel can catalyse hydrogenation and vanadium(V) oxide is used in the Contact process. A catalyst changes reaction rate by lowering the activation-energy barrier; it is regenerated overall and does not change the equilibrium position."
+        }
+      ],
+      vocabulary: [
+        { term: "Transition element", meaning: "An element that forms at least one stable ion with an incomplete d subshell, under the common school-level definition." },
+        { term: "Oxidation state", meaning: "The formal charge assigned to an atom when bonding electrons are allocated by agreed rules." },
+        { term: "Ligand", meaning: "An ion or molecule that donates a lone pair to a central metal ion." },
+        { term: "Complex ion", meaning: "A charged species containing a central metal ion bonded to surrounding ligands." },
+        { term: "Coordination number", meaning: "The number of ligand donor atoms directly bonded to the central metal." },
+        { term: "Catalyst", meaning: "A substance that increases reaction rate by providing an alternative pathway and is regenerated overall." }
+      ],
+      workedExamples: [
+        {
+          title: "Oxidation state in a complex ion",
+          problem: "Determine the oxidation state of iron in [Fe(CN)₆]⁴⁻, given that each cyanide ligand has charge −1.",
+          steps: [
+            "Let the oxidation state of iron be x.",
+            "Six cyanide ligands contribute a total charge of 6 × (−1) = −6.",
+            "The total complex charge is −4, so x − 6 = −4.",
+            "Therefore x = +2."
+          ],
+          answer: "Iron has oxidation state +2."
+        },
+        {
+          title: "Explaining catalytic action",
+          problem: "Explain why a transition-metal catalyst can increase reaction rate without changing the equilibrium position.",
+          steps: [
+            "A catalyst provides an alternative reaction pathway with a lower activation-energy barrier.",
+            "It increases the rates of both forward and reverse reactions.",
+            "The equilibrium constant at a fixed temperature is unchanged, so the equilibrium position is not shifted."
+          ],
+          answer: "The catalyst helps equilibrium be reached faster but does not change the equilibrium composition."
+        }
+      ],
+      guidedPractice: [
+        {
+          prompt: "Find the oxidation state of copper in [Cu(NH₃)₄]²⁺. Ammonia is a neutral ligand.",
+          hint: "The total charge is +2 and the four ammonia ligands each contribute zero formal charge.",
+          solution: "Let copper's oxidation state be x. Since ammonia is neutral, x + 4(0) = +2, so copper is +2."
+        }
+      ],
+      quiz: [
+        {
+          id: "chem-transition-1",
+          question: "Why can many transition elements form ions with different oxidation states?",
+          options: ["They have no valence electrons", "The 3d and 4s electrons are close in energy", "They always gain six electrons", "Their nuclei change proton number"],
+          answer: 1,
+          explanation: "The 3d and 4s electrons are close in energy, allowing different numbers to participate in ion formation and bonding."
+        },
+        {
+          id: "chem-transition-2",
+          question: "What is a ligand?",
+          options: ["A substance that always removes oxygen", "An electron-pair donor bonded to a central metal ion", "A type of isotope", "A spectator ion in every reaction"],
+          answer: 1,
+          explanation: "A ligand donates a lone pair to a central metal ion to form a coordinate bond."
+        },
+        {
+          id: "chem-transition-3",
+          question: "What does a catalyst change?",
+          options: ["The equilibrium constant at fixed temperature", "The overall enthalpy change", "The reaction pathway and activation energy", "The formula of the products"],
+          answer: 2,
+          explanation: "A catalyst provides an alternative pathway with a lower activation-energy barrier; it does not change the equilibrium constant."
+        }
+      ]
+    },
+    {
+      id: "radioactivity",
+      title: "Radioactivity, Nuclear Equations and Half-Life",
+      level: "Advanced",
+      stage: "S4–S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Understand nuclear stability, alpha, beta and gamma radiation, balance nuclear equations and calculate half-life while evaluating safe applications and limitations.",
+      objectives: [
+        "Distinguish nuclear changes from ordinary chemical reactions.",
+        "Describe alpha, beta-minus and gamma emissions using changes in nucleon and proton numbers.",
+        "Balance nuclear equations by conserving nucleon number and proton number.",
+        "Calculate remaining activity or undecayed nuclei using half-life relationships.",
+        "Interpret radioactive decay as a random process for individual nuclei but predictable for large populations.",
+        "Discuss beneficial applications, ionising-radiation risks and the principles of safe, professionally controlled use."
+      ],
+      sections: [
+        {
+          heading: "The nucleus and radioactive decay",
+          body: "The nucleus contains protons and neutrons, collectively called nucleons. Some nuclei are unstable and may spontaneously emit radiation as they move towards a more stable arrangement. This is a nuclear change: the identity of the element can change, unlike an ordinary chemical reaction where nuclei remain unchanged. Decay of an individual nucleus is random, but the behaviour of a large sample is statistically predictable."
+        },
+        {
+          heading: "Alpha, beta-minus and gamma emissions",
+          body: "An alpha particle is a helium-4 nucleus, so alpha emission reduces the parent nucleon's number by 4 and proton number by 2. In beta-minus decay, a neutron changes into a proton and an electron is emitted; the nucleon number is unchanged and proton number increases by 1. Gamma radiation is high-energy electromagnetic radiation emitted by an excited nucleus; it changes neither nucleon number nor proton number. These descriptions are conceptual and do not provide instructions for obtaining or handling radioactive sources.",
+          formula: "α: A → A − 4, Z → Z − 2; β⁻: A unchanged, Z → Z + 1; γ: A and Z unchanged"
+        },
+        {
+          heading: "Balancing nuclear equations",
+          body: "A nuclear equation must conserve total nucleon number and total proton number on both sides. Write each nuclide with its mass number above and atomic number below the element symbol. For alpha emission, subtract 4 from the mass number and 2 from the atomic number; for beta-minus emission, keep the mass number and increase the atomic number by 1. Identify the resulting element from its atomic number."
+        },
+        {
+          heading: "Half-life and activity",
+          body: "Half-life is the time taken for the number of undecayed nuclei, or the activity of a sample, to fall to half its initial value. It is a property of a particular radioactive nuclide and is not changed by ordinary temperature, pressure or chemical conditions. After each half-life, the expected remaining amount is halved. Real measurements fluctuate because decay is random, especially when few nuclei remain.",
+          formula: "N = N₀(1/2)ⁿ, where n = t / T₁/₂"
+        },
+        {
+          heading: "Applications, risks and responsible use",
+          body: "Radioisotopes have carefully controlled uses in medical diagnosis and treatment, industrial thickness monitoring, scientific research and dating materials. Ionising radiation can damage living tissue and DNA; risk depends on radiation type, exposure, activity, time, distance and shielding. Radiation work is governed by trained professionals, regulation, monitoring and engineered controls. Students should study these principles through approved teaching materials and simulations, never by seeking or handling radioactive sources."
+        }
+      ],
+      vocabulary: [
+        { term: "Nuclide", meaning: "A species of atom defined by its proton number and nucleon number." },
+        { term: "Radioactive decay", meaning: "The spontaneous transformation of an unstable nucleus with emission of radiation." },
+        { term: "Alpha particle", meaning: "A helium-4 nucleus containing two protons and two neutrons." },
+        { term: "Beta-minus particle", meaning: "An electron emitted when a neutron in a nucleus changes into a proton." },
+        { term: "Gamma radiation", meaning: "High-energy electromagnetic radiation emitted by an excited nucleus." },
+        { term: "Half-life", meaning: "The time required for the number of undecayed nuclei or activity to fall to half its value." },
+        { term: "Activity", meaning: "The number of nuclear decays per second, measured in becquerels (Bq)." }
+      ],
+      workedExamples: [
+        {
+          title: "Alpha decay equation",
+          problem: "A polonium-210 nucleus emits an alpha particle. Identify the daughter nuclide.",
+          steps: [
+            "An alpha particle has nucleon number 4 and proton number 2.",
+            "The daughter nucleon number is 210 − 4 = 206.",
+            "Polonium has proton number 84, so the daughter proton number is 84 − 2 = 82.",
+            "Element 82 is lead."
+          ],
+          answer: "²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ⁴₂He."
+        },
+        {
+          title: "Half-life calculation",
+          problem: "A sample has an initial activity of 800 Bq. What activity is expected after three half-lives?",
+          steps: [
+            "After one half-life: 800 ÷ 2 = 400 Bq.",
+            "After two half-lives: 400 ÷ 2 = 200 Bq.",
+            "After three half-lives: 200 ÷ 2 = 100 Bq."
+          ],
+          answer: "100 Bq remains after three half-lives."
+        }
+      ],
+      guidedPractice: [
+        {
+          prompt: "A nuclide has a half-life of 6 hours. What fraction of its original undecayed nuclei is expected after 18 hours?",
+          hint: "First calculate how many half-life intervals fit into 18 hours.",
+          solution: "18 ÷ 6 = 3 half-lives. The remaining fraction is (1/2)³ = 1/8."
+        }
+      ],
+      quiz: [
+        {
+          id: "chem-radio-1",
+          question: "What happens to the proton number during beta-minus decay?",
+          options: ["It decreases by 2", "It increases by 1", "It stays unchanged", "It increases by 4"],
+          answer: 1,
+          explanation: "A neutron changes into a proton and an electron is emitted, so proton number increases by one while nucleon number stays the same."
+        },
+        {
+          id: "chem-radio-2",
+          question: "A radioactive sample has a half-life of 5 days. What fraction remains after 10 days?",
+          options: ["One half", "One quarter", "One eighth", "All of it"],
+          answer: 1,
+          explanation: "Ten days is two half-lives, so the remaining fraction is (1/2)² = 1/4."
+        },
+        {
+          id: "chem-radio-3",
+          question: "Which statement about an individual radioactive nucleus is correct?",
+          options: ["Its exact decay time can be predicted", "It decays at a fixed daily schedule", "Its decay is random, while large samples show predictable statistics", "Chemical reactions determine its decay time"],
+          answer: 2,
+          explanation: "The decay of one nucleus is random; the statistical behaviour of a large population is described by the decay law."
+        }
+      ]
+    },
   ]),
 };
