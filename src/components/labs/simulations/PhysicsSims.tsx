@@ -290,20 +290,34 @@ function WaveLab() {
   const [wavelength, setWavelength] = useState(2);
   const [amplitude, setAmplitude] = useState(1);
   const [phase, setPhase] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
 
   useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) setIsPlaying(false);
+    const handleMotionPreference = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsPlaying(false);
+    };
+    motionPreference.addEventListener("change", handleMotionPreference);
+    return () => motionPreference.removeEventListener("change", handleMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (!isPlaying) return;
     const interval = window.setInterval(() => {
-      setPhase((value) => (value + 0.22 * frequency) % 360);
+      // Advance by the fraction of a cycle elapsed in 50 ms.
+      setPhase((value) => (value + 18 * frequency) % 360);
     }, 50);
     return () => window.clearInterval(interval);
-  }, [frequency]);
+  }, [frequency, isPlaying]);
 
   const speed = frequency * wavelength;
   const period = 1 / frequency;
 
   const points = useMemo(() => {
     const list: string[] = [];
-    const pixelsPerWave = 76;
+    // Longer wavelengths produce fewer visible cycles across the graph.
+    const pixelsPerWave = 76 * wavelength;
     const k = (Math.PI * 2) / pixelsPerWave;
     const ampPx = amplitude * 34;
     for (let x = 20; x <= 340; x += 2) {
@@ -311,7 +325,7 @@ function WaveLab() {
       list.push(`${x === 20 ? "M" : "L"}${x},${y.toFixed(1)}`);
     }
     return list.join(" ");
-  }, [amplitude, phase]);
+  }, [amplitude, phase, wavelength]);
 
   return (
     <SimCard
@@ -325,6 +339,17 @@ function WaveLab() {
           <Control label="Wavelength" value={wavelength} display={`${wavelength.toFixed(1)} m`} min={0.5} max={4} step={0.1} onChange={setWavelength} accent={accent} />
           <Control label="Amplitude" value={amplitude} display={`${amplitude.toFixed(1)}`} min={0.2} max={1.5} step={0.1} onChange={setAmplitude} accent={accent} />
           <FormulaBox>v = f λ = {frequency.toFixed(1)} × {wavelength.toFixed(1)} = {speed.toFixed(2)} m/s</FormulaBox>
+          <button
+            type="button"
+            onClick={() => setIsPlaying((playing) => !playing)}
+            aria-pressed={isPlaying}
+            className="rounded-xl border border-[#e3ded3] bg-white px-4 py-2.5 text-xs font-semibold text-[#55564f] transition hover:bg-[#f7f4ed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b6f8f]"
+          >
+            {isPlaying ? "Pause wave motion" : "Play wave motion"}
+          </button>
+          <p className="text-xs leading-5 text-[#77766e]">
+            Pause the animation to inspect the shape. Your device&apos;s reduced-motion setting starts the wave paused.
+          </p>
         </div>
 
         <div className="rounded-2xl border border-[#29364a] bg-[#111d30] p-4">
