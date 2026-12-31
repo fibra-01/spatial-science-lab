@@ -1054,6 +1054,32 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       }
     ]
   },
+
+  "circular-motion-equilibrium": {
+    realWorldApplications: [
+      "Satellite and planetary orbits are analysed using circular-motion and gravitational models, with real orbits often being elliptical.",
+      "Turning effects and equilibrium are used when analysing bridges, cranes, seesaws and other structures.",
+      "Vehicle cornering illustrates how friction can provide the inward resultant force required for a turn."
+    ],
+    misconceptions: [
+      { claim: "Centripetal force is an extra force that must be added to a free-body diagram.", correction: "Centripetal force is the name for the net inward resultant; it is provided by existing interactions such as tension, friction or gravity." },
+      { claim: "An object moving at constant speed in a circle has zero acceleration.", correction: "Its velocity direction changes continuously, so it has centripetal acceleration even when its speed is constant." },
+      { claim: "Any force acting on a beam produces a moment equal to force times the beam length.", correction: "Moment uses the perpendicular distance from the pivot to the force's line of action." }
+    ]
+  },
+  "shm-wave-interference": {
+    realWorldApplications: [
+      "Musical instruments use resonances and standing waves to produce characteristic frequencies.",
+      "Interference is used in optical measurement, noise-control systems and wave-based sensing.",
+      "Diffraction limits the resolution of optical instruments and is used to understand wave behaviour."
+    ],
+    misconceptions: [
+      { claim: "An oscillator in SHM has its greatest speed at the turning points.", correction: "Speed is zero at the turning points and greatest at equilibrium; acceleration magnitude is greatest at the turning points." },
+      { claim: "Destructive interference destroys wave energy.", correction: "Interference redistributes energy in space; reduced amplitude at one location is balanced by the overall wave pattern." },
+      { claim: "Diffraction occurs only for water waves.", correction: "All types of waves can diffract, including sound, light and water waves; the effect depends on wavelength relative to the opening or obstacle." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {
