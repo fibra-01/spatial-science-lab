@@ -176,3 +176,10 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Added **Electrical Safety, Wiring Concepts and Basic Electronics** (S3–S4): parallel household circuits, conceptual live/neutral/protective-earth roles, fuses, circuit breakers, residual-current devices, power/energy calculations and basic components.
 - The lesson is deliberately conceptual and explicitly prohibits unsupervised mains wiring or repair. It links to the existing circuit simulation and includes tests, worked examples, guided practice and explained quizzes.
+
+
+### Physics gap closure — optics and sound extensions
+
+- Extended **Optics and Light** with concave/convex spherical mirrors and their image properties, vocabulary and a misconception-tested quiz item.
+- Extended **Waves and Sound** with resonance, damping, sound intensity and inverse-square distance behaviour, plus applications and explained quiz checks.
+- The REB crosswalk remains Partial pending exact grade-by-grade unit and assessment mapping.
