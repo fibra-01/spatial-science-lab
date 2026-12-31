@@ -1138,5 +1138,53 @@ export const physicsLab: LabData = {
         { id: "phys-shm-4", question: "What is the path difference for ideal destructive interference?", options: ["An integer multiple of wavelength", "A half-integer multiple of wavelength", "Always zero", "One quarter of a wavelength only"], answer: 1, explanation: "For coherent waves, destructive interference occurs at path differences of (n + 1/2)λ." }
       ]
     },
+    {
+      id: "wiring-electronics",
+      title: "Electrical Safety, Wiring Concepts and Basic Electronics",
+      level: "Intermediate",
+      stage: "S3–S4 (REB 2026)",
+      duration: "40 min",
+      simulationId: "circuit",
+      summary: "Understand household circuit principles, protective devices and common electronic components through safe conceptual models rather than practical mains-wiring instructions.",
+      objectives: [
+        "Explain why household appliances are connected in parallel.",
+        "Distinguish the conceptual roles of live, neutral and protective earth conductors.",
+        "Explain how fuses, circuit breakers and residual-current devices reduce electrical hazards.",
+        "Relate current, potential difference, resistance and electrical power in appliance ratings.",
+        "Identify the basic functions of resistors, capacitors, diodes, LEDs and transistors.",
+        "Apply safe decision-making by recognising when electrical work requires a qualified professional."
+      ],
+      sections: [
+        { heading: "Household circuits and parallel connections", body: "Household appliances are generally connected in parallel so that each receives the supply potential difference and can operate independently. Switching one appliance off does not normally interrupt the others. A series connection would divide the supply voltage between loads and one open component could interrupt the entire path. Circuit diagrams use standard symbols to communicate connections; a diagram is a model, not permission to work on real wiring." },
+        { heading: "Live, neutral and protective earth concepts", body: "In a conventional AC supply, the live conductor provides the alternating potential difference, the neutral provides the normal return path, and the protective earth connects exposed conductive parts to an earth reference as part of a fault-protection system. Exact wiring colours and supply arrangements vary by country and standard. These are conceptual roles only: never open, modify or attempt to wire a mains circuit. Real electrical installation and repair must be performed by qualified professionals under applicable standards." },
+        { heading: "Protective devices", body: "A fuse contains a calibrated element that melts when excessive current flows, breaking the circuit. A circuit breaker opens a circuit when it detects an overcurrent and may be reset after the fault is safely addressed. A residual-current device compares current in the live and neutral conductors and disconnects rapidly when an imbalance suggests current may be flowing through an unintended path. These devices reduce risk but do not make unsafe contact or damaged equipment safe." },
+        { heading: "Power ratings and energy use", body: "An appliance power rating describes the rate at which it transfers electrical energy under specified operating conditions. For a resistive load, P = VI and, using Ohm's law, P = I²R = V²/R. Electrical energy used over time is E = Pt. Ratings help compare energy use and understand why circuits and protective systems must be designed for expected loads.", formula: "P = VI = I²R = V²/R;  E = Pt" },
+        { heading: "Basic electronic components", body: "A resistor limits current and can divide potential difference. A capacitor stores energy in an electric field and can smooth or time changing signals. A diode allows current mainly in one direction; a light-emitting diode produces light when forward biased within its rated conditions. A transistor can act as an electronic switch or amplifier. Circuit symbols and datasheets describe component behaviour and limits." },
+        { heading: "Safety and responsible practice", body: "Electricity can cause serious injury, fire and equipment damage. Never experiment with household mains supplies, exposed conductors, damaged plugs or improvised protective devices. Do not assume a circuit is safe because a switch is off. For real electrical faults or installation work, keep away and report the issue to a responsible adult or qualified electrician. Virtual circuit models are for learning circuit concepts, not for validating real installations." }
+      ],
+      vocabulary: [
+        { term: "Parallel circuit", meaning: "A circuit with multiple branches connected across the same two nodes." },
+        { term: "Live conductor", meaning: "Conductor that provides the alternating supply potential difference in a conventional AC system." },
+        { term: "Neutral conductor", meaning: "Normal return conductor in a conventional AC supply system." },
+        { term: "Protective earth", meaning: "Safety conductor that helps keep exposed conductive parts at a safer potential during certain faults." },
+        { term: "Fuse", meaning: "Overcurrent protective device that interrupts a circuit by melting a calibrated element." },
+        { term: "Circuit breaker", meaning: "Protective switch that automatically opens a circuit under specified fault conditions." },
+        { term: "Residual-current device", meaning: "Device that disconnects supply when it detects an imbalance between outgoing and returning current." },
+        { term: "Diode", meaning: "Semiconductor component that conducts mainly in one direction." },
+        { term: "Transistor", meaning: "Semiconductor device used for switching or amplification." }
+      ],
+      workedExamples: [
+        { title: "Appliance current from its rating", problem: "A resistive appliance is rated 1 200 W at 240 V. Estimate its operating current using the rated values.", steps: ["Use P = VI.", "Rearrange to I = P/V.", "I = 1200/240 = 5.0 A."], answer: "The rated current is 5.0 A. This calculation is for understanding ratings, not selecting or changing protective devices." },
+        { title: "Electrical energy used", problem: "A 100 W lamp operates for 5 hours. Calculate the electrical energy transferred in kWh.", steps: ["Convert power to kilowatts: 100 W = 0.1 kW.", "Use E = Pt.", "E = 0.1 kW × 5 h = 0.5 kWh."], answer: "The lamp transfers 0.5 kWh of electrical energy over 5 hours." }
+      ],
+      guidedPractice: [
+        { prompt: "Explain two reasons why household appliances are connected in parallel rather than in series.", hint: "Think about potential difference across each appliance and independent operation.", solution: "Each appliance receives the supply potential difference, and appliances can be switched independently. A fault or open switch in one branch does not normally interrupt the other branches." }
+      ],
+      quiz: [
+        { id: "phys-wiring-1", question: "Why are household appliances generally connected in parallel?", options: ["Each appliance receives the supply potential difference and operates independently", "The current must be identical through every appliance", "One failed appliance switches off all others", "Parallel circuits remove the need for protection"], answer: 0, explanation: "Parallel branches receive the same potential difference and allow independent operation." },
+        { id: "phys-wiring-2", question: "What is the main role of a fuse?", options: ["Increase the supply voltage", "Interrupt a circuit when excessive current flows", "Store charge", "Convert AC into light directly"], answer: 1, explanation: "A fuse melts and opens the circuit when current exceeds its specified rating for long enough." },
+        { id: "phys-wiring-3", question: "Which component allows current mainly in one direction?", options: ["Resistor", "Capacitor", "Diode", "Switch only"], answer: 2, explanation: "A diode is designed to conduct mainly in one direction." }
+      ]
+    },
   ]),
 };
