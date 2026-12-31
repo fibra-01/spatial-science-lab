@@ -149,3 +149,10 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Added **Classification, Biodiversity and Identification** (S1–S3): taxonomic ranks, binomial nomenclature, broad organism groups, dichotomous identification keys, biodiversity levels and conservation approaches.
 - Includes worked examples, guided practice, quizzes, applications and misconception corrections. Coverage remains Partial pending local biodiversity case studies, full unit mapping and teacher review.
+
+
+### Interactive Physics follow-through
+
+- Added a circular-motion and moments bench with adjustable mass, speed, radius, clockwise/anticlockwise forces and perpendicular distances. It reports centripetal acceleration/force, period, individual moments and the net turning effect.
+- Added an SHM and interference bench with adjustable amplitude, frequency, oscillator phase and wave path difference. It displays displacement, velocity, acceleration, phase difference and resultant amplitude.
+- Registered both simulations in the Physics catalogue and linked the corresponding new lessons to the simulations. Catalog count and lesson-to-simulation integrity tests were updated.
