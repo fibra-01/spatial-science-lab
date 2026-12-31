@@ -639,8 +639,8 @@ export const STRUCTURES: MoleculeStructure[] = [
         electronGeometry: "Octahedral",
         bondAngles: ["F–S–F 90° (adjacent)", "F–S–F 180° (opposite)"],
         polarity: "Non-polar (symmetrical)",
-        hybridization: "sp³d²",
-        notes: "Six equivalent S–F bonds of 1.561 Å point to the corners of an octahedron; all bond dipoles cancel.",
+        hybridization: "Not assigned (octahedral molecular-orbital description)",
+        notes: "Six equivalent S–F bonds of 1.561 Å point to the corners of an octahedron; all bond dipoles cancel. The traditional sp³d² label is a geometrical shorthand, not a literal d-orbital hybridisation model.",
       },
       atoms,
       bonds
