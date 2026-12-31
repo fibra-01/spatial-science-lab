@@ -50,9 +50,9 @@ const EXPECTED_SIMULATION_IDS = {
     "collisions",
     "lens-mirror",
     "ohm",
-    "units",
     "circular-motion",
     "shm-interference",
+    "units",
   ],
   mathematics: [
     "function-graph",
