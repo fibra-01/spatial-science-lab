@@ -28,6 +28,7 @@ export const chemistryLab: LabData = {
         "Use atomic number and mass number to determine particle numbers and isotopes.",
         "Write electron configurations for the first 20 elements.",
         "Calculate amounts in moles using mass and molar mass.",
+        "Interpret a simple mass spectrum to identify isotopes and estimate relative atomic mass.",
       ],
       sections: [
         {
@@ -49,6 +50,11 @@ export const chemistryLab: LabData = {
           heading: "Ions and electronic stability",
           body: "Atoms tend to react to achieve stable outer electron arrangements, often resembling a noble gas. Metals lose electrons to form positive ions (cations), while non-metals gain or share electrons. For example, sodium loses one electron to form Na⁺ with a stable 2,8 arrangement.",
         },
+        {
+          heading: "Mass spectrometry and isotopic abundance",
+          body: "A mass spectrometer can separate and detect positive ions according to their mass-to-charge ratio (m/z). In a simplified time-of-flight or magnetic-sector account, ions are formed, accelerated and separated according to m/z before detection. A mass spectrum plots relative signal intensity against m/z. Isotopes of the same element produce peaks at different mass values; for singly charged ions, m/z is approximately the isotope mass. Relative peak intensities can be used as relative isotopic abundances, and a weighted mean gives the relative atomic mass.",
+          formula: "Relative atomic mass = Σ(isotope mass × fractional abundance)",
+        },
       ],
       vocabulary: [
         { term: "Atomic number", meaning: "The number of protons in the nucleus of an atom." },
@@ -57,6 +63,8 @@ export const chemistryLab: LabData = {
         { term: "Mole", meaning: "The amount of substance containing 6.02 × 10²³ particles." },
         { term: "Molar mass", meaning: "The mass of one mole of a substance, measured in g/mol." },
         { term: "Ion", meaning: "A charged particle formed when an atom gains or loses electrons." },
+        { term: "Mass-to-charge ratio", meaning: "The ratio of an ion mass to its charge, commonly written m/z." },
+        { term: "Mass spectrum", meaning: "A plot of detected relative ion intensity against mass-to-charge ratio." },
       ],
       workedExamples: [
         {
@@ -109,6 +117,13 @@ export const chemistryLab: LabData = {
           answer: 1,
           explanation:
             "Atomic number is defined as the number of protons in the nucleus, which identifies the element.",
+        },
+        {
+          id: "chem-atom-3",
+          question: "What information is plotted on the horizontal axis of a mass spectrum?",
+          options: ["Temperature", "Mass-to-charge ratio (m/z)", "Time only", "Atomic radius"],
+          answer: 1,
+          explanation: "A mass spectrum plots detected relative intensity against the ion mass-to-charge ratio, m/z."
         },
         {
           id: "chem-atom-2",
