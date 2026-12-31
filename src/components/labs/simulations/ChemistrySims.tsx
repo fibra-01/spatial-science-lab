@@ -14,7 +14,7 @@ import {
   Box,
   type LucideIcon,
 } from "lucide-react";
-import { calculateBufferPH, calculateTitrationPH } from "@/lib/chemistry/ph";
+import { calculateBufferPH, calculateSaltHydrolysisPH, calculateTitrationPH, type SaltHydrolysisType } from "@/lib/chemistry/ph";
 import { SIMULATION_CATALOG } from "@/data/labs/simulationCatalog";
 import { SUBSTANCES, SUBSTANCE_CATEGORY_META } from "@/data/chemistry/substances";
 import { ELEMENTS as PERIODIC_ELEMENTS, ELEMENT_CATEGORY_META } from "@/data/chemistry/elements";
@@ -762,6 +762,10 @@ function PhLab() {
   const [bufferAcidMoles, setBufferAcidMoles] = useState(0.5);
   const [bufferBaseMoles, setBufferBaseMoles] = useState(0.5);
   const [bufferAddedAcidMoles, setBufferAddedAcidMoles] = useState(0.1);
+  const [saltType, setSaltType] = useState<SaltHydrolysisType>("weak-acid-strong-base");
+  const [saltConcentration, setSaltConcentration] = useState(0.1);
+  const [saltPKaPKb, setSaltPKaPKb] = useState(4.76);
+  const saltResult = calculateSaltHydrolysisPH(saltType, saltConcentration, saltPKaPKb);
   const bufferResult = calculateBufferPH(bufferPKa, bufferAcidMoles, bufferBaseMoles, bufferAddedAcidMoles);
 
   const acidConcentration = 0.1;
@@ -959,6 +963,53 @@ function PhLab() {
             <Note tone="gold">The added acid or base has exhausted one buffer component. The Henderson–Hasselbalch buffer model is no longer valid for this setting.</Note>
           </div>
         )}
+      </div>
+
+      <div className="mt-6 border-t border-[#eee9df] pt-5">
+        <h3 className="text-sm font-semibold text-[#41443e]">Salt hydrolysis explorer</h3>
+        <p className="mt-1 text-xs leading-5 text-[#77776f]">Compare how ions from different acid/base combinations can change solution pH. This is a simplified equilibrium model at 25 °C.</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="space-y-3">
+            <SelectControl
+              label="Salt type"
+              value={saltType}
+              onChange={(value) => setSaltType(value as SaltHydrolysisType)}
+              options={[
+                { value: "strong-acid-strong-base", label: "Strong acid + strong base" },
+                { value: "weak-acid-strong-base", label: "Weak acid + strong base" },
+                { value: "strong-acid-weak-base", label: "Strong acid + weak base" },
+              ]}
+            />
+            <Control label="Salt concentration" value={saltConcentration} display={saltConcentration.toFixed(2) + " mol/L"} min={0.01} max={1} step={0.01} onChange={setSaltConcentration} accent={accent} />
+          </div>
+          {saltType !== "strong-acid-strong-base" ? (
+            <Control
+              label={saltType === "weak-acid-strong-base" ? "pKa of parent weak acid" : "pKb of parent weak base"}
+              value={saltPKaPKb}
+              display={saltPKaPKb.toFixed(2)}
+              min={3}
+              max={8}
+              step={0.05}
+              onChange={setSaltPKaPKb}
+              accent={accent}
+            />
+          ) : (
+            <div className="rounded-2xl border border-[#eee9df] bg-[#fbfaf7] p-4 text-sm text-[#77776f]">
+              A salt from a strong acid and strong base is approximately neutral at 25 °C in this idealised model.
+            </div>
+          )}
+        </div>
+        {saltResult ? (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Stat label="Estimated pH" value={saltResult.pH.toFixed(2)} accent={accent} />
+            <Stat label="Solution character" value={saltResult.classification} accent={accent} />
+          </div>
+        ) : (
+          <div className="mt-4"><Note tone="gold">The selected values are outside the model's valid range.</Note></div>
+        )}
+        <div className="mt-3">
+          <Note tone="sage">The weak-ion calculation uses a simple equilibrium approximation and neglects activity effects and water autoionisation. It is for learning acid/base reasoning, not for predicting every real salt solution.</Note>
+        </div>
       </div>
     </SimCard>
   );
