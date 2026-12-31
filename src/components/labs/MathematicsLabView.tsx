@@ -6,6 +6,7 @@ import { mathematicsLab } from "@/data/labs/mathematics";
 import MathSimulations from "@/components/labs/simulations/MathSims";
 import {
   getMathematicsLessonsForPathway,
+  getHiddenMathematicsSimulationIds,
   type MathematicsPathway,
 } from "@/lib/math-pathways";
 
@@ -68,6 +69,7 @@ export default function MathematicsLabView() {
           <MathSimulations
             selectedSimulationId={selectedSimulationId}
             onSimulationSelect={onSimulationSelect}
+            hiddenSimulationIds={getHiddenMathematicsSimulationIds(pathway)}
           />
         )}
       />
