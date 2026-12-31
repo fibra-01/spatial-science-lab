@@ -274,6 +274,14 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.some((question) => /intensity when distance doubles/i.test(question.question))).toBe(true);
   });
 
+
+  it("covers mass-spectrum interpretation in atomic structure", () => {
+    const lesson = chemistryLab.lessons.find((item) => item.id === "atomic-structure");
+    expect(lesson?.objectives.some((objective) => /mass spectrum/i.test(objective))).toBe(true);
+    expect(lesson?.sections.some((section) => /mass spectrometry and isotopic abundance/i.test(section.heading))).toBe(true);
+    expect(lesson?.quiz.some((question) => /mass spectrum/i.test(question.question))).toBe(true);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
