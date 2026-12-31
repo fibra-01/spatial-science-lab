@@ -143,3 +143,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Added **Sets, Venn Diagrams and Counting Principles** (S1–S3): set notation and operations, Venn diagrams, union formula, addition/multiplication principles, permutations and combinations.
 - Added **Complex Numbers and the Argand Plane** (S6 Core): complex arithmetic, conjugates, modulus, argument, geometric representation and quadratic equations with non-real roots.
 - Both lessons include worked examples, guided practice, quizzes, real-world applications and misconception corrections. The crosswalk remains Partial pending exact REB unit mapping and teacher review; complex numbers are explicitly marked as S6 Core content rather than a universal Basic pathway requirement.
+
+
+### Biology gap closure — classification and biodiversity
+
+- Added **Classification, Biodiversity and Identification** (S1–S3): taxonomic ranks, binomial nomenclature, broad organism groups, dichotomous identification keys, biodiversity levels and conservation approaches.
+- Includes worked examples, guided practice, quizzes, applications and misconception corrections. Coverage remains Partial pending local biodiversity case studies, full unit mapping and teacher review.
