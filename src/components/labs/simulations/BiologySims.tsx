@@ -18,6 +18,7 @@ import SimulationWorkbench, {
   type SimulationSelectionProps,
 } from "../SimulationWorkbench";
 import { Control, FormulaBox, MeterBar, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import { ClassificationKeyLab } from "./BiologyTopicLabs";
 import {
   BodyExplorerLab,
   CellDivisionLab,
@@ -672,6 +673,7 @@ const SIMULATION_CONTENT: Record<
   dna: { icon: Dna, element: <DnaLab /> },
   "body-explorer": { icon: Network, element: <BodyExplorerLab /> },
   ecosystem: { icon: Leaf, element: <EcosystemLab /> },
+  "classification-key": { icon: GitBranch, element: <ClassificationKeyLab /> },
 };
 
 export default function BiologySimulations({
