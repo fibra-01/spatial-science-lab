@@ -1010,6 +1010,28 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
         correction: "Alpha, beta and gamma radiation differ in charge, mass, interaction with matter and shielding requirements; risk also depends on exposure circumstances."
       }
     ]
+  },,
+
+  "metal-extraction": {
+    realWorldApplications: [
+      "Tin from cassiterite, tantalum-bearing minerals and tungsten ores are important examples in Rwanda's mineral-resource context.",
+      "Metal recycling supports circular-material systems by reducing demand for newly mined resources.",
+      "Environmental monitoring and rehabilitation are part of responsible mining and metal processing."
+    ],
+    misconceptions: [
+      {
+        claim: "Every metal can be extracted by heating its ore with carbon.",
+        correction: "The suitable method depends on reactivity and ore chemistry. Highly reactive metals generally require electrolysis of suitable molten compounds."
+      },
+      {
+        claim: "An ore is simply any rock that contains a metal.",
+        correction: "An ore is a naturally occurring source from which a useful metal can be extracted economically under relevant technical, economic and environmental conditions."
+      },
+      {
+        claim: "Recycling has no environmental cost.",
+        correction: "Recycling can reduce primary extraction and energy demand, but collection, sorting, transport and processing still require resources and controls."
+      }
+    ]
   },
 };
 
