@@ -426,6 +426,7 @@ export const biologyLab: LabData = {
         "Construct and interpret food chains, food webs and trophic pyramids.",
         "Explain carbon and nitrogen cycling and factors affecting population size.",
         "Discuss conservation challenges and opportunities in Rwanda and beyond.",
+        "Compare Rwanda's montane rainforest, savannah, volcanic and wetland ecosystems using habitat and conservation evidence.",
       ],
       sections: [
         {
@@ -442,6 +443,10 @@ export const biologyLab: LabData = {
           body: "The carbon cycle involves photosynthesis, respiration, combustion and decomposition. Nitrogen is fixed by lightning and nitrogen-fixing bacteria, converted to nitrates, assimilated by plants, and returned to the atmosphere by denitrifying bacteria. Population size is affected by births, deaths, immigration, emigration and limiting factors such as food, space and disease.",
         },
         {
+          heading: "Rwanda ecosystem case studies",
+          body: "Nyungwe National Park is a montane rainforest in the Albertine Rift with rich plant, bird and primate diversity; its forest and wetland habitats also contribute to important water catchments. Akagera National Park contains a mosaic of savannah, lakes and wetlands that supports savannah-adapted mammals and diverse birdlife. Volcanoes National Park protects high-altitude volcanic habitats, including forest and bamboo zones that support mountain gorillas and other wildlife. Wetlands such as Rugezi and those around lakes provide habitat, store water and help regulate floods. These examples show why conservation must protect different habitats rather than treating Rwanda as one uniform ecosystem."
+        },
+        {
           heading: "Biodiversity and conservation",
           body: "Biodiversity includes genetic, species and ecosystem diversity. Conservation protects habitats, maintains genetic variation and supports ecosystem services such as clean water, pollination and climate regulation. Threats include habitat loss, pollution, invasive species, overexploitation and climate change. Sustainable practices balance human needs with long-term ecosystem health.",
         },
@@ -452,6 +457,8 @@ export const biologyLab: LabData = {
         { term: "Biodiversity", meaning: "The variety of genes, species and ecosystems in an area." },
         { term: "Biomass", meaning: "The total mass of living material in organisms at a trophic level." },
         { term: "Nitrogen fixation", meaning: "Conversion of atmospheric nitrogen into compounds that plants can use." },
+        { term: "Montane rainforest", meaning: "A high-elevation forest ecosystem with cool, often humid conditions and distinctive species communities." },
+        { term: "Wetland", meaning: "An ecosystem where water covers or saturates the soil for part or all of the year." },
       ],
       workedExamples: [
         {
@@ -500,6 +507,13 @@ export const biologyLab: LabData = {
           answer: 1,
           explanation:
             "At each trophic level most energy is lost as heat, used for movement and maintenance, or excreted, so only around 10% is available to the next level.",
+        },
+        {
+          id: "bio-ecology-3",
+          question: "Which pairing correctly matches a Rwandan protected area with a broad ecosystem type?",
+          options: ["Nyungwe — montane rainforest", "Akagera — alpine glacier", "Volcanoes — open ocean reef", "Rugezi — desert dune system"],
+          answer: 0,
+          explanation: "Nyungwe protects a major montane rainforest; Akagera includes savannah and wetlands, while Volcanoes protects high-altitude volcanic habitats."
         },
         {
           id: "bio-ecology-2",
