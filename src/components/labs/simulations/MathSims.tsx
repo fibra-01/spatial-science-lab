@@ -1187,8 +1187,12 @@ const SIMULATION_CONTENT: Record<
 export default function MathSimulations({
   selectedSimulationId,
   onSimulationSelect,
+  hiddenSimulationIds = [],
 }: SimulationSelectionProps) {
-  const items: SimulationItem[] = SIMULATION_CATALOG.mathematics.map((simulation) => ({
+  const hiddenIds = new Set(hiddenSimulationIds);
+  const items: SimulationItem[] = SIMULATION_CATALOG.mathematics
+    .filter((simulation) => !hiddenIds.has(simulation.id))
+    .map((simulation) => ({
     ...simulation,
     ...SIMULATION_CONTENT[simulation.id],
   }));
