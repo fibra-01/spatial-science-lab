@@ -1193,9 +1193,9 @@ export default function MathSimulations({
   const items: SimulationItem[] = SIMULATION_CATALOG.mathematics
     .filter((simulation) => !hiddenIds.has(simulation.id))
     .map((simulation) => ({
-    ...simulation,
-    ...SIMULATION_CONTENT[simulation.id],
-  }));
+      ...simulation,
+      ...SIMULATION_CONTENT[simulation.id],
+    }));
 
   return (
     <SimulationWorkbench
