@@ -244,3 +244,5 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Added Rwanda protected-area case studies to the Ecology lesson: Nyungwe montane rainforest, Akagera savannah/wetland habitats, Volcanoes high-altitude habitats and the role of wetlands in water storage and habitat protection.
 - Added an explained quiz item and enrichment notes distinguishing Rwanda's ecosystem types. These are broad teaching case studies; species inventories and district-level field datasets still need specialist review.
+
+- Mathematics' shared S1–S3 sets/counting lesson now also introduces propositional logic, truth operators and truth tables; the Basic/Core pathway crosswalk and curriculum-integrity tests reflect this addition.
