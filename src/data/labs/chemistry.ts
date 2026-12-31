@@ -848,6 +848,7 @@ export const chemistryLab: LabData = {
       level: "Advanced",
       stage: "S5 (REB 2026)",
       duration: "40 min",
+      simulationId: "ph-lab",
       summary:
         "Describe solution concentration, prepare and interpret standard solutions conceptually, and use titration data to determine an unknown concentration with balanced equations and mole ratios.",
       objectives: [
