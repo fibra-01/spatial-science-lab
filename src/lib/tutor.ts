@@ -115,6 +115,8 @@ const SIMULATION_LABELS: Record<string, string> = {
   "lens-mirror": "Lens and mirror image bench",
   ohm: "Ohm's law relationship explorer",
   units: "Physical quantities and unit converter",
+  "circular-motion": "Circular motion and moments lab",
+  "shm-interference": "SHM and wave interference lab",
   "function-graph": "Function graph explorer",
   "vector-matrix": "Vectors and matrices lab",
   triangle: "Right-triangle trigonometry lab",
@@ -125,6 +127,7 @@ const SIMULATION_LABELS: Record<string, string> = {
   geometry: "Geometry and mensuration bench",
   statistics: "Descriptive statistics explorer",
   sequences: "Sequences and series explorer",
+  "complex-plane": "Complex numbers Argand plane lab",
   neuron: "Artificial neuron explorer",
   classifier: "Perceptron classifier trainer",
   nlp: "Tokenisation and next-token prediction lab",
@@ -172,6 +175,8 @@ const SIMULATION_ORDER: Record<string, string[]> = {
     "lens-mirror",
     "ohm",
     "units",
+    "circular-motion",
+    "shm-interference",
   ],
   mathematics: [
     "function-graph",
@@ -184,6 +189,7 @@ const SIMULATION_ORDER: Record<string, string[]> = {
     "geometry",
     "statistics",
     "sequences",
+    "complex-plane",
   ],
   ai: [
     "neuron",
