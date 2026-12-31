@@ -141,6 +141,18 @@ describe("tutor data references", () => {
       [...LAB_BY_ID.keys()].sort()
     );
     const labelSet = new Set(labelKeys);
+    const orderedIds = new Set(orderEntries.flatMap((entry) => entry.ids));
+    const lessonSimulationIds = new Set(
+      LABS.flatMap((lab) =>
+        lab.lessons
+          .map((lesson) => lesson.simulationId)
+          .filter((id): id is string => Boolean(id))
+      )
+    );
+    for (const id of lessonSimulationIds) {
+      expect(labelSet.has(id), `missing tutor label for lesson simulation: ${id}`).toBe(true);
+      expect(orderedIds.has(id), `missing tutor order entry for lesson simulation: ${id}`).toBe(true);
+    }
     for (const entry of orderEntries) {
       for (const id of entry.ids) {
         expect(
