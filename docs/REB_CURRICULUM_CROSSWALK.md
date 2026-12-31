@@ -90,14 +90,14 @@ REB distinguishes Basic Mathematics and Core Mathematics in upper secondary. The
 
 | REB topic / progression | Existing lesson(s) | Initial status | Work still required |
 |---|---|---|---|
-| Sets and relations | Algebra and Equations; Probability | Partial | Add set notation, operations, Venn diagrams and relations as a dedicated S1/S3 strand. |
+| Sets and relations | Sets, Venn Diagrams and Counting Principles; Algebra and Equations; Probability | Partial | New S1–S3 lesson covers set notation, subsets, union, intersection, complement and Venn-diagram counting; relations and full grade-specific progression still require mapping. |
 | Indices, surds and polynomials | Algebra and Equations | Partial | Verify laws of indices, surds, polynomial operations/factorisation and grade-specific problem-solving. |
 | Linear/quadratic functions | Functions, Graphs and Transformations | Partial | Map graph behaviour, transformations, roots, turning points and applications. |
 | Geometry and trigonometry | Geometry; Trigonometry | Partial | Verify the exact progression and required trigonometric formulae/equations/inequalities. |
 | Statistics and probability | Statistics; Probability | Partial | Add descriptive/two-variable statistics, conditional probability, random variables and distributions. |
-| Combinatorics | No dedicated lesson | Gap | Add counting principles, permutations and combinations. |
+| Combinatorics | Sets, Venn Diagrams and Counting Principles | Partial | New lesson covers addition/multiplication principles, permutations and combinations; map the precise REB grade-level scope and extend to any required advanced counting outcomes. |
 | Differentiation and integration | Differentiation; Integration | Partial | Verify Core Mathematics outcomes and applications; do not imply these are universal Basic Mathematics requirements. |
-| Complex numbers | No dedicated lesson | Gap | Add complex-number representation and operations for S6 Core Mathematics. |
+| Complex numbers | Complex Numbers and the Argand Plane | Partial | New S6 Core lesson covers a + bi form, operations, conjugates, modulus, argument, Argand representation and quadratic equations with complex roots; teacher review and unit-level assessment mapping remain. |
 | Sequences and logic | Sequences and Series | Partial | Add the Basic Mathematics logic outcomes and map sequences to S5 Basic/Core outcomes. |
 | Vectors and matrices | Vectors and Matrices | Not audited | Confirm which topics are actually in the selected REB Mathematics pathway; retain extra material as an extension if not specified. |
 
