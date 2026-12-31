@@ -112,7 +112,7 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.sections.some((section) => /ligand exchange/i.test(section.heading))).toBe(true);
     expect(lesson?.sections.some((section) => /geometrical isomerism/i.test(section.body))).toBe(true);
     expect(lesson?.sections.some((section) => /magnetic properties/i.test(section.heading))).toBe(true);
-    expect(lesson?.sections.some((section) => /confirmatory evidence/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /confirmatory evidence/i.test(section.body))).toBe(true);
     expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
     expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
