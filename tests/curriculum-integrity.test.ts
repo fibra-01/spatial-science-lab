@@ -105,7 +105,7 @@ describe("connected five-laboratory curriculum", () => {
   it("includes an REB transition-metals lesson with complex-ion and catalysis learning checks", () => {
     const lesson = chemistryLab.lessons.find((item) => item.id === "transition-metals");
     expect(lesson).toBeDefined();
-    expect(lesson?.stage).toBe("S5–S6 (REB 2026)");
+    expect(lesson?.stage).toBe("S6 (REB 2026)");
     expect(lesson?.objectives.length).toBeGreaterThanOrEqual(5);
     expect(lesson?.sections.some((section) => /variable oxidation states/i.test(section.heading))).toBe(true);
     expect(lesson?.sections.some((section) => /coordinate bond/i.test(section.body))).toBe(true);
@@ -121,7 +121,7 @@ describe("connected five-laboratory curriculum", () => {
   it("includes a safe radioactivity lesson with nuclear equations and half-life practice", () => {
     const lesson = chemistryLab.lessons.find((item) => item.id === "radioactivity");
     expect(lesson).toBeDefined();
-    expect(lesson?.stage).toBe("S4–S6 (REB 2026)");
+    expect(lesson?.stage).toBe("S6 (REB 2026)");
     expect(lesson?.objectives.length).toBeGreaterThanOrEqual(5);
     expect(lesson?.sections.some((section) => /half-life/i.test(section.heading))).toBe(true);
     expect(lesson?.sections.some((section) => /never by seeking or handling radioactive sources/i.test(section.body))).toBe(true);
