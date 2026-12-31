@@ -2,7 +2,7 @@
 
 **Status:** Initial subject-level audit; not a formal REB endorsement or a claim of full syllabus coverage.  
 **Reviewed:** 31 December 2026  
-**Scope:** General secondary education S1–S6. Upper-secondary Mathematics is split into Basic and Core pathways; the platform currently provides one broad Mathematics laboratory and does not yet implement separate pathway-specific tracks.
+**Scope:** General secondary education S1–S6. Upper-secondary Mathematics is split into Basic and Core pathways. The Mathematics laboratory now provides All, Basic and Core views; only explicitly marked Core-only lessons are hidden from the Basic view until the complete REB unit-by-unit pathway mapping is verified.
 
 ## Source and interpretation
 
@@ -109,7 +109,7 @@ AI Science is a deliberate enrichment laboratory. Its foundations, data science,
 
 1. **Chemistry:** map the expanded salts, carbon chemistry, acid-base equilibria, transition metals, radioactivity, extraction and waste lessons to exact REB key-unit competences; validate the pH/buffer and reaction-energy simulations and complete teacher review.
 2. **Physics:** extend the measurement-uncertainty and practical graph-analysis work, verify magnetism/transformer and full solar-system outcomes, and map all 60 units to evidence. Circular motion, SHM/interference, electronics, optics, sound and cosmology now have dedicated content.
-3. **Mathematics:** implement a clear Basic/Core pathway selector, verify logic and sequences against both pathways, map vectors/matrices and descriptive/two-variable statistics, and ensure advanced Core topics are not presented as universal Basic requirements.
+3. **Mathematics:** complete the unit-by-unit Basic/Core pathway mapping, verify logic and sequences against both pathways, map vectors/matrices and descriptive/two-variable statistics, and refine which advanced topics are shared or Core-only.
 4. **Biology:** add local biodiversity case studies, strengthen teacher-scored practical investigation evidence and map all 78 units to objectives, practice and assessment items.
 5. **All subjects:** use REB key unit competences and learning outcomes as the mapping unit. Record the syllabus version, class, unit title, key competence, linked lesson IDs, evidence and review status. Do not label a unit "covered" until lesson content, practice, assessment and (where required) practical skill evidence are present.
 6. **Review:** request review by Rwanda subject teachers before claiming formal alignment.
