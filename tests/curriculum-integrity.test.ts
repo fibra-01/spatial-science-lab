@@ -324,6 +324,15 @@ describe("connected five-laboratory curriculum", () => {
   });
 
 
+
+  it("includes Rwanda protected-area case studies in Biology ecology", () => {
+    const lesson = biologyLab.lessons.find((item) => item.id === "ecology");
+    expect(lesson?.sections.some((section) => /Rwanda ecosystem case studies/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /Nyungwe National Park/i.test(section.body))).toBe(true);
+    expect(lesson?.sections.some((section) => /Akagera National Park/i.test(section.body))).toBe(true);
+    expect(lesson?.quiz.some((question) => /Rwandan protected area/i.test(question.question))).toBe(true);
+  });
+
   it("includes a practical investigation rubric in Biology research", () => {
     const lesson = biologyLab.lessons.find((item) => item.id === "research");
     expect(lesson?.sections.some((section) => /practical investigation skills and assessment rubric/i.test(section.heading))).toBe(true);
