@@ -111,3 +111,11 @@ These fixes improve selected high-risk explanations; they do not complete the ch
 - Added a curriculum-integrity regression test for the lesson's S5 stage, learning components, virtual simulation link and safety framing.
 
 The crosswalk is an implementation backlog, not evidence of complete alignment. The next chemistry gaps to implement are inorganic salts/qualitative ion analysis, thermodynamics, transition metals and radioactivity. Each must be taught at the required grade level and reviewed against the actual REB key unit competences before being marked covered.
+
+
+### Chemistry gap closure — 31 December 2026
+
+- Added **Transition Metals, Complex Ions and Catalysis** (S5–S6): d-block definition, variable oxidation states, colour, ligands, complex-ion charge calculations, catalysis, worked examples, guided practice and quiz explanations.
+- Added **Radioactivity, Nuclear Equations and Half-Life** (S4–S6): alpha, beta-minus and gamma changes, conservation in nuclear equations, half-life calculations, statistical interpretation, applications and radiation-safety principles.
+- Both lessons have real-world application and misconception enrichment, plus curriculum-integrity regression tests. They are marked **Partial** in the REB crosswalk until exact unit-level outcomes and teacher review are completed.
+- Radioactivity content is conceptual and safety-focused; it does not instruct learners to obtain or handle radioactive sources.
