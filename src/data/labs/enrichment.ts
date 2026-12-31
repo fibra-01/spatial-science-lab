@@ -1120,6 +1120,20 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ]
   },
 
+
+  "probability-distributions": {
+    realWorldApplications: [
+      "Conditional probability is used in medical screening, quality control and risk assessment, where new evidence changes estimated likelihoods.",
+      "Expected values and probability distributions support insurance, logistics, forecasting and decision analysis.",
+      "Binomial and normal models are used in suitable quality-control and sampling contexts when their assumptions are reasonable."
+    ],
+    misconceptions: [
+      { claim: "Mutually exclusive events are always independent.", correction: "Mutually exclusive events with non-zero probabilities are dependent: if one occurs, the other cannot occur." },
+      { claim: "The expected value is the result that must occur in the next trial.", correction: "Expectation is a probability-weighted long-run average; an individual outcome may be different." },
+      { claim: "Every repeated experiment can be modelled by a binomial distribution.", correction: "A binomial model requires a fixed number of independent trials with the same success probability and two outcomes per trial." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {
