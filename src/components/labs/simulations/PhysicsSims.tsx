@@ -290,11 +290,10 @@ function WaveLab() {
   const [wavelength, setWavelength] = useState(2);
   const [amplitude, setAmplitude] = useState(1);
   const [phase, setPhase] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionPreference.matches) setIsPlaying(false);
     const handleMotionPreference = (event: MediaQueryListEvent) => {
       if (event.matches) setIsPlaying(false);
     };
@@ -348,7 +347,7 @@ function WaveLab() {
             {isPlaying ? "Pause wave motion" : "Play wave motion"}
           </button>
           <p className="text-xs leading-5 text-[#77766e]">
-            Pause the animation to inspect the shape. Your device&apos;s reduced-motion setting starts the wave paused.
+            The animation starts paused so you can inspect the model before choosing to play it. A reduced-motion preference also pauses it when enabled.
           </p>
         </div>
 
