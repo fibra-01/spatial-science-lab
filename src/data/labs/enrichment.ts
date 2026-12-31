@@ -1106,6 +1106,20 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ]
   },
 
+
+  "classification-biodiversity": {
+    realWorldApplications: [
+      "Biodiversity surveys use identification keys and consistent scientific names to record species distributions.",
+      "Protected areas, habitat restoration and seed banks contribute to conservation at different biological levels.",
+      "Molecular evidence helps researchers refine classification and investigate evolutionary relationships."
+    ],
+    misconceptions: [
+      { claim: "Classification groups organisms only by where they live.", correction: "Classification uses shared characteristics and evolutionary evidence; habitat alone does not establish close relationship." },
+      { claim: "A dichotomous key should use vague descriptions such as looks unusual.", correction: "A reliable key uses observable, clearly contrasting features that different observers can assess consistently." },
+      { claim: "A seed bank protects an organism in its natural habitat.", correction: "Seed banks are ex situ conservation; protecting organisms in their natural habitats is in situ conservation." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {
