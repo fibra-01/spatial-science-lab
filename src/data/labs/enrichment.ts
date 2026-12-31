@@ -967,7 +967,7 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
           "Overall accuracy can hide poor performance for subgroups or rare cases; safety also requires testing for bias, robustness, privacy and misuse risks.",
       },
     ],
-  },,
+  },
 
   "transition-metals": {
     realWorldApplications: [
