@@ -61,7 +61,7 @@ The 2026 progression runs from chemistry and society/waste management through pe
 | Covalent bonding and molecular structures | Chemical Bonding and Structure | Partial | Verify molecular properties, shapes, polarity and structure-property explanations. |
 | Organic chemistry, alkanes, alkenes and alkynes | Organic Chemistry and Functional Groups | Partial | Map named homologous series, reactions, properties and applications across S3/S5. |
 | Solutions and titration | Solutions, Concentration and Acid–Base Titration | Partial | New S5 lesson added; still needs a working virtual titration model, standard-solution preparation calculations, uncertainty practice and unit-level REB checks. |
-| Energy changes and energy profiles | Reaction Rates and Chemical Equilibrium | Partial | Add explicit enthalpy, calorimetry, energy-profile diagrams and activation-energy outcomes. |
+| Energy changes, energy profiles, entropy and free energy | Chemical Energetics, Entropy and Free Energy; Reaction Rates and Chemical Equilibrium | Partial | New S4–S5 lesson covers enthalpy signs, energy profiles, bond-enthalpy estimates, calorimetry, entropy and Gibbs free energy; still needs unit-level REB assessment mapping and validation of the reaction-energy simulation. |
 | Entropy and free energy | No dedicated lesson | Gap | Add thermodynamic spontaneity, entropy and Gibbs free-energy calculations at the required level. |
 | Transition metals | Periodic Table and Periodicity | Gap | Add transition-metal properties, complex ions, variable oxidation states, catalysis and required applications. |
 | Acids, bases, pH, buffers and salt hydrolysis | Acids, Bases and pH | Partial | Verify S6 acid-base theories, weak/strong calculations, buffer solutions and salt hydrolysis. |
