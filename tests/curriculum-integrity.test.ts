@@ -189,6 +189,31 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(4);
   });
 
+
+  it("includes sets and counting-principles learning with Venn diagrams", () => {
+    const lesson = mathematicsLab.lessons.find((item) => item.id === "sets-counting");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S1–S3 (REB 2026)");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
+    expect(lesson?.sections.some((section) => /union, intersection and complement/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /permutations and combinations/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("includes S6 Core complex-number algebra and Argand-plane practice", () => {
+    const lesson = mathematicsLab.lessons.find((item) => item.id === "complex-numbers");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S6 Core (REB 2026)");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
+    expect(lesson?.sections.some((section) => /imaginary unit/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /Argand plane/i.test(section.heading))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
