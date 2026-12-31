@@ -459,6 +459,8 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       "Ultrasound imaging uses high-frequency sound reflections to view the body safely.",
       "Seismic monitoring and early warning use wave arrival times and propagation properties.",
       "Telecommunications and radio rely on wave frequency, modulation and propagation.",
+      "Resonance is used in musical instruments, while damping is deliberately introduced in buildings and mechanical systems to control unwanted vibration.",
+      "Sound intensity and its distance dependence matter in acoustic design, environmental noise assessment and public-space planning.",
     ],
     misconceptions: [
       {
@@ -470,6 +472,11 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
         claim: "A wave transports matter along with its energy.",
         correction:
           "Waves transfer energy and momentum without net transport of the medium's particles, which oscillate about equilibrium positions.",
+      },
+      {
+        claim: "Resonance always makes a structure fail.",
+        correction:
+          "Resonance can produce large responses, but the outcome depends on damping, forcing, design and operating conditions; it can be useful or require control.",
       },
     ],
   },
