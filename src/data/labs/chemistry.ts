@@ -842,5 +842,112 @@ export const chemistryLab: LabData = {
         },
       ],
     },
+    {
+      id: "solutions-titration",
+      title: "Solutions, Concentration and Acid–Base Titration",
+      level: "Advanced",
+      stage: "S5 (REB 2026)",
+      duration: "40 min",
+      summary:
+        "Describe solution concentration, prepare and interpret standard solutions conceptually, and use titration data to determine an unknown concentration with balanced equations and mole ratios.",
+      objectives: [
+        "Define solute, solvent, solution, concentration and a standard solution.",
+        "Calculate concentration in mol dm⁻³ from amount and volume, using consistent units.",
+        "Explain the purpose of an indicator, endpoint and concordant titres in an acid–base titration.",
+        "Use a balanced equation and titre data to calculate an unknown concentration.",
+        "Identify common sources of measurement uncertainty and explain how repeated measurements improve reliability.",
+      ],
+      sections: [
+        {
+          heading: "Solutions and concentration",
+          body: "A solution is a homogeneous mixture in which a solute is dispersed in a solvent. Amount concentration c is the amount of solute n divided by the solution volume V in dm³. A standard solution has a known concentration and is used as a reference in quantitative analysis. Convert cm³ to dm³ by dividing by 1000 before using c = n/V. For a solution made by dissolving a known mass m, first calculate n = m/M using molar mass M.",
+          formula: "c = n ÷ V; n = m ÷ M; 1000 cm³ = 1 dm³",
+        },
+        {
+          heading: "What a titration measures",
+          body: "In an acid–base titration, a solution of known concentration is added in measured portions to a measured volume of another solution until the reaction reaches its stoichiometric endpoint. An indicator changes colour over a suitable pH range close to the equivalence point. The endpoint is the observed indicator change; the equivalence point is the theoretical point at which reactants have combined in the exact mole ratio from the balanced equation. They are related but are not identical definitions.",
+        },
+        {
+          heading: "Calculating an unknown concentration",
+          body: "Write and balance the reaction first. Calculate the amount of the known solution using n = cV, with V in dm³. Use the coefficients in the balanced equation to obtain the amount of the unknown reactant, then divide by its measured volume in dm³ to obtain its concentration. Do not assume a 1:1 mole ratio unless the balanced equation shows one. A virtual titration can let learners inspect burette readings and compare repeat titres without handling laboratory chemicals.",
+          formula: "For aA + bB → products: n(A)/a = n(B)/b at the equivalence point",
+        },
+        {
+          heading: "Reliability, uncertainty and reporting",
+          body: "A rough trial helps locate the endpoint region; subsequent careful runs aim for concordant titres, which are close to one another within the tolerance specified by the teacher or examination. Read a burette at eye level, record initial and final readings with the instrument's precision, and calculate titre as final minus initial reading. Overshooting the endpoint, parallax, air bubbles and contaminated glassware can affect results. Report the mean of suitable concordant titres and retain sensible significant figures.",
+        },
+        {
+          heading: "Laboratory safety and responsible practice",
+          body: "Titration is a supervised laboratory technique, not a home experiment. Real practical work requires a qualified teacher, approved school procedures, suitable protective equipment, labelled materials and proper waste handling. This lesson's worked examples and any associated virtual investigation are mathematical models; they are not instructions to obtain or handle chemicals independently.",
+        },
+      ],
+      vocabulary: [
+        { term: "Solute", meaning: "The substance dissolved in a solvent to form a solution." },
+        { term: "Concentration", meaning: "Amount of solute per unit volume of solution; commonly mol dm⁻³." },
+        { term: "Standard solution", meaning: "A solution whose concentration is known accurately." },
+        { term: "Titre", meaning: "The measured volume delivered from a burette during a titration." },
+        { term: "Endpoint", meaning: "The observed indicator change used to signal completion of a titration." },
+        { term: "Equivalence point", meaning: "The point at which reactants have combined in the exact stoichiometric ratio." },
+        { term: "Concordant titres", meaning: "Repeat titre values that agree closely within an accepted tolerance." },
+      ],
+      workedExamples: [
+        {
+          title: "Calculating concentration from mass",
+          problem: "A solution contains 0.0500 mol of solute in 250 cm³ of solution. Calculate its concentration in mol dm⁻³.",
+          steps: [
+            "Convert volume: 250 cm³ ÷ 1000 = 0.250 dm³.",
+            "Use c = n/V.",
+            "c = 0.0500 ÷ 0.250 = 0.200 mol dm⁻³.",
+          ],
+          answer: "The concentration is 0.200 mol dm⁻³.",
+        },
+        {
+          title: "A 1:2 titration calculation",
+          problem: "A 25.0 cm³ sample of an unknown acid reacts with 20.0 cm³ of 0.100 mol dm⁻³ sodium hydroxide. The balanced equation is H₂A + 2NaOH → Na₂A + 2H₂O. Calculate the acid concentration.",
+          steps: [
+            "Known amount of NaOH: n = cV = 0.100 × 0.0200 = 0.00200 mol.",
+            "The equation shows 2 mol NaOH react with 1 mol H₂A, so n(H₂A) = 0.00200 ÷ 2 = 0.00100 mol.",
+            "Acid volume = 25.0 cm³ = 0.0250 dm³.",
+            "Acid concentration = 0.00100 ÷ 0.0250 = 0.0400 mol dm⁻³.",
+          ],
+          answer: "The acid concentration is 0.0400 mol dm⁻³.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "A 20.0 cm³ sample of monoprotic acid reacts exactly with 16.0 cm³ of 0.125 mol dm⁻³ alkali in a 1:1 reaction. Find the acid concentration.",
+          hint: "Calculate the alkali amount in moles, use the 1:1 ratio, then divide by the acid volume in dm³.",
+          solution: "n(alkali) = 0.125 × 0.0160 = 0.00200 mol. The acid amount is also 0.00200 mol. Its volume is 0.0200 dm³, so c = 0.00200 ÷ 0.0200 = 0.100 mol dm⁻³.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-titration-1",
+          question: "Which volume unit must be used in c = n/V when concentration is expressed in mol dm⁻³?",
+          options: ["cm³", "dm³", "mm³", "mL only"],
+          answer: 1,
+          explanation: "The volume must be in dm³ so that amount in moles divided by volume gives mol dm⁻³.",
+        },
+        {
+          id: "chem-titration-2",
+          question: "A balanced equation has 2 mol of base reacting with 1 mol of acid. If 0.0040 mol of base reacts completely, how much acid reacted?",
+          options: ["0.0080 mol", "0.0040 mol", "0.0020 mol", "0.0010 mol"],
+          answer: 2,
+          explanation: "The mole ratio acid:base is 1:2, so the acid amount is half the base amount: 0.0040 ÷ 2 = 0.0020 mol.",
+        },
+        {
+          id: "chem-titration-3",
+          question: "What is the best reason for repeating a titration to obtain concordant titres?",
+          options: [
+            "To make the solution more concentrated",
+            "To reduce the effect of random measurement variation",
+            "To change the balanced equation",
+            "To make the indicator unnecessary",
+          ],
+          answer: 1,
+          explanation: "Close repeat values improve the reliability of the measured titre and help reduce the influence of random variation.",
+        },
+      ],
+    },
   ]),
 };
