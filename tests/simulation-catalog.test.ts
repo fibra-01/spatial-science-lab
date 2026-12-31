@@ -23,6 +23,7 @@ const EXPECTED_SIMULATION_IDS = {
     "cell-division",
     "dna",
     "body-explorer",
+    "classification-key",
     "ecosystem",
   ],
   chemistry: [
@@ -82,11 +83,11 @@ const EXPECTED_SIMULATION_IDS = {
 describe("simulation catalog counts", () => {
   it("reports the exact per-lab and total experiment counts", () => {
     expect(getSimulationCount("chemistry")).toBe(11);
-    expect(getSimulationCount("biology")).toBe(8);
+    expect(getSimulationCount("biology")).toBe(9);
     expect(getSimulationCount("physics")).toBe(14);
     expect(getSimulationCount("mathematics")).toBe(11);
     expect(getSimulationCount("ai")).toBe(8);
-    expect(getTotalSimulationCount()).toBe(52);
+    expect(getTotalSimulationCount()).toBe(53);
   });
 
   it("maps the expected simulation IDs to each of the five laboratories", () => {
