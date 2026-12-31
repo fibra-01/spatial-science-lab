@@ -163,6 +163,16 @@ export const SIMULATION_CATALOG = {
       blurb: "Relate voltage, current, resistance and power.",
     },
     {
+      id: "circular-motion",
+      label: "Circular motion & moments",
+      blurb: "Centripetal force and rotational equilibrium.",
+    },
+    {
+      id: "shm-interference",
+      label: "SHM & wave interference",
+      blurb: "Oscillation, superposition and diffraction.",
+    },
+    {
       id: "units",
       label: "Unit converter",
       blurb: "Convert length, mass, time, speed and energy.",
