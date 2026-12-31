@@ -121,3 +121,5 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Radioactivity content is conceptual and safety-focused; it does not instruct learners to obtain or handle radioactive sources.
 
 - A source-based S6 scope pass expanded these lessons to include ligand exchange, complex naming and shapes, geometrical isomerism, magnetic behaviour and qualitative identification for transition metals; and radiation properties/deflection, decay series, fission/fusion and age-dating applications for radioactivity. The curriculum crosswalk continues to mark both topics Partial pending teacher review.
+
+- Added **Metal Extraction, Resources and Environmental Impact** (S6): ore/mineral terminology, reactivity-based extraction principles, high-level comparisons across metals named in the REB unit, Rwanda-relevant mineral examples, environmental impacts, prevention and recycling. It is conceptual and comparative, not a practical extraction guide. The crosswalk marks the unit Partial pending full REB assessment mapping and teacher review.
