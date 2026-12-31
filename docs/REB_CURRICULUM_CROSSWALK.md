@@ -63,9 +63,9 @@ The 2026 progression runs from chemistry and society/waste management through pe
 | Solutions and titration | Solutions, Concentration and Acid–Base Titration | Partial | New S5 lesson added; still needs a working virtual titration model, standard-solution preparation calculations, uncertainty practice and unit-level REB checks. |
 | Energy changes, energy profiles, entropy and free energy | Chemical Energetics, Entropy and Free Energy; Reaction Rates and Chemical Equilibrium | Partial | New S4–S5 lesson covers enthalpy signs, energy profiles, bond-enthalpy estimates, calorimetry, entropy and Gibbs free energy; still needs unit-level REB assessment mapping and validation of the reaction-energy simulation. |
 | Entropy and free energy | No dedicated lesson | Gap | Add thermodynamic spontaneity, entropy and Gibbs free-energy calculations at the required level. |
-| Transition metals | Periodic Table and Periodicity | Gap | Add transition-metal properties, complex ions, variable oxidation states, catalysis and required applications. |
+| Transition metals | Transition Metals, Complex Ions and Catalysis | Partial | New S5–S6 lesson covers variable oxidation states, d-block definition, colour, ligands, complex ions and catalysis; unit-level REB outcome mapping and subject-teacher review remain. |
 | Acids, bases, pH, buffers and salt hydrolysis | Acids, Bases and pH | Partial | Verify S6 acid-base theories, weak/strong calculations, buffer solutions and salt hydrolysis. |
-| Radioactivity | No dedicated lesson | Gap | Add nuclear stability, decay equations, half-life and safe applications/risks at syllabus depth. |
+| Radioactivity | Radioactivity, Nuclear Equations and Half-Life | Partial | New S4–S6 conceptual lesson covers alpha, beta-minus and gamma emissions, conservation in nuclear equations, half-life, applications and ionising-radiation safety; exact REB unit mapping and teacher review remain. |
 
 ### Physics — 60 units, S1–S6
 
@@ -106,7 +106,7 @@ AI Science is a deliberate enrichment laboratory. Its foundations, data science,
 
 ## Implementation priorities
 
-1. **Chemistry:** add the missing dedicated REB topics: inorganic salts/qualitative analysis, thermodynamics, transition metals and radioactivity; build a safe virtual titration experience for the new S5 lesson.
+1. **Chemistry:** continue strengthening inorganic salts/qualitative analysis, thermodynamics, transition metals and radioactivity; validate the virtual titration model and map each lesson to the precise REB key unit competences.
 2. **Physics:** add circular motion/equilibrium, errors and uncertainty, SHM/interference, electronics and cosmology.
 3. **Mathematics:** add sets, combinatorics, complex numbers, random variables and a clear Basic/Core pathway selector.
 4. **Biology:** add classification/biodiversity and practical investigation rubrics; map each of the 78 units to one or more lesson objectives and assessment items.
