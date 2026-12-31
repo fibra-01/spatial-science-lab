@@ -35,7 +35,7 @@ REB's broad progression includes biodiversity/classification, ecology and conser
 
 | REB topic area | Existing lesson(s) | Initial status | Work still required |
 |---|---|---|---|
-| Biodiversity and classification | Classification, Biodiversity and Identification; Evolution, Adaptation and Classification | Partial | New S1–S3 lesson adds taxonomic ranks, broad organism groups, dichotomous keys, biodiversity levels and in situ/ex situ conservation; local species case studies and full unit mapping remain. |
+| Biodiversity and classification | Classification, Biodiversity and Identification; Ecology, Ecosystems and Conservation | Partial | New S1–S3 lesson adds taxonomic ranks, broad organism groups, dichotomous keys and conservation; Ecology now compares Nyungwe montane rainforest, Akagera savannah/wetlands, Volcanoes high-altitude habitats and Rwandan wetlands. District-level field datasets, local species identification and full unit mapping remain. |
 | Ecology and conservation | Ecology, Ecosystems and Conservation | Partial | Map S1–S6 ecosystem concepts, population/community relationships, human impacts, conservation practice and data interpretation. |
 | Organisation and maintenance of life | Cell Biology; Human Biology; Plant Biology | Partial | Check chemical basis of life, plant/animal structure, transport, nutrition, gas exchange and homeostasis against each grade's outcomes. |
 | Reproduction | Reproduction and Development | Partial | Separate plant and animal reproduction outcomes, development, inheritance links and age-appropriate health content. |
@@ -110,7 +110,7 @@ AI Science is a deliberate enrichment laboratory. Its foundations, data science,
 1. **Chemistry:** map the expanded salts, carbon chemistry, acid-base equilibria, transition metals, radioactivity, extraction and waste lessons to exact REB key-unit competences; validate the pH/buffer and reaction-energy simulations and complete teacher review.
 2. **Physics:** extend the measurement-uncertainty and practical graph-analysis work, verify magnetism/transformer and full solar-system outcomes, and map all 60 units to evidence. Circular motion, SHM/interference, electronics, optics, sound and cosmology now have dedicated content.
 3. **Mathematics:** complete the unit-by-unit Basic/Core pathway mapping, verify logic and sequences against both pathways, map vectors/matrices and descriptive/two-variable statistics, and refine which advanced topics are shared or Core-only.
-4. **Biology:** add local biodiversity case studies, strengthen teacher-scored practical investigation evidence and map all 78 units to objectives, practice and assessment items.
+4. **Biology:** expand local biodiversity case studies into district-level field datasets, strengthen teacher-scored practical investigation evidence and map all 78 units to objectives, practice and assessment items.
 5. **All subjects:** use REB key unit competences and learning outcomes as the mapping unit. Record the syllabus version, class, unit title, key competence, linked lesson IDs, evidence and review status. Do not label a unit "covered" until lesson content, practice, assessment and (where required) practical skill evidence are present.
 6. **Review:** request review by Rwanda subject teachers before claiming formal alignment.
 
