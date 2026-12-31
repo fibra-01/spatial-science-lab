@@ -3,6 +3,7 @@ import { mathematicsLab } from "@/data/labs/mathematics";
 import {
   CORE_ONLY_MATHEMATICS_LESSON_IDS,
   getMathematicsLessonsForPathway,
+  getHiddenMathematicsSimulationIds,
 } from "@/lib/math-pathways";
 
 describe("Mathematics pathway selection", () => {
@@ -20,6 +21,12 @@ describe("Mathematics pathway selection", () => {
     }
     expect(basicIds.has("algebra-equations")).toBe(true);
     expect(basicIds.has("sets-counting")).toBe(true);
+  });
+
+  it("hides Core-only virtual experiments in the Basic view", () => {
+    expect(getHiddenMathematicsSimulationIds("basic")).toContain("complex-plane");
+    expect(getHiddenMathematicsSimulationIds("core")).toEqual([]);
+    expect(getHiddenMathematicsSimulationIds("all")).toEqual([]);
   });
 
   it("does not mutate the source curriculum data", () => {
