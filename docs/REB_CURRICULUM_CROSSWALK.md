@@ -63,9 +63,9 @@ The 2026 progression runs from chemistry and society/waste management through pe
 | Solutions and titration | Solutions, Concentration and Acid–Base Titration | Partial | New S5 lesson added; still needs a working virtual titration model, standard-solution preparation calculations, uncertainty practice and unit-level REB checks. |
 | Energy changes, energy profiles, entropy and free energy | Chemical Energetics, Entropy and Free Energy; Reaction Rates and Chemical Equilibrium | Partial | New S4–S5 lesson covers enthalpy signs, energy profiles, bond-enthalpy estimates, calorimetry, entropy and Gibbs free energy; still needs unit-level REB assessment mapping and validation of the reaction-energy simulation. |
 | Entropy and free energy | No dedicated lesson | Gap | Add thermodynamic spontaneity, entropy and Gibbs free-energy calculations at the required level. |
-| Transition metals | Transition Metals, Complex Ions and Catalysis | Partial | New S5–S6 lesson covers variable oxidation states, d-block definition, colour, ligands, complex ions and catalysis; unit-level REB outcome mapping and subject-teacher review remain. |
+| Transition metals | Transition Metals, Complex Ions and Catalysis | Partial | New S6 lesson covers electronic configuration, comparison with calcium, variable oxidation states, colour, ligand exchange, complex-ion naming/shapes, geometrical isomerism, magnetic properties and catalysis; unit-level REB outcome mapping and subject-teacher review remain. |
 | Acids, bases, pH, buffers and salt hydrolysis | Acids, Bases and pH | Partial | Verify S6 acid-base theories, weak/strong calculations, buffer solutions and salt hydrolysis. |
-| Radioactivity | Radioactivity, Nuclear Equations and Half-Life | Partial | New S4–S6 conceptual lesson covers alpha, beta-minus and gamma emissions, conservation in nuclear equations, half-life, applications and ionising-radiation safety; exact REB unit mapping and teacher review remain. |
+| Radioactivity | Radioactivity, Nuclear Equations and Half-Life | Partial | New S6 conceptual lesson covers nuclear stability, alpha/beta/gamma properties, nuclear equations, half-life calculations, applications and radiation hazards; exact REB unit mapping and teacher review remain. |
 
 ### Physics — 60 units, S1–S6
 
