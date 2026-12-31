@@ -26,7 +26,7 @@ function Atom({ element, position }: {
 function Bond({ start, end, order }: {
   start: [number, number, number];
   end: [number, number, number];
-  order: 1 | 1.5 | 2 | 2.5 | 3;
+  order: 1 | 1.25 | 1.33 | 1.5 | 2 | 2.5 | 3;
 }) {
   const from = new THREE.Vector3(...start);
   const to = new THREE.Vector3(...end);
@@ -37,30 +37,28 @@ function Bond({ start, end, order }: {
     : new THREE.Vector3(1, 0, 0);
   const side = new THREE.Vector3().crossVectors(unit, reference).normalize();
 
-  // Fractional bond orders are resonance-hybrid averages. A shortened
-  // parallel line indicates the fractional component without implying a
-  // single fixed Lewis contributor.
-  const full = (key: string, offset: number) => ({
-    key,
+  // Fractional bond orders are resonance-hybrid averages. The shortened
+  // parallel line represents only the fractional component.
+  const fullBondOffsets = Math.floor(order) === 1
+    ? [0]
+    : Math.floor(order) === 2
+      ? [-0.075, 0.075]
+      : [-0.11, 0, 0.11];
+  const lines = fullBondOffsets.map((offset, index) => ({
+    key: `full-${index}`,
     offset,
     startFraction: 0,
     endFraction: 1,
-  });
-  const partial = (key: string, offset: number) => ({
-    key,
-    offset,
-    startFraction: 0.2,
-    endFraction: 0.8,
-  });
-  const lines = order === 1
-    ? [full("single", 0)]
-    : order === 1.5
-      ? [full("single", 0), partial("fractional", 0.075)]
-      : order === 2
-        ? [full("double-a", -0.075), full("double-b", 0.075)]
-        : order === 2.5
-          ? [full("double-a", -0.075), full("double-b", 0.075), partial("fractional", 0)]
-          : [full("triple-a", -0.11), full("triple-b", 0), full("triple-c", 0.11)];
+  }));
+  const fractionalPart = Number((order - Math.floor(order)).toFixed(2));
+  if (fractionalPart > 0) {
+    lines.push({
+      key: "fractional",
+      offset: Math.floor(order) === 1 ? 0.075 : 0,
+      startFraction: (1 - fractionalPart) / 2,
+      endFraction: (1 + fractionalPart) / 2,
+    });
+  }
 
   return (
     <group>
