@@ -201,7 +201,7 @@ export default function LabsOverviewPage() {
               <h3 className="mt-4 font-semibold">Learn with structure</h3>
               <p className="mt-2 text-sm leading-7 text-[#77766f]">
                 Every lesson lists clear objectives, scientific vocabulary,
-                worked examples, guided practice and a two-question knowledge check.
+                worked examples, guided practice and short knowledge checks with explanations.
               </p>
             </div>
             <div>
