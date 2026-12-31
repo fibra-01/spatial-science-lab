@@ -221,3 +221,10 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Biology research now includes an explicit practical-investigation rubric covering testable questions, variables, safe planning, measurement, recording, graphing, analysis, uncertainty, evaluation and communication.
 - Physics measurement now includes instrument resolution, random/systematic error, uncertainty propagation for products, graph gradients and a worked uncertainty calculation.
 - The REB crosswalk now reflects these improvements and updates remaining priorities rather than listing already-added topics as unimplemented.
+
+
+### Mathematics Basic/Core pathway views
+
+- Added an accessible pathway selector to the Mathematics laboratory: All content, Basic Mathematics and Core Mathematics.
+- The Basic view hides only explicitly marked Core-only lessons (currently complex numbers and conditional probability/random variables); Core and All views retain the full lesson collection. Other topics remain visible pending exact REB pathway mapping, avoiding unsupported assumptions about the Basic syllabus.
+- Added pure filtering tests to verify the views and ensure the source curriculum array is not mutated.
