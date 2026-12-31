@@ -104,6 +104,14 @@ describe("3D molecular structure catalogue", () => {
     expect(sulfurHexafluoride?.notes).toMatch(/not a literal d-orbital/i);
   });
 
+  it("keeps ordinary single-bond molecules free of resonance-only fractional orders", () => {
+    for (const id of ["carbon-tetrachloride", "ammonia", "phosphine", "sulfur-hexafluoride"]) {
+      const structure = STRUCTURES.find((item) => item.id === id);
+      expect(structure, id).toBeDefined();
+      expect(structure?.bonds.every((item) => item.order === 1), id).toBe(true);
+    }
+  });
+
   it("does not contain zero-length bonds", () => {
     for (const structure of STRUCTURES) {
       const atoms = new Map(structure.atoms.map((atom) => [atom.id, atom]));
