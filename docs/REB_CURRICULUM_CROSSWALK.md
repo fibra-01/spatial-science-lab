@@ -1,0 +1,118 @@
+# Rwanda REB 2026–2027 curriculum crosswalk
+
+**Status:** Initial subject-level audit; not a formal REB endorsement or a claim of full syllabus coverage.  
+**Reviewed:** 31 December 2026  
+**Scope:** General secondary education S1–S6. Upper-secondary Mathematics is split into Basic and Core pathways; the platform currently provides one broad Mathematics laboratory and does not yet implement separate pathway-specific tracks.
+
+## Source and interpretation
+
+The 2026 second-edition REB syllabi are described as experimental and may be revised as schools use them. REB's 2026–2027 secondary materials are the authority for the unit-by-unit mapping. The subject summary pages linked below are used only to identify the six-grade sequence and broad unit endpoints; exact key-unit competences and assessment criteria must be checked against the REB PDF before claiming a specific unit is fully covered.
+
+- [REB secondary e-learning course](https://elearning.reb.rw/)
+- [REB 2026 S1–S3 Physics syllabus](https://elearning.reb.rw/pluginfile.php/275857/mod_folder/content/0/S1-S3%20Physics%20Syllabus%202026.pdf)
+- [REB 2026 S4–S6 Physics syllabus](https://elearning.reb.rw/pluginfile.php/275882/mod_folder/content/0/S4-S6%20Physics%20Syllabus%202026.pdf)
+- [REB 2026 S1–S3 Chemistry syllabus](https://elearning.reb.rw/pluginfile.php/275857/mod_folder/content/0/S1-S3%20Chemistry%20Syllabus%202026%20.pdf)
+- [REB 2026 S4–S6 Chemistry syllabus](https://elearning.reb.rw/pluginfile.php/275882/mod_folder/content/0/S4-S6%20Chemistry%20Syllabus%202026.pdf)
+- [REB 2026 S1–S3 Biology and Health Sciences syllabus](https://elearning.reb.rw/pluginfile.php/275857/mod_folder/content/0/S1-S3%20Biology%20Syllabus%202026.pdf)
+- [REB 2026 S4–S6 Biology syllabus](https://elearning.reb.rw/pluginfile.php/275882/mod_folder/content/0/S4-S6%20Biology%20Syllabus%202026.pdf)
+- [REB 2026 S4–S6 Core Mathematics syllabus](https://elearning.reb.rw/pluginfile.php/275882/mod_folder/content/0/S4-S6%20Math%20core%20Syllabus%202026.pdf)
+- [REB 2026 syllabus overview and subject-unit counts](https://aplusrevision.com/rw/reb-syllabus/)
+
+The 2026 subject overview reports 78 Biology units, 76 Chemistry units, 60 Physics units and 160 Mathematics units across the relevant school span/pathways. These are syllabus-unit counts, not a target number of app lessons. A platform lesson may support several units, but each unit must be mapped to its key competence, learning objectives, practice and assessment evidence before it is marked complete.
+
+## Status definitions
+
+- **Partial:** A current lesson addresses part of the topic, but one or more required subtopics, grade-specific learning outcomes, practical competencies or assessment evidence have not been verified.
+- **Gap:** No dedicated lesson or verified learning evidence has yet been identified.
+- **Extension:** Useful additional content beyond the identified REB syllabus; it must not be presented as an official REB unit.
+- **Not audited:** Exact unit-level evidence still needs to be checked against the relevant REB syllabus PDF.
+
+## Subject-level audit
+
+### Biology and Health Sciences — 78 units, S1–S6
+
+REB's broad progression includes biodiversity/classification, ecology and conservation, organisation and maintenance of life, reproduction, microbiology/biotechnology, health/disease, genetics, selection and evolution.
+
+| REB topic area | Existing lesson(s) | Initial status | Work still required |
+|---|---|---|---|
+| Biodiversity and classification | Evolution, Adaptation and Classification | Partial | Dedicated classification keys, kingdoms/major groups, local biodiversity and grade-specific classification outcomes. |
+| Ecology and conservation | Ecology, Ecosystems and Conservation | Partial | Map S1–S6 ecosystem concepts, population/community relationships, human impacts, conservation practice and data interpretation. |
+| Organisation and maintenance of life | Cell Biology; Human Biology; Plant Biology | Partial | Check chemical basis of life, plant/animal structure, transport, nutrition, gas exchange and homeostasis against each grade's outcomes. |
+| Reproduction | Reproduction and Development | Partial | Separate plant and animal reproduction outcomes, development, inheritance links and age-appropriate health content. |
+| Microbiology and biotechnology | Microbiology, Immunity and Disease; Biotechnology | Partial | Verify microorganism classification, useful/harmful roles, disease prevention, laboratory competencies and gene-technology outcomes. |
+| Health and disease | Human Biology; Microbiology | Partial | Map the complete S1–S3 Biology and Health Sciences health outcomes, prevention and public-health competencies. |
+| Genetics and applications | Genetics, DNA and Inheritance; Biotechnology | Partial | Verify genetics progression, mutation, inheritance calculations and S6 gene-technology competencies. |
+| Selection and evolution | Evolution, Adaptation and Classification | Partial | Verify variation, natural selection, evidence, speciation and grade-specific assessment. |
+| Scientific investigation | Scientific Investigation and Biological Research | Partial | Add explicit practical skills, observation, recording, analysis, evaluation, safety and reporting rubrics. |
+
+**Initial conclusion:** The broad topic areas are represented, but one lesson per broad area does not prove coverage of the 78 REB units. Unit-by-unit mapping and practical assessment evidence remain open.
+
+### Chemistry — 76 units, S1–S6
+
+The 2026 progression runs from chemistry and society/waste management through periodic trends, salts and ion identification, carbon compounds, covalent structures, organic chemistry, solutions/titration, thermodynamics, transition metals, pH and radioactivity.
+
+| REB topic / progression | Existing lesson(s) | Initial status | Work still required |
+|---|---|---|---|
+| Chemistry and society; waste management | Environmental Chemistry and Sustainability | Partial | Add S1-level chemistry applications, waste classification, management and local case studies. |
+| Atomic structure and mass spectrum | Atomic Structure and the Mole | Partial | Add mass-spectrometry interpretation and the specific S4 outcomes. |
+| Periodic trends | Periodic Table and Periodicity | Partial | Verify all required trends, explanations and application questions. |
+| Inorganic salts and ion identification | No dedicated lesson | Gap | Add salt preparation/properties and qualitative ion analysis with safe, teacher-supervised practical learning. |
+| Carbon and inorganic carbon compounds | Organic Chemistry; Environmental Chemistry | Partial | Add explicit carbon, oxides/carbonates and environmental preparation/use/property outcomes. |
+| Covalent bonding and molecular structures | Chemical Bonding and Structure | Partial | Verify molecular properties, shapes, polarity and structure-property explanations. |
+| Organic chemistry, alkanes, alkenes and alkynes | Organic Chemistry and Functional Groups | Partial | Map named homologous series, reactions, properties and applications across S3/S5. |
+| Solutions and titration | Solutions, Concentration and Acid–Base Titration | Partial | New S5 lesson added; still needs a working virtual titration model, standard-solution preparation calculations, uncertainty practice and unit-level REB checks. |
+| Energy changes and energy profiles | Reaction Rates and Chemical Equilibrium | Partial | Add explicit enthalpy, calorimetry, energy-profile diagrams and activation-energy outcomes. |
+| Entropy and free energy | No dedicated lesson | Gap | Add thermodynamic spontaneity, entropy and Gibbs free-energy calculations at the required level. |
+| Transition metals | Periodic Table and Periodicity | Gap | Add transition-metal properties, complex ions, variable oxidation states, catalysis and required applications. |
+| Acids, bases, pH, buffers and salt hydrolysis | Acids, Bases and pH | Partial | Verify S6 acid-base theories, weak/strong calculations, buffer solutions and salt hydrolysis. |
+| Radioactivity | No dedicated lesson | Gap | Add nuclear stability, decay equations, half-life and safe applications/risks at syllabus depth. |
+
+### Physics — 60 units, S1–S6
+
+The 2026 progression includes measurements/errors, mechanics and circular motion, forces/equilibrium, magnetism, electrical wiring/components, optics, SHM/mechanical waves, interference/diffraction, sound and cosmology.
+
+| REB topic / progression | Existing lesson(s) | Initial status | Work still required |
+|---|---|---|---|
+| Measurement, units and errors | Measurements, Units and Vectors | Partial | Add uncertainty, significant figures, instrument resolution, error propagation and graph-based experimental analysis. |
+| Motion, forces and equilibrium | Kinematics; Forces and Newton's Laws | Partial | Add uniform circular motion, centre of gravity, moments and equilibrium competencies. |
+| Work, energy and power | Work, Energy and Power | Partial | Verify grade sequence, conservation, efficiency and practical interpretation. |
+| Magnetism and electromagnetism | Magnetism and Electromagnetism | Partial | Add S2 magnet types/fields and device applications, then map later induction and transformer outcomes. |
+| Electrical wiring and basic electronic components | Electricity and Circuits | Partial | Add safe conceptual house-wiring diagrams, circuit protection, component identification and basic electronics; do not turn this into unsupervised mains-wiring instructions. |
+| Reflection, refraction and optical instruments | Optics and Light | Partial | Verify curved mirrors, lenses, image formation and S4/S5 required applications. |
+| Simple harmonic motion and mechanical waves | Waves and Sound | Partial | Add SHM equations/graphs, wave propagation, superposition and interference/diffraction. |
+| Sound waves | Waves and Sound | Partial | Add S6-specific sound properties, resonance, intensity and applications. |
+| Solar system and cosmology | No dedicated lesson | Gap | Add solar-system structure, galaxies and expansion of the universe with evidence-based explanations. |
+
+### Mathematics — 160 units across S1–S6 and Basic/Core pathways
+
+REB distinguishes Basic Mathematics and Core Mathematics in upper secondary. The current app has one Mathematics laboratory, so pathway-specific scope must be made explicit rather than assuming every learner takes every advanced topic.
+
+| REB topic / progression | Existing lesson(s) | Initial status | Work still required |
+|---|---|---|---|
+| Sets and relations | Algebra and Equations; Probability | Partial | Add set notation, operations, Venn diagrams and relations as a dedicated S1/S3 strand. |
+| Indices, surds and polynomials | Algebra and Equations | Partial | Verify laws of indices, surds, polynomial operations/factorisation and grade-specific problem-solving. |
+| Linear/quadratic functions | Functions, Graphs and Transformations | Partial | Map graph behaviour, transformations, roots, turning points and applications. |
+| Geometry and trigonometry | Geometry; Trigonometry | Partial | Verify the exact progression and required trigonometric formulae/equations/inequalities. |
+| Statistics and probability | Statistics; Probability | Partial | Add descriptive/two-variable statistics, conditional probability, random variables and distributions. |
+| Combinatorics | No dedicated lesson | Gap | Add counting principles, permutations and combinations. |
+| Differentiation and integration | Differentiation; Integration | Partial | Verify Core Mathematics outcomes and applications; do not imply these are universal Basic Mathematics requirements. |
+| Complex numbers | No dedicated lesson | Gap | Add complex-number representation and operations for S6 Core Mathematics. |
+| Sequences and logic | Sequences and Series | Partial | Add the Basic Mathematics logic outcomes and map sequences to S5 Basic/Core outcomes. |
+| Vectors and matrices | Vectors and Matrices | Not audited | Confirm which topics are actually in the selected REB Mathematics pathway; retain extra material as an extension if not specified. |
+
+### AI Science — extension, not an REB subject
+
+AI Science is a deliberate enrichment laboratory. Its foundations, data science, machine learning, neural networks, NLP, generative AI, computer vision and responsible AI must be labelled as supplementary digital/scientific literacy unless a current REB ICT or other subject outcome is explicitly mapped. Do not advertise the AI laboratory as one of the four REB science syllabi.
+
+## Implementation priorities
+
+1. **Chemistry:** add the missing dedicated REB topics: inorganic salts/qualitative analysis, thermodynamics, transition metals and radioactivity; build a safe virtual titration experience for the new S5 lesson.
+2. **Physics:** add circular motion/equilibrium, errors and uncertainty, SHM/interference, electronics and cosmology.
+3. **Mathematics:** add sets, combinatorics, complex numbers, random variables and a clear Basic/Core pathway selector.
+4. **Biology:** add classification/biodiversity and practical investigation rubrics; map each of the 78 units to one or more lesson objectives and assessment items.
+5. **All subjects:** use REB key unit competences and learning outcomes as the mapping unit. Record the syllabus version, class, unit title, key competence, linked lesson IDs, evidence and review status. Do not label a unit "covered" until lesson content, practice, assessment and (where required) practical skill evidence are present.
+6. **Review:** request review by Rwanda subject teachers before claiming formal alignment.
+
+## Current honesty statement
+
+Spatial Science Lab currently offers a broad secondary-level STEM learning collection with some strong topic matches to the REB 2026 curriculum. It is **not yet a complete or formally validated REB S1–S6 curriculum implementation**. The crosswalk above is an implementation backlog and must be updated as unit-level evidence is verified.
