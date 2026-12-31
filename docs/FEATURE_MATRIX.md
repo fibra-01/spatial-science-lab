@@ -202,3 +202,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Added **Acid–Base Equilibria, Buffers and Salt Hydrolysis** (S6): Lewis and Brønsted–Lowry theories, weak-acid/base equilibria, Ka/Kb/pKa, buffer action, Henderson–Hasselbalch calculations, salt hydrolysis and titration curves.
 - Added regression tests, real-world applications and misconception corrections. The lesson links to the existing pH bench, but the crosswalk explicitly records that the simulation does not yet model every buffer or salt-hydrolysis equilibrium.
+
+
+### Chemistry simulation improvement — buffer capacity
+
+- Extended the pH and titration virtual lab with an interactive acidic-buffer model. Learners can adjust pKa, weak-acid and conjugate-base amounts, and a small strong-acid/base addition to compare initial and final pH using the Henderson–Hasselbalch relationship.
+- The model detects when one buffer component is exhausted and avoids reporting a misleading buffer pH. The pure calculation helper has tests for acid/base additions, equal-ratio buffers and capacity limits. Salt hydrolysis is still not simulated.
