@@ -1175,7 +1175,9 @@ export const mathematicsLab: LabData = {
         "Interpret and complete two-set and three-set Venn diagrams.",
         "Apply the addition and multiplication counting principles.",
         "Distinguish ordered arrangements from unordered selections.",
-        "Calculate simple permutations and combinations and explain which is appropriate."
+        "Calculate simple permutations and combinations and explain which is appropriate.",
+        "Represent simple propositions using negation, conjunction, disjunction and implication.",
+        "Construct and interpret truth tables for compound statements."
       ],
       sections: [
         { heading: "Sets and notation", body: "A set is a well-defined collection of distinct objects. A set can be described by listing its elements or by stating a rule that identifies them. The universal set U contains all objects being considered. The empty set ∅ has no elements. If every element of A belongs to B, A is a subset of B.", formula: "A ⊆ B;  ∅;  n(A) = number of elements in A" },
@@ -1193,10 +1195,25 @@ export const mathematicsLab: LabData = {
         { term: "Complement", meaning: "Elements in the universal set that are not in a specified set." },
         { term: "Permutation", meaning: "An ordered arrangement of selected objects." },
         { term: "Combination", meaning: "An unordered selection of objects." },
-        { term: "Factorial", meaning: "Product of the positive integers up to a given whole number." }
+        { term: "Factorial", meaning: "Product of the positive integers up to a given whole number." },
+        { term: "Proposition", meaning: "A statement that has a definite truth value, true or false." },
+        { term: "Negation", meaning: "Logical operation that reverses the truth value of a proposition." },
+        { term: "Conjunction", meaning: "Compound statement that is true only when both component propositions are true." },
+        { term: "Disjunction", meaning: "Inclusive OR statement that is true when at least one component proposition is true." },
+        { term: "Implication", meaning: "Conditional statement p → q, false only when p is true and q is false." }
       ],
       workedExamples: [
         { title: "Using a two-set Venn diagram", problem: "In a group of 40 learners, 22 study Biology, 18 study Chemistry and 7 study both. How many study at least one subject, and how many study neither?", steps: ["Use n(B ∪ C) = n(B) + n(C) − n(B ∩ C).", "n(B ∪ C) = 22 + 18 − 7 = 33.", "Neither = 40 − 33 = 7."], answer: "33 study at least one subject; 7 study neither." },
+        {
+          title: "Evaluating a logical implication",
+          problem: "Let p mean 'a whole number is divisible by 4' and q mean 'the number is even'. Is p → q true for n = 12 and n = 10?",
+          steps: [
+            "For n = 12, p is true and q is true, so p → q is true.",
+            "For n = 10, p is false and q is true.",
+            "An implication with a false antecedent is true in a truth table."
+          ],
+          answer: "The implication is true for both 12 and 10; 10 does not satisfy p, so it does not disprove p → q."
+        },
         { title: "Choosing a committee", problem: "How many different committees of 3 learners can be selected from 8 learners if order does not matter?", steps: ["Order does not matter, so use combinations.", "⁸C₃ = 8!/[3!5!].", "Simplify to (8 × 7 × 6)/(3 × 2 × 1) = 56."], answer: "There are 56 possible committees." }
       ],
       guidedPractice: [
@@ -1206,6 +1223,7 @@ export const mathematicsLab: LabData = {
         { id: "math-sets-1", question: "What does A ∩ B represent?", options: ["Elements in A or B", "Elements common to A and B", "Elements outside A", "All elements in the universal set"], answer: 1, explanation: "The intersection contains elements that belong to both sets." },
         { id: "math-sets-2", question: "When should a combination be used?", options: ["When order matters", "When selecting without regard to order", "Only when repetition is allowed", "Only for two objects"], answer: 1, explanation: "A combination counts selections where changing the order does not create a new outcome." },
         { id: "math-sets-3", question: "If two successive choices have 3 and 5 options, how many outcomes are possible when every pairing is allowed?", options: ["8", "15", "2", "35"], answer: 1, explanation: "The multiplication principle gives 3 × 5 = 15 outcomes." }
+        ,{ id: "math-sets-4", question: "When is an implication p → q false?", options: ["When p and q are both true", "When p is false and q is true", "When p is true and q is false", "When both are false"], answer: 2, explanation: "A conditional p → q is false only when its antecedent p is true and its consequent q is false." }
       ]
     },
     {
