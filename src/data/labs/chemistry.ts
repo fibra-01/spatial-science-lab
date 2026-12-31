@@ -1058,5 +1058,120 @@ export const chemistryLab: LabData = {
         },
       ],
     },
+    {
+      id: "thermodynamics",
+      title: "Chemical Energetics, Entropy and Free Energy",
+      level: "Advanced",
+      stage: "S4–S5 (REB 2026)",
+      duration: "45 min",
+      simulationId: "reaction-energy",
+      summary:
+        "Interpret exothermic and endothermic energy profiles, calculate enthalpy changes, distinguish enthalpy from entropy, and use Gibbs free energy to discuss thermodynamic feasibility.",
+      objectives: [
+        "Distinguish exothermic and endothermic reactions using the sign of enthalpy change.",
+        "Interpret reaction energy profile diagrams, activation energy and catalyst effects.",
+        "Use bond enthalpies and calorimetry data to estimate enthalpy changes with units and sign conventions.",
+        "Explain entropy as a measure of energy dispersal and the number of accessible microscopic arrangements.",
+        "Calculate Gibbs free-energy change using consistent units and interpret its sign at a stated temperature.",
+        "Explain why thermodynamic feasibility does not determine reaction rate.",
+      ],
+      sections: [
+        {
+          heading: "Enthalpy changes and energy profiles",
+          body: "Enthalpy change ΔH is the heat transferred at constant pressure. An exothermic reaction releases heat and has ΔH < 0; an endothermic reaction absorbs heat and has ΔH > 0. An energy profile shows reactant and product energy levels, the activation-energy barrier and the overall enthalpy change. A catalyst provides an alternative pathway with lower activation energy but does not change ΔH or the energies of reactants and products.",
+          formula: "ΔH = H(products) − H(reactants)",
+        },
+        {
+          heading: "Estimating enthalpy changes",
+          body: "For a reaction estimated from average bond enthalpies, energy is absorbed to break bonds and released when new bonds form. The estimate is therefore the total energy of bonds broken minus the total energy of bonds formed. Average bond enthalpies are approximate gas-phase values, so this method gives an estimate rather than an exact experimental value. Calorimetry estimates heat transfer from q = mcΔT; the reaction enthalpy sign is opposite to the temperature change of the surroundings under the stated simple assumptions.",
+          formula: "ΔH ≈ Σ(bond enthalpies broken) − Σ(bond enthalpies formed); q = mcΔT",
+        },
+        {
+          heading: "Entropy and energy dispersal",
+          body: "Entropy S is a thermodynamic state function associated with the dispersal of energy and the number of accessible microscopic arrangements. Entropy often increases when a solid becomes a liquid or gas, when a gas is produced, or when the number of independently moving particles increases. These are useful trends, not universal rules: compare the actual initial and final states and conditions. For a system and surroundings considered together, spontaneous change corresponds to an increase in total entropy.",
+        },
+        {
+          heading: "Gibbs free energy and feasibility",
+          body: "At constant temperature and pressure, Gibbs free-energy change combines enthalpy and entropy contributions. A negative ΔG indicates a thermodynamically feasible forward change under the stated conditions; a positive ΔG indicates the forward change is not feasible as written under those conditions; ΔG = 0 corresponds to equilibrium. Temperature can change the balance between ΔH and TΔS, so the sign may depend on temperature. Entropy must be expressed in energy units consistent with enthalpy before calculation.",
+          formula: "ΔG = ΔH − TΔS  (T in K; use consistent energy units)",
+        },
+        {
+          heading: "Feasibility is not reaction speed",
+          body: "Thermodynamics predicts the direction of spontaneous change and the equilibrium condition, not how quickly a reaction occurs. A reaction can have ΔG < 0 and still be extremely slow because its activation-energy barrier is large. Kinetics, catalysts, concentration, temperature and mechanism affect rate. A catalyst can increase the rate without changing the equilibrium constant or the sign of ΔG for the same initial and final states.",
+        },
+      ],
+      vocabulary: [
+        { term: "Enthalpy change", meaning: "Heat transferred by a process at constant pressure, represented by ΔH." },
+        { term: "Activation energy", meaning: "The energy barrier that reactants must overcome to reach the transition state." },
+        { term: "Bond enthalpy", meaning: "The average enthalpy required to break one mole of a specified bond in gaseous molecules." },
+        { term: "Entropy", meaning: "A thermodynamic state function related to energy dispersal and accessible microscopic arrangements." },
+        { term: "Gibbs free energy", meaning: "A state function combining enthalpy and entropy contributions at constant temperature and pressure." },
+        { term: "Thermodynamic feasibility", meaning: "Whether a change is spontaneous in the stated direction under specified conditions." },
+      ],
+      workedExamples: [
+        {
+          title: "Bond-enthalpy estimate",
+          problem: "For H₂(g) + Cl₂(g) → 2HCl(g), use H–H = 436, Cl–Cl = 243 and H–Cl = 431 kJ mol⁻¹ to estimate ΔH.",
+          steps: [
+            "Energy absorbed to break bonds = 436 + 243 = 679 kJ mol⁻¹.",
+            "Energy released forming two H–Cl bonds = 2 × 431 = 862 kJ mol⁻¹.",
+            "ΔH ≈ bonds broken − bonds formed = 679 − 862.",
+            "ΔH ≈ −183 kJ mol⁻¹.",
+          ],
+          answer: "Estimated ΔH = −183 kJ mol⁻¹, so the reaction is exothermic.",
+        },
+        {
+          title: "Gibbs free-energy calculation",
+          problem: "At 298 K, a process has ΔH = −40.0 kJ mol⁻¹ and ΔS = −100 J K⁻¹ mol⁻¹. Calculate ΔG and interpret its sign.",
+          steps: [
+            "Convert entropy to kJ: −100 J K⁻¹ mol⁻¹ = −0.100 kJ K⁻¹ mol⁻¹.",
+            "ΔG = ΔH − TΔS.",
+            "ΔG = −40.0 − [298 × (−0.100)] = −40.0 + 29.8.",
+            "ΔG = −10.2 kJ mol⁻¹.",
+          ],
+          answer: "ΔG = −10.2 kJ mol⁻¹; the forward process is thermodynamically feasible at 298 K, but this does not say how fast it occurs.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "A reaction has ΔH = +25 kJ mol⁻¹ and ΔS = +100 J K⁻¹ mol⁻¹. Calculate ΔG at 400 K and state whether the forward process is thermodynamically feasible.",
+          hint: "Convert ΔS to kJ K⁻¹ mol⁻¹ before using ΔG = ΔH − TΔS.",
+          solution: "ΔS = +0.100 kJ K⁻¹ mol⁻¹. ΔG = 25 − (400 × 0.100) = −15 kJ mol⁻¹. The forward process is thermodynamically feasible at 400 K.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-thermo-1",
+          question: "What is the sign of ΔH for an exothermic reaction?",
+          options: ["Positive", "Negative", "Always zero", "It has no sign"],
+          answer: 1,
+          explanation: "An exothermic reaction releases heat to the surroundings, so products have lower enthalpy than reactants and ΔH is negative.",
+        },
+        {
+          id: "chem-thermo-2",
+          question: "What does a catalyst change on a reaction energy profile?",
+          options: [
+            "The overall enthalpy change",
+            "The energy levels of reactants and products",
+            "The activation-energy pathway",
+            "The equilibrium constant",
+          ],
+          answer: 2,
+          explanation: "A catalyst provides an alternative pathway with lower activation energy; it does not change ΔH or the equilibrium constant.",
+        },
+        {
+          id: "chem-thermo-3",
+          question: "A negative ΔG at constant temperature and pressure indicates what?",
+          options: [
+            "The reaction must be fast",
+            "The forward change is thermodynamically feasible under those conditions",
+            "The activation energy is zero",
+            "The reaction is complete",
+          ],
+          answer: 1,
+          explanation: "Negative ΔG indicates thermodynamic feasibility in the forward direction, but kinetics determines how quickly the change occurs.",
+        },
+      ],
+    },
   ]),
 };
