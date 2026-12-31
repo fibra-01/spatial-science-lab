@@ -53,11 +53,11 @@ The 2026 progression runs from chemistry and society/waste management through pe
 
 | REB topic / progression | Existing lesson(s) | Initial status | Work still required |
 |---|---|---|---|
-| Chemistry and society; waste management | Environmental Chemistry and Sustainability | Partial | Add S1-level chemistry applications, waste classification, management and local case studies. |
+| Chemistry and society; waste management | Chemistry in Society, Materials and Waste Management; Environmental Chemistry and Sustainability | Partial | New S1–S3 lesson adds chemistry in everyday life, waste-stream classification, the waste hierarchy, hazardous-waste separation and material-life-cycle choices; local case studies and exact unit mapping remain. |
 | Atomic structure and mass spectrum | Atomic Structure and the Mole | Partial | Lesson now covers mass-to-charge ratio, mass-spectrum peak interpretation and isotope-abundance calculations; exact S4 unit sequence and assessment depth still need mapping. |
 | Periodic trends | Periodic Table and Periodicity | Partial | Verify all required trends, explanations and application questions. |
 | Inorganic salts and ion identification | Inorganic Salts, Solubility and Ion Identification | Partial | New S2–S3 lesson covers solubility, precipitation, net ionic equations and interpretation of qualitative evidence; still needs the exact REB unit-by-unit ion set, assessment criteria and teacher-reviewed practical rubric. |
-| Carbon and inorganic carbon compounds | Organic Chemistry; Environmental Chemistry | Partial | Add explicit carbon, oxides/carbonates and environmental preparation/use/property outcomes. |
+| Carbon and inorganic carbon compounds | Carbon, Oxides, Carbonates and Inorganic Carbon Chemistry; Organic Chemistry; Environmental Chemistry | Partial | New S3–S4 lesson adds carbon allotropes, CO/CO₂, acidic oxides, carbonates/hydrogencarbonates, limestone chemistry and balanced reactions; detailed unit mapping and teacher review remain. |
 | Covalent bonding and molecular structures | Chemical Bonding and Structure | Partial | Verify molecular properties, shapes, polarity and structure-property explanations. |
 | Organic chemistry, alkanes, alkenes and alkynes | Organic Chemistry and Functional Groups | Partial | Map named homologous series, reactions, properties and applications across S3/S5. |
 | Solutions and titration | Solutions, Concentration and Acid–Base Titration | Partial | New S5 lesson and linked pH/titration simulation cover concentration, mole ratios, equivalence, endpoint and calculations; standard-solution preparation assessment, uncertainty practice and model validation remain. |
