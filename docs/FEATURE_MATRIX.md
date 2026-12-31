@@ -214,3 +214,10 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 
 - Added a step-by-step dichotomous identification key to the Biology virtual lab. Learners answer paired observable-feature questions, see the decision path and receive a bounded broad-group result with limitations explained.
 - Linked the S1–S3 classification/biodiversity lesson to the new simulation, registered it in the catalogue and tutor, and updated experiment-count and lesson-link tests.
+
+
+### Cross-subject practical skills and assessment
+
+- Biology research now includes an explicit practical-investigation rubric covering testable questions, variables, safe planning, measurement, recording, graphing, analysis, uncertainty, evaluation and communication.
+- Physics measurement now includes instrument resolution, random/systematic error, uncertainty propagation for products, graph gradients and a worked uncertainty calculation.
+- The REB crosswalk now reflects these improvements and updates remaining priorities rather than listing already-added topics as unimplemented.
