@@ -1005,7 +1005,7 @@ function PhLab() {
             <Stat label="Solution character" value={saltResult.classification} accent={accent} />
           </div>
         ) : (
-          <div className="mt-4"><Note tone="gold">The selected values are outside the model's valid range.</Note></div>
+          <div className="mt-4"><Note tone="gold">The selected values are outside the model&apos;s valid range.</Note></div>
         )}
         <div className="mt-3">
           <Note tone="sage">The weak-ion calculation uses a simple equilibrium approximation and neglects activity effects and water autoionisation. It is for learning acid/base reasoning, not for predicting every real salt solution.</Note>
