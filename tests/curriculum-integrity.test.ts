@@ -243,6 +243,21 @@ describe("connected five-laboratory curriculum", () => {
     expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
   });
 
+
+  it("includes safe electrical protection and basic electronics learning", () => {
+    const lesson = physicsLab.lessons.find((item) => item.id === "wiring-electronics");
+    expect(lesson).toBeDefined();
+    expect(lesson?.stage).toBe("S3–S4 (REB 2026)");
+    expect(lesson?.simulationId).toBe("circuit");
+    expect(lesson?.objectives.length).toBeGreaterThanOrEqual(6);
+    expect(lesson?.sections.some((section) => /protective devices/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /basic electronic components/i.test(section.heading))).toBe(true);
+    expect(lesson?.sections.some((section) => /never open, modify or attempt to wire a mains circuit/i.test(section.body))).toBe(true);
+    expect(lesson?.workedExamples.length).toBeGreaterThanOrEqual(2);
+    expect(lesson?.guidedPractice.length).toBeGreaterThan(0);
+    expect(lesson?.quiz.length).toBeGreaterThanOrEqual(3);
+  });
+
   it("keeps the five subject IDs distinct", () => {
     expect(new Set(labs.map((lab) => lab.id)).size).toBe(5);
     expect(labs.map((lab) => lab.id).sort()).toEqual([
