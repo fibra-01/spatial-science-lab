@@ -14,19 +14,19 @@ This checklist defines what must be true before the project is described as comp
 
 | Area | Current status | Evidence still required for completion |
 |---|---|---|
-| Curriculum lesson content | <badge>In progress</badge> | Map every relevant REB unit and key competency to lesson objectives, explanations, worked examples, practice and assessment; obtain Rwanda subject-teacher review. |
-| Basic/Core Mathematics pathways | <badge>In progress</badge> | Verify every lesson and experiment against the official Basic and Core pathways; update provisional filtering only from confirmed mapping. |
-| Virtual experiments | <badge>In progress</badge> | Verify each model's scientific assumptions, input ranges, outputs, limitations, keyboard use and small-screen layout. Add models for any material outcomes that remain unsupported. |
-| AI Science extension | <badge>In progress</badge> | Complete age-appropriate lessons, responsible-use guidance, worked examples, assessments and validation of interactive model outputs. |
-| Local AI tutor | <badge>Implemented</badge> | Continue retrieval regression testing against all lessons; test safety responses, malformed input, empty data and failure cases. |
-| External AI tutor | <badge>Optional</badge> | Verify server-side key configuration, deployment secrets, provider error handling, cost controls and a shared production rate-limit store. The local tutor must remain usable without an API key. |
-| Learner progress | <badge>Implemented locally</badge> | Decide whether browser-local progress is sufficient. If cross-device sync is required, design consent, authentication, export/deletion and secure server storage first. |
-| Accessibility | <badge>In progress</badge> | Run keyboard-only and screen-reader checks, contrast review, reduced-motion review, focus management and accessible chart/model alternatives. |
-| Responsive design | <badge>In progress</badge> | Manually test representative pages and every lab at phone, tablet and desktop widths; verify no clipped controls or horizontal overflow. |
-| Security and privacy | <badge>In progress</badge> | Review API input limits, rate limiting, trusted proxy configuration, server-side secrets, data retention, dependency advisories and privacy disclosures. |
-| Automated quality | <badge>Implemented</badge> | Keep TypeScript, tests, lint and production build green on the final branch head. Add regression tests for every fixed defect. |
-| Deployment | <badge>Pending</badge> | Verify the intended production/preview deployment, environment variables, routes, asset loading, API behaviour and runtime logs. |
-| Final handover | <badge>Pending</badge> | Update README and release notes, confirm the final PR diff, create the final ZIP from the verified branch, and provide a concise known-limitations report. |
+| Curriculum lesson content | **In progress** | Map every relevant REB unit and key competency to lesson objectives, explanations, worked examples, practice and assessment; obtain Rwanda subject-teacher review. |
+| Basic/Core Mathematics pathways | **In progress** | Verify every lesson and experiment against the official Basic and Core pathways; update provisional filtering only from confirmed mapping. |
+| Virtual experiments | **In progress** | Verify each model's scientific assumptions, input ranges, outputs, limitations, keyboard use and small-screen layout. Add models for any material outcomes that remain unsupported. |
+| AI Science extension | **In progress** | Complete age-appropriate lessons, responsible-use guidance, worked examples, assessments and validation of interactive model outputs. |
+| Local AI tutor | **Implemented** | Continue retrieval regression testing against all lessons; test safety responses, malformed input, empty data and failure cases. |
+| External AI tutor | **Optional** | Verify server-side key configuration, deployment secrets, provider error handling, cost controls and a shared production rate-limit store. The local tutor must remain usable without an API key. |
+| Learner progress | **Implemented locally** | Decide whether browser-local progress is sufficient. If cross-device sync is required, design consent, authentication, export/deletion and secure server storage first. |
+| Accessibility | **In progress** | Run keyboard-only and screen-reader checks, contrast review, reduced-motion review, focus management and accessible chart/model alternatives. |
+| Responsive design | **In progress** | Manually test representative pages and every lab at phone, tablet and desktop widths; verify no clipped controls or horizontal overflow. |
+| Security and privacy | **In progress** | Review API input limits, rate limiting, trusted proxy configuration, server-side secrets, data retention, dependency advisories and privacy disclosures. |
+| Automated quality | **Implemented** | Keep TypeScript, tests, lint and production build green on the final branch head. Add regression tests for every fixed defect. |
+| Deployment | **Pending** | Verify the intended production/preview deployment, environment variables, routes, asset loading, API behaviour and runtime logs. |
+| Final handover | **Pending** | Update README and release notes, confirm the final PR diff, create the final ZIP from the verified branch, and provide a concise known-limitations report. |
 
 ## Required release verification
 
