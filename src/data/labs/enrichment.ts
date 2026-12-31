@@ -1010,7 +1010,7 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
         correction: "Alpha, beta and gamma radiation differ in charge, mass, interaction with matter and shielding requirements; risk also depends on exposure circumstances."
       }
     ]
-  },,
+  },
 
   "metal-extraction": {
     realWorldApplications: [
