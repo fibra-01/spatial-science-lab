@@ -280,3 +280,52 @@ export function calculateTitrationPH(
   const h = d >= 0 ? (d + discriminant) / 2 : (2 * KW) / (discriminant - d);
   return pHFromHydrogen(h);
 }
+
+
+export type BufferPHResult = {
+  initialPH: number;
+  finalPH: number;
+  changePH: number;
+  acidMolesAfter: number;
+  conjugateBaseMolesAfter: number;
+};
+
+/**
+ * Estimate the pH of an acidic buffer using the Henderson–Hasselbalch
+ * relationship. Positive addedStrongAcidMoles adds strong acid; negative
+ * values represent an equivalent addition of strong base. Returns null
+ * when the buffer components are invalid or one component is exhausted.
+ */
+export function calculateBufferPH(
+  pKa: number,
+  acidMoles: number,
+  conjugateBaseMoles: number,
+  addedStrongAcidMoles = 0,
+): BufferPHResult | null {
+  if (
+    !Number.isFinite(pKa) ||
+    !Number.isFinite(acidMoles) ||
+    !Number.isFinite(conjugateBaseMoles) ||
+    !Number.isFinite(addedStrongAcidMoles) ||
+    acidMoles <= 0 ||
+    conjugateBaseMoles <= 0
+  ) {
+    return null;
+  }
+
+  const acidMolesAfter = acidMoles + addedStrongAcidMoles;
+  const conjugateBaseMolesAfter = conjugateBaseMoles - addedStrongAcidMoles;
+  if (acidMolesAfter <= 0 || conjugateBaseMolesAfter <= 0) return null;
+
+  const initialPH = pKa + Math.log10(conjugateBaseMoles / acidMoles);
+  const finalPH = pKa + Math.log10(conjugateBaseMolesAfter / acidMolesAfter);
+  if (!Number.isFinite(initialPH) || !Number.isFinite(finalPH)) return null;
+
+  return {
+    initialPH,
+    finalPH,
+    changePH: finalPH - initialPH,
+    acidMolesAfter,
+    conjugateBaseMolesAfter,
+  };
+}
