@@ -925,5 +925,125 @@ export const physicsLab: LabData = {
         },
       ],
     },
+
+    {
+      id: "cosmology",
+      title: "Galaxies, Cosmology and the Expanding Universe",
+      level: "Advanced",
+      stage: "S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Explore galaxy structure, the Milky Way, planetary motion, cosmological redshift, Hubble's law and evidence for the expanding universe.",
+      objectives: [
+        "Classify spiral, elliptical and irregular galaxies and describe galaxy clusters.",
+        "Describe the Milky Way and locate the Solar System within one of its spiral arms.",
+        "Apply Kepler's laws qualitatively to explain planetary motion.",
+        "Explain cosmological redshift as an observed stretching of light associated with the expansion of space.",
+        "State and apply Hubble's law using consistent units.",
+        "Explain the Big Bang model and connect it to observational evidence for cosmic expansion.",
+        "Describe the broad stages of stellar evolution and recognise that a star's path depends strongly on its initial mass."
+      ],
+      sections: [
+        {
+          heading: "Galaxies and galaxy clusters",
+          body: "A galaxy is a gravitationally bound system containing stars, gas, dust, stellar remnants and dark matter. The main visual classes are spiral, elliptical and irregular. Galaxies are not isolated: gravity groups them into clusters and larger structures. Their appearance depends on shape, stellar populations, gas content and history; a classification describes observed structure rather than a simple age sequence."
+        },
+        {
+          heading: "The Milky Way and our place in it",
+          body: "The Milky Way is a barred spiral galaxy containing a central bulge, a flattened disk with spiral structure and an extended halo. The Sun and Solar System lie in the disk, in a smaller spiral feature commonly called the Orion Arm or Orion Spur, well away from the galactic centre. The night sky shows the disk edge-on as a broad band because we observe many distant stars along the plane of our own galaxy."
+        },
+        {
+          heading: "Planetary motion and Kepler's laws",
+          body: "Planets orbit the Sun under gravity. Kepler's first law states that planetary orbits are ellipses with the Sun at one focus. The second law states that a line joining a planet to the Sun sweeps out equal areas in equal times, so a planet moves faster when closer to the Sun. The third law relates orbital period and average orbital distance: for objects orbiting the same central mass, the square of the period is proportional to the cube of the orbit's semi-major axis.",
+          formula: "T² ∝ a³  (for bodies orbiting the same central mass)"
+        },
+        {
+          heading: "Cosmological redshift",
+          body: "Light from many distant galaxies is observed at wavelengths longer than the corresponding wavelengths measured in the laboratory. This redshift is associated with the expansion of space: as light travels through expanding space, its wavelength is stretched. For small redshifts, a simplified Doppler approximation can be used to estimate recession speed, but cosmological redshift is more accurately understood in the context of an expanding universe.",
+          formula: "z = (λobserved − λrest) / λrest"
+        },
+        {
+          heading: "Hubble's law and cosmic expansion",
+          body: "On sufficiently large scales, more distant galaxies generally show greater recession speeds. Hubble's law expresses this approximate relationship as recession speed v = H₀d, where d is distance and H₀ is the Hubble constant. Use the value and units supplied in a problem. Individual galaxies also have local or peculiar motions, so the simple relationship is most useful for large-scale cosmic expansion rather than every nearby object.",
+          formula: "v = H₀d"
+        },
+        {
+          heading: "The Big Bang model and evidence",
+          body: "The Big Bang model describes the universe evolving from an earlier hot, dense state. It is not an explosion from one location into pre-existing empty space; it describes the expansion of space itself. Important evidence includes the observed expansion of distant galaxies, the cosmic microwave background radiation and the observed abundance of light elements. The model explains a broad set of observations and continues to be tested and refined as measurements improve."
+        },
+        {
+          heading: "A brief view of stellar evolution",
+          body: "Stars form when regions of gas and dust collapse under gravity. During the long main-sequence phase, energy is produced by nuclear fusion in the core. Later evolution depends strongly on initial mass: lower- and intermediate-mass stars expand into giant phases and leave compact remnants such as white dwarfs, while sufficiently massive stars can undergo more dramatic late stages and leave neutron stars or black holes. These are broad pathways, not a single identical sequence for every star."
+        }
+      ],
+      vocabulary: [
+        { term: "Galaxy", meaning: "A gravitationally bound system of stars, gas, dust, stellar remnants and dark matter." },
+        { term: "Galaxy cluster", meaning: "A large group of galaxies held together by gravity." },
+        { term: "Spiral arm", meaning: "A curved region of enhanced stars, gas and dust within a spiral galaxy's disk." },
+        { term: "Redshift", meaning: "An increase in the observed wavelength of light compared with its rest wavelength." },
+        { term: "Hubble constant", meaning: "The proportionality constant relating large-scale galaxy recession speed to distance in Hubble's law." },
+        { term: "Cosmic microwave background", meaning: "Relic radiation from the early hot universe, now observed as microwave radiation." },
+        { term: "Stellar evolution", meaning: "The changes a star undergoes during its life, governed mainly by its initial mass and internal processes." }
+      ],
+      workedExamples: [
+        {
+          title: "Applying Hubble's law",
+          problem: "A galaxy is 100 Mpc away. Using H₀ = 70 km s⁻¹ Mpc⁻¹, estimate its recession speed with Hubble's law.",
+          steps: [
+            "Write Hubble's law: v = H₀d.",
+            "Substitute the supplied values: v = 70 km s⁻¹ Mpc⁻¹ × 100 Mpc.",
+            "The Mpc units cancel, leaving km s⁻¹.",
+            "Calculate v = 7000 km s⁻¹."
+          ],
+          answer: "The estimated recession speed is 7000 km/s using the stated illustrative Hubble constant."
+        },
+        {
+          title: "Calculating a small redshift",
+          problem: "A spectral line has a rest wavelength of 500 nm and is observed at 505 nm. Calculate its redshift.",
+          steps: [
+            "Use z = (λobserved − λrest) / λrest.",
+            "Substitute: z = (505 − 500) / 500.",
+            "Calculate z = 5 / 500 = 0.010."
+          ],
+          answer: "The redshift is z = 0.010 (1.0%)."
+        }
+      ],
+      guidedPractice: [
+        {
+          prompt: "Using H₀ = 70 km s⁻¹ Mpc⁻¹, estimate the recession speed of a galaxy at 50 Mpc. State one reason the simple estimate may not describe every galaxy exactly.",
+          hint: "Use v = H₀d, then consider local gravitational motions.",
+          solution: "v = 70 × 50 = 3500 km/s. A galaxy's local or peculiar velocity can add to or subtract from the large-scale expansion velocity."
+        }
+      ],
+      quiz: [
+        {
+          id: "physics-cosmology-1",
+          question: "Where is the Solar System located?",
+          options: ["At the centre of the Milky Way", "In the disk of the Milky Way, in the Orion feature", "Outside every galaxy", "Inside an elliptical galaxy"],
+          answer: 1,
+          explanation: "The Solar System lies in the Milky Way's disk, in a smaller spiral feature known as the Orion Arm or Orion Spur."
+        },
+        {
+          id: "physics-cosmology-2",
+          question: "What does Hubble's law express?",
+          options: ["Orbital period is proportional to planet mass", "Distant galaxies generally have greater recession speeds on large scales", "All stars have the same brightness", "The universe is static"],
+          answer: 1,
+          explanation: "Hubble's law relates large-scale recession speed to distance through v = H₀d."
+        },
+        {
+          id: "physics-cosmology-3",
+          question: "Which is an important observation supporting the Big Bang model?",
+          options: ["The cosmic microwave background", "The phases of Earth's Moon", "The daily motion of the Sun across the sky", "The seasons on Earth"],
+          answer: 0,
+          explanation: "The cosmic microwave background is relic radiation from the early hot universe and is a major line of evidence for the Big Bang model."
+        },
+        {
+          id: "physics-cosmology-4",
+          question: "What does a positive cosmological redshift indicate?",
+          options: ["The observed wavelength is shorter than the rest wavelength", "The observed wavelength is longer than the rest wavelength", "The galaxy emits no light", "The galaxy must be inside the Solar System"],
+          answer: 1,
+          explanation: "Redshift means the observed wavelength is longer than the corresponding rest wavelength."
+        }
+      ]
+    },
   ]),
 };
