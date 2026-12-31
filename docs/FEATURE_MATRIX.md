@@ -164,3 +164,9 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Linked the lesson to the existing dice probability simulation. Added worked examples, guided practice, quizzes, applications and misconception corrections. The crosswalk remains Partial pending two-variable statistics, full REB unit mapping and teacher review.
 
 - Added an interactive **Complex Plane** explorer to the Mathematics virtual lab. Learners can vary real and imaginary parts and inspect the Argand-plane point, conjugate, modulus, argument and quadrant. The S6 Core complex-numbers lesson now opens this simulation directly; the catalogue count and lesson-link tests were updated.
+
+
+### Progress-storage resilience
+
+- The unified progress store now reacts to cross-tab storage-clear events, so the active tab reloads the empty/migrated state instead of retaining stale completion data.
+- Added browser-level regression tests for normal persistence, cross-tab clearing, blocked storage reads/writes and corrupted persisted JSON. Progress remains local to the learner's browser; storage denial falls back to in-memory state for the current session.
