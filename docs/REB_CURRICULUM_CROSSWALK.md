@@ -43,7 +43,7 @@ REB's broad progression includes biodiversity/classification, ecology and conser
 | Health and disease | Human Biology; Microbiology | Partial | Map the complete S1–S3 Biology and Health Sciences health outcomes, prevention and public-health competencies. |
 | Genetics and applications | Genetics, DNA and Inheritance; Biotechnology | Partial | Verify genetics progression, mutation, inheritance calculations and S6 gene-technology competencies. |
 | Selection and evolution | Evolution, Adaptation and Classification | Partial | Verify variation, natural selection, evidence, speciation and grade-specific assessment. |
-| Scientific investigation | Scientific Investigation and Biological Research | Partial | Add explicit practical skills, observation, recording, analysis, evaluation, safety and reporting rubrics. |
+| Scientific investigation | Scientific Investigation and Biological Research | Partial | New practical-investigation rubric covers testable questions, variables, safe planning, measurement, recording, graphs, analysis, uncertainty, evaluation and reporting; exact REB practical competencies and teacher-scored evidence remain. |
 
 **Initial conclusion:** The broad topic areas are represented, but one lesson per broad area does not prove coverage of the 78 REB units. Unit-by-unit mapping and practical assessment evidence remain open.
 
@@ -74,7 +74,7 @@ The 2026 progression includes measurements/errors, mechanics and circular motion
 
 | REB topic / progression | Existing lesson(s) | Initial status | Work still required |
 |---|---|---|---|
-| Measurement, units and errors | Measurements, Units and Vectors | Partial | Add uncertainty, significant figures, instrument resolution, error propagation and graph-based experimental analysis. |
+| Measurement, units and errors | Measurements, Units and Vectors | Partial | Lesson now covers significant figures, instrument resolution, random/systematic errors, percentage uncertainty, uncertainty propagation for products/sums and graph gradients; verify all grade-specific practical measurement outcomes. |
 | Motion, forces and equilibrium | Kinematics; Forces and Newton's Laws; Circular Motion, Moments and Equilibrium | Partial | New S5–S6 lesson adds circular-motion quantities, centripetal acceleration/resultant force, moments, centre of gravity and both equilibrium conditions; verify grade placement and broader force outcomes. |
 | Work, energy and power | Work, Energy and Power | Partial | Verify grade sequence, conservation, efficiency and practical interpretation. |
 | Magnetism and electromagnetism | Magnetism and Electromagnetism | Partial | Add S2 magnet types/fields and device applications, then map later induction and transformer outcomes. |
@@ -99,7 +99,7 @@ REB distinguishes Basic Mathematics and Core Mathematics in upper secondary. The
 | Differentiation and integration | Differentiation; Integration | Partial | Verify Core Mathematics outcomes and applications; do not imply these are universal Basic Mathematics requirements. |
 | Complex numbers | Complex Numbers and the Argand Plane | Partial | New S6 Core lesson covers a + bi form, operations, conjugates, modulus, argument, Argand representation and quadratic equations with complex roots; teacher review and unit-level assessment mapping remain. |
 | Sequences and logic | Sequences and Series | Partial | Add the Basic Mathematics logic outcomes and map sequences to S5 Basic/Core outcomes. |
-| Vectors and matrices | Vectors and Matrices | Not audited | Confirm which topics are actually in the selected REB Mathematics pathway; retain extra material as an extension if not specified. |
+| Vectors and matrices | Vectors and Matrices | Partial | A dedicated lesson exists, but exact Basic/Core pathway placement and the full REB topic sequence have not yet been verified; retain any non-syllabus material as clearly labelled extension. |
 
 ### AI Science — extension, not an REB subject
 
@@ -107,10 +107,10 @@ AI Science is a deliberate enrichment laboratory. Its foundations, data science,
 
 ## Implementation priorities
 
-1. **Chemistry:** continue strengthening inorganic salts/qualitative analysis, thermodynamics, transition metals and radioactivity; validate the virtual titration model and map each lesson to the precise REB key unit competences.
-2. **Physics:** add circular motion/equilibrium, errors and uncertainty, SHM/interference, electronics and cosmology.
-3. **Mathematics:** add sets, combinatorics, complex numbers, random variables and a clear Basic/Core pathway selector.
-4. **Biology:** add classification/biodiversity and practical investigation rubrics; map each of the 78 units to one or more lesson objectives and assessment items.
+1. **Chemistry:** map the expanded salts, carbon chemistry, acid-base equilibria, transition metals, radioactivity, extraction and waste lessons to exact REB key-unit competences; validate the pH/buffer and reaction-energy simulations and complete teacher review.
+2. **Physics:** extend the measurement-uncertainty and practical graph-analysis work, verify magnetism/transformer and full solar-system outcomes, and map all 60 units to evidence. Circular motion, SHM/interference, electronics, optics, sound and cosmology now have dedicated content.
+3. **Mathematics:** implement a clear Basic/Core pathway selector, verify logic and sequences against both pathways, map vectors/matrices and descriptive/two-variable statistics, and ensure advanced Core topics are not presented as universal Basic requirements.
+4. **Biology:** add local biodiversity case studies, strengthen teacher-scored practical investigation evidence and map all 78 units to objectives, practice and assessment items.
 5. **All subjects:** use REB key unit competences and learning outcomes as the mapping unit. Record the syllabus version, class, unit title, key competence, linked lesson IDs, evidence and review status. Do not label a unit "covered" until lesson content, practice, assessment and (where required) practical skill evidence are present.
 6. **Review:** request review by Rwanda subject teachers before claiming formal alignment.
 
