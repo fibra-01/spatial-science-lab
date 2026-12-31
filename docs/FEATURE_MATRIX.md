@@ -83,3 +83,19 @@ These changes do not establish complete S1–S6 syllabus coverage or a complete 
 5. Complete keyboard, screen-reader, contrast, reduced-motion, small-screen and 3D fallback reviews across all routes.
 6. Exercise the tutor and progress workflows in a real browser, including storage denial/corruption, rate limiting, API-key absence, provider failure and mobile layouts.
 7. Verify the deployed application and its server-side environment configuration. No deployment verification is implied by repository CI.
+
+
+## Further quality corrections — 31 December 2026
+
+A second audit found several places where the displayed model or explanation could mislead learners. The following targeted fixes are now on the feature branch:
+
+- Physics wave motion now uses the selected wavelength in the graph's spatial scale and advances one cycle per reciprocal-period interval. It starts paused, offers a play/pause control, and pauses when the system changes to reduced-motion preference.
+- The artificial-neuron explorer now reports the mathematical output range of ReLU, sigmoid and tanh. It no longer labels an arbitrary fixed output threshold as a universal neuron firing rule.
+- Resonance-sensitive structures now store fractional average bond orders (1.25, 1.33, 1.5 and 2.5 where appropriate). The 3D gallery renders the fractional component as a shortened parallel line and labels that convention for learners. Updated structures include ozone, sulfur dioxide, sulfur trioxide, nitrogen dioxide, dinitrogen monoxide, benzene-family rings, carbonate, nitrate, sulfate, phosphate and nitric acid.
+- The separate single-molecule viewer now displays carbon dioxide's two C=O double bonds rather than rendering every connection as a single line.
+- Sulfur hexafluoride no longer presents the traditional sp³d² label as literal d-orbital hybridisation; the description distinguishes the historical geometry shorthand from a modern molecular-orbital account.
+- Regression tests cover fractional resonance orders, ordinary single-bond structures, and the SF₆ bonding explanation.
+
+### Remaining acceptance work
+
+These fixes improve selected high-risk explanations; they do not complete the chemistry audit. The full molecular catalogue still needs a reference-by-reference review. Numerical validation of every simulation, a complete current REB S1–S6 outcome crosswalk, screen-reader and keyboard testing, mobile/browser workflows, storage-denial handling, and deployed-site verification remain open. The latest branch-head CI run must pass before this follow-up is considered validated.
