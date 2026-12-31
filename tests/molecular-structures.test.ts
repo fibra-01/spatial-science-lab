@@ -36,7 +36,7 @@ describe("3D molecular structure catalogue", () => {
         expect(atomIds.has(item.a), `${structure.id}: missing atom ${item.a}`).toBe(true);
         expect(atomIds.has(item.b), `${structure.id}: missing atom ${item.b}`).toBe(true);
         expect(item.a).not.toBe(item.b);
-        expect([1, 1.5, 2, 2.5, 3]).toContain(item.order);
+        expect([1, 1.25, 1.33, 1.5, 2, 2.5, 3]).toContain(item.order);
 
         const key = [item.a, item.b].sort().join("--");
         expect(seenBonds.has(key), `${structure.id}: duplicate bond ${key}`).toBe(false);
@@ -84,6 +84,17 @@ describe("3D molecular structure catalogue", () => {
     expect(orders("nitrogen-dioxide")).toEqual([1.5, 1.5]);
     expect(orders("nitrous-oxide")).toEqual([2.5, 1.5]);
     expect(orders("benzene")?.slice(0, 6)).toEqual([1.5, 1.5, 1.5, 1.5, 1.5, 1.5]);
+  });
+
+  it("preserves fractional resonance orders in polyatomic ions and nitric acid", () => {
+    const byId = new Map(STRUCTURES.map((structure) => [structure.id, structure]));
+    const orders = (id: string) => byId.get(id)?.bonds.map((item) => item.order);
+
+    expect(orders("carbonate")).toEqual([1.33, 1.33, 1.33]);
+    expect(orders("nitrate")).toEqual([1.33, 1.33, 1.33]);
+    expect(orders("sulfate")).toEqual([1.5, 1.5, 1.5, 1.5]);
+    expect(orders("phosphate")).toEqual([1.25, 1.25, 1.25, 1.25]);
+    expect(orders("nitric-acid")?.slice(0, 3)).toEqual([1.5, 1.5, 1]);
   });
 
   it("does not contain zero-length bonds", () => {
