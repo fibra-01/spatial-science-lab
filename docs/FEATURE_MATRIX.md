@@ -136,3 +136,10 @@ The crosswalk is an implementation backlog, not evidence of complete alignment. 
 - Added **Circular Motion, Moments and Equilibrium** (S5–S6): angular speed, period/frequency, centripetal acceleration and resultant force, moments, centre of gravity, stability and static equilibrium.
 - Added **Simple Harmonic Motion, Superposition and Interference** (S5–S6): SHM equations and phase relationships, mass-spring and small-angle pendulum periods, superposition, constructive/destructive interference, standing waves and diffraction.
 - Both lessons include worked calculations, guided practice, quizzes, real-world applications and misconception corrections. The REB crosswalk remains Partial pending full unit-level mapping and teacher review.
+
+
+### Mathematics gap closure — sets, counting and complex numbers
+
+- Added **Sets, Venn Diagrams and Counting Principles** (S1–S3): set notation and operations, Venn diagrams, union formula, addition/multiplication principles, permutations and combinations.
+- Added **Complex Numbers and the Argand Plane** (S6 Core): complex arithmetic, conjugates, modulus, argument, geometric representation and quadratic equations with non-real roots.
+- Both lessons include worked examples, guided practice, quizzes, real-world applications and misconception corrections. The crosswalk remains Partial pending exact REB unit mapping and teacher review; complex numbers are explicitly marked as S6 Core content rather than a universal Basic pathway requirement.
