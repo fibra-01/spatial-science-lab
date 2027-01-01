@@ -55,6 +55,7 @@ function NeuronLab() {
 
   const z = w1 * x1 + w2 * x2 + bias;
   const output = activate(activation, z);
+  const outputRange = activation === "relu" ? "0 to ∞" : activation === "sigmoid" ? "0 to 1" : "−1 to 1";
 
   return (
     <SimCard
@@ -122,7 +123,7 @@ function NeuronLab() {
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <Stat label="Weighted sum z" value={round(z, 3)} accent={accent} />
             <Stat label="Activation output" value={round(output, 3)} accent={accent} />
-            <Stat label="Firing?" value={output > 0.5 ? "Active / high" : output > 0 ? "Weak" : "Inactive"} accent={accent} />
+            <Stat label="Output range" value={outputRange} accent={accent} />
           </div>
           <div className="mt-3 space-y-2">
             <FormulaBox>

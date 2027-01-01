@@ -92,6 +92,7 @@ const SIMULATION_LABELS: Record<string, string> = {
   dna: "DNA transcription and translation lab",
   "body-explorer": "Human body organ-system explorer",
   ecosystem: "Ecosystem energy pyramid",
+  "classification-key": "Dichotomous identification key",
   "atom-builder": "Atom builder",
   "periodic-table": "Periodic table explorer",
   "molecule-gallery": "3D molecular shapes gallery",
@@ -115,6 +116,8 @@ const SIMULATION_LABELS: Record<string, string> = {
   "lens-mirror": "Lens and mirror image bench",
   ohm: "Ohm's law relationship explorer",
   units: "Physical quantities and unit converter",
+  "circular-motion": "Circular motion and moments lab",
+  "shm-interference": "SHM and wave interference lab",
   "function-graph": "Function graph explorer",
   "vector-matrix": "Vectors and matrices lab",
   triangle: "Right-triangle trigonometry lab",
@@ -125,6 +128,7 @@ const SIMULATION_LABELS: Record<string, string> = {
   geometry: "Geometry and mensuration bench",
   statistics: "Descriptive statistics explorer",
   sequences: "Sequences and series explorer",
+  "complex-plane": "Complex numbers Argand plane lab",
   neuron: "Artificial neuron explorer",
   classifier: "Perceptron classifier trainer",
   nlp: "Tokenisation and next-token prediction lab",
@@ -145,6 +149,7 @@ const SIMULATION_ORDER: Record<string, string[]> = {
     "dna",
     "body-explorer",
     "ecosystem",
+    "classification-key",
   ],
   chemistry: [
     "atom-builder",
@@ -172,6 +177,8 @@ const SIMULATION_ORDER: Record<string, string[]> = {
     "lens-mirror",
     "ohm",
     "units",
+    "circular-motion",
+    "shm-interference",
   ],
   mathematics: [
     "function-graph",
@@ -184,6 +191,7 @@ const SIMULATION_ORDER: Record<string, string[]> = {
     "geometry",
     "statistics",
     "sequences",
+    "complex-plane",
   ],
   ai: [
     "neuron",
@@ -214,7 +222,7 @@ const STOP_WORDS = new Set([
   "we", "us", "our", "you", "your", "i", "me", "my", "he", "she", "his", "her", "what", "which",
   "who", "whom", "whose", "when", "where", "why", "how", "please", "explain", "tell", "give", "show",
   "help", "understand", "learn", "study", "topic", "concept", "simply", "simple", "short", "briefly",
-  "more", "some", "any", "also", "very", "just", "like", "into", "than", "there", "here", "use",
+  "more", "some", "any", "also", "very", "just", "again", "like", "into", "than", "there", "here", "use",
   "used", "using", "between", "difference", "compare", "describe", "define", "meaning", "mean",
   "work", "works", "working", "find", "want", "need", "know", "thing", "things", "video", "lesson",
 ]);

@@ -14,7 +14,7 @@ import {
   Box,
   type LucideIcon,
 } from "lucide-react";
-import { calculateTitrationPH } from "@/lib/chemistry/ph";
+import { calculateBufferPH, calculateSaltHydrolysisPH, calculateTitrationPH, type SaltHydrolysisType } from "@/lib/chemistry/ph";
 import { SIMULATION_CATALOG } from "@/data/labs/simulationCatalog";
 import { SUBSTANCES, SUBSTANCE_CATEGORY_META } from "@/data/chemistry/substances";
 import { ELEMENTS as PERIODIC_ELEMENTS, ELEMENT_CATEGORY_META } from "@/data/chemistry/elements";
@@ -758,6 +758,15 @@ function PhLab() {
   const [acidVolume, setAcidVolume] = useState(25);
   const [baseVolume, setBaseVolume] = useState(20);
   const [baseConcentration, setBaseConcentration] = useState(0.1);
+  const [bufferPKa, setBufferPKa] = useState(4.76);
+  const [bufferAcidMoles, setBufferAcidMoles] = useState(0.5);
+  const [bufferBaseMoles, setBufferBaseMoles] = useState(0.5);
+  const [bufferAddedAcidMoles, setBufferAddedAcidMoles] = useState(0.1);
+  const [saltType, setSaltType] = useState<SaltHydrolysisType>("weak-acid-strong-base");
+  const [saltConcentration, setSaltConcentration] = useState(0.1);
+  const [saltPKaPKb, setSaltPKaPKb] = useState(4.76);
+  const saltResult = calculateSaltHydrolysisPH(saltType, saltConcentration, saltPKaPKb);
+  const bufferResult = calculateBufferPH(bufferPKa, bufferAcidMoles, bufferBaseMoles, bufferAddedAcidMoles);
 
   const acidConcentration = 0.1;
   const molesAcid = (acidVolume / 1000) * acidConcentration;
@@ -911,6 +920,95 @@ function PhLab() {
                   : "Base is in excess, so the solution is alkaline. Reduce the base volume to approach the neutralisation point."}
             </Note>
           </div>
+        </div>
+      </div>
+
+      <div className="mt-6 border-t border-[#eee9df] pt-5">
+        <h3 className="text-sm font-semibold text-[#41443e]">Buffer capacity explorer</h3>
+        <p className="mt-1 text-xs leading-5 text-[#77776f]">Model an acidic buffer using the Henderson–Hasselbalch equation. A positive addition is strong acid; a negative addition represents strong base. This is a simplified mole-ratio model.</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="space-y-3">
+            <Control label="pKa of weak acid" value={bufferPKa} display={bufferPKa.toFixed(2)} min={3} max={6} step={0.05} onChange={setBufferPKa} accent={accent} />
+            <Control label="Weak acid amount" value={bufferAcidMoles} display={bufferAcidMoles.toFixed(2) + " mol"} min={0.5} max={1.5} step={0.05} onChange={setBufferAcidMoles} accent={accent} />
+          </div>
+          <div className="space-y-3">
+            <Control label="Conjugate base amount" value={bufferBaseMoles} display={bufferBaseMoles.toFixed(2) + " mol"} min={0.5} max={1.5} step={0.05} onChange={setBufferBaseMoles} accent={accent} />
+            <Control label="Added strong acid / base" value={bufferAddedAcidMoles} display={(bufferAddedAcidMoles > 0 ? "+" : "") + bufferAddedAcidMoles.toFixed(2) + " mol"} min={-0.4} max={0.4} step={0.05} onChange={setBufferAddedAcidMoles} accent={accent} />
+          </div>
+        </div>
+        {bufferResult ? (
+          <>
+            <div className="mt-4">
+              <FormulaBox>
+                pH = pKa + log₁₀([A⁻]/[HA])
+                <br />
+                Initial pH = {bufferResult.initialPH.toFixed(2)}
+                <br />
+                After addition = {bufferResult.finalPH.toFixed(2)}
+              </FormulaBox>
+            </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              <Stat label="Initial pH" value={bufferResult.initialPH.toFixed(2)} accent={accent} />
+              <Stat label="Final pH" value={bufferResult.finalPH.toFixed(2)} accent={accent} />
+              <Stat label="pH change" value={(bufferResult.changePH > 0 ? "+" : "") + bufferResult.changePH.toFixed(2)} accent={accent} />
+            </div>
+            <Note tone="sage">
+              {Math.abs(bufferResult.changePH) < 0.3
+                ? "The buffer limits the pH change in this model. Its capacity is finite and depends on the amounts of both buffer components."
+                : "The pH changes noticeably. Increasing the amounts of both buffer components can increase buffer capacity while preserving their ratio."}
+            </Note>
+          </>
+        ) : (
+          <div className="mt-4">
+            <Note tone="gold">The added acid or base has exhausted one buffer component. The Henderson–Hasselbalch buffer model is no longer valid for this setting.</Note>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-6 border-t border-[#eee9df] pt-5">
+        <h3 className="text-sm font-semibold text-[#41443e]">Salt hydrolysis explorer</h3>
+        <p className="mt-1 text-xs leading-5 text-[#77776f]">Compare how ions from different acid/base combinations can change solution pH. This is a simplified equilibrium model at 25 °C.</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="space-y-3">
+            <SelectControl
+              label="Salt type"
+              value={saltType}
+              onChange={(value) => setSaltType(value as SaltHydrolysisType)}
+              options={[
+                { value: "strong-acid-strong-base", label: "Strong acid + strong base" },
+                { value: "weak-acid-strong-base", label: "Weak acid + strong base" },
+                { value: "strong-acid-weak-base", label: "Strong acid + weak base" },
+              ]}
+            />
+            <Control label="Salt concentration" value={saltConcentration} display={saltConcentration.toFixed(2) + " mol/L"} min={0.01} max={1} step={0.01} onChange={setSaltConcentration} accent={accent} />
+          </div>
+          {saltType !== "strong-acid-strong-base" ? (
+            <Control
+              label={saltType === "weak-acid-strong-base" ? "pKa of parent weak acid" : "pKb of parent weak base"}
+              value={saltPKaPKb}
+              display={saltPKaPKb.toFixed(2)}
+              min={3}
+              max={8}
+              step={0.05}
+              onChange={setSaltPKaPKb}
+              accent={accent}
+            />
+          ) : (
+            <div className="rounded-2xl border border-[#eee9df] bg-[#fbfaf7] p-4 text-sm text-[#77776f]">
+              A salt from a strong acid and strong base is approximately neutral at 25 °C in this idealised model.
+            </div>
+          )}
+        </div>
+        {saltResult ? (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Stat label="Estimated pH" value={saltResult.pH.toFixed(2)} accent={accent} />
+            <Stat label="Solution character" value={saltResult.classification} accent={accent} />
+          </div>
+        ) : (
+          <div className="mt-4"><Note tone="gold">The selected values are outside the model&apos;s valid range.</Note></div>
+        )}
+        <div className="mt-3">
+          <Note tone="sage">The weak-ion calculation uses a simple equilibrium approximation and neglects activity effects and water autoionisation. It is for learning acid/base reasoning, not for predicting every real salt solution.</Note>
         </div>
       </div>
     </SimCard>

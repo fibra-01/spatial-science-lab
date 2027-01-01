@@ -17,6 +17,7 @@ import SimulationWorkbench, {
   type SimulationSelectionProps,
 } from "../SimulationWorkbench";
 import { Control, FormulaBox, Note, SelectControl, SimCard, Stat } from "./SimUI";
+import { ComplexPlaneLab } from "./MathTopicLabs";
 import {
   EquationSolverLab,
   GeometryLab,
@@ -1180,16 +1181,21 @@ const SIMULATION_CONTENT: Record<
   geometry: { icon: Triangle, element: <GeometryLab /> },
   statistics: { icon: ChartBar, element: <StatisticsLab /> },
   sequences: { icon: TrendingUp, element: <SequencesLab /> },
+  "complex-plane": { icon: Calculator, element: <ComplexPlaneLab /> },
 };
 
 export default function MathSimulations({
   selectedSimulationId,
   onSimulationSelect,
+  hiddenSimulationIds = [],
 }: SimulationSelectionProps) {
-  const items: SimulationItem[] = SIMULATION_CATALOG.mathematics.map((simulation) => ({
-    ...simulation,
-    ...SIMULATION_CONTENT[simulation.id],
-  }));
+  const hiddenIds = new Set(hiddenSimulationIds);
+  const items: SimulationItem[] = SIMULATION_CATALOG.mathematics
+    .filter((simulation) => !hiddenIds.has(simulation.id))
+    .map((simulation) => ({
+      ...simulation,
+      ...SIMULATION_CONTENT[simulation.id],
+    }));
 
   return (
     <SimulationWorkbench

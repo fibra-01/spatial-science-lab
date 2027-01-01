@@ -20,6 +20,7 @@ const SUBJECT_TO_LAB: Record<string, LabId | undefined> = {
   "AI Science": "ai",
 };
 const MAX_QUESTION_LENGTH = 1000;
+const MAX_BODY_BYTES = 8192;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 8;
 const requestsByAddress = new Map<string, { count: number; resetAt: number }>();
@@ -31,6 +32,12 @@ function isRateLimited(request: Request) {
   const current = requestsByAddress.get(address);
 
   if (!current || current.resetAt <= now) {
+    if (requestsByAddress.size >= 1000) {
+      for (const [key, limit] of requestsByAddress) {
+        if (limit.resetAt <= now) requestsByAddress.delete(key);
+      }
+      if (requestsByAddress.size >= 1000) return true;
+    }
     requestsByAddress.set(address, { count: 1, resetAt: now + RATE_WINDOW_MS });
     return false;
   }
@@ -46,6 +53,49 @@ function isRateLimited(request: Request) {
     }
   }
   return false;
+}
+
+
+async function readLimitedJson(
+  request: Request,
+): Promise<{ ok: true; payload: unknown } | { ok: false; status: 400 | 413 }> {
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength && Number(declaredLength) > MAX_BODY_BYTES) {
+    return { ok: false, status: 413 };
+  }
+
+  const reader = request.body?.getReader();
+  if (!reader) return { ok: false, status: 400 };
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        return { ok: false, status: 413 };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { ok: false, status: 400 };
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return { ok: true, payload: JSON.parse(new TextDecoder().decode(bytes)) as unknown };
+  } catch {
+    return { ok: false, status: 400 };
+  }
 }
 
 function extractAnswer(payload: unknown): string | null {
@@ -68,12 +118,18 @@ function extractAnswer(payload: unknown): string | null {
 }
 
 export async function POST(request: Request) {
-  let payload: unknown;
-  try {
-    payload = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Send a valid JSON request." }, { status: 400 });
+  const parsedBody = await readLimitedJson(request);
+  if (!parsedBody.ok) {
+    return NextResponse.json(
+      {
+        error: parsedBody.status === 413
+          ? "The tutor request is too large."
+          : "Send a valid JSON request.",
+      },
+      { status: parsedBody.status },
+    );
   }
+  const payload = parsedBody.payload;
 
   if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
     return NextResponse.json({ error: "Send a subject and a question." }, { status: 400 });
@@ -100,7 +156,7 @@ export async function POST(request: Request) {
   if (isRateLimited(request)) {
     return NextResponse.json(
       { error: "Too many tutor questions. Please try again in a few minutes." },
-      { status: 429 },
+      { status: 429, headers: { "Retry-After": String(RATE_WINDOW_MS / 1000) } },
     );
   }
 

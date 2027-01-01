@@ -123,6 +123,7 @@ function attachStorageListener(): void {
   storageListenerAttached = true;
   window.addEventListener("storage", (event) => {
     if (
+      event.key !== null &&
       event.key !== PROGRESS_STORAGE_KEY &&
       !LAB_IDS.some(
         (labId) =>

@@ -44,6 +44,11 @@ export const SIMULATION_CATALOG = {
       blurb: "Organs, functions and homeostasis by organ system.",
     },
     {
+      id: "classification-key",
+      label: "Dichotomous key",
+      blurb: "Identify broad organism groups through observable features.",
+    },
+    {
       id: "ecosystem",
       label: "Energy pyramid",
       blurb: "Trophic levels and the 10% energy rule.",
@@ -163,6 +168,16 @@ export const SIMULATION_CATALOG = {
       blurb: "Relate voltage, current, resistance and power.",
     },
     {
+      id: "circular-motion",
+      label: "Circular motion & moments",
+      blurb: "Centripetal force and rotational equilibrium.",
+    },
+    {
+      id: "shm-interference",
+      label: "SHM & wave interference",
+      blurb: "Oscillation, superposition and diffraction.",
+    },
+    {
       id: "units",
       label: "Unit converter",
       blurb: "Convert length, mass, time, speed and energy.",
@@ -213,6 +228,11 @@ export const SIMULATION_CATALOG = {
       id: "statistics",
       label: "Statistics explorer",
       blurb: "Mean, median, quartiles and frequency chart.",
+    },
+    {
+      id: "complex-plane",
+      label: "Complex plane",
+      blurb: "Plot complex numbers, conjugates, modulus and argument.",
     },
     {
       id: "sequences",

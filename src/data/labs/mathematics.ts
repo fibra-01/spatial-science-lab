@@ -1162,5 +1162,160 @@ export const mathematicsLab: LabData = {
         },
       ],
     },
+    {
+      id: "sets-counting",
+      title: "Sets, Venn Diagrams and Counting Principles",
+      level: "Foundation",
+      stage: "S1–S3 (REB 2026)",
+      duration: "40 min",
+      summary: "Use set notation and Venn diagrams to describe relationships, then apply systematic counting, permutations and combinations to finite problems.",
+      objectives: [
+        "Represent sets using roster and set-builder notation.",
+        "Use union, intersection, complement, subset and universal-set notation.",
+        "Interpret and complete two-set and three-set Venn diagrams.",
+        "Apply the addition and multiplication counting principles.",
+        "Distinguish ordered arrangements from unordered selections.",
+        "Calculate simple permutations and combinations and explain which is appropriate.",
+        "Represent simple propositions using negation, conjunction, disjunction and implication.",
+        "Construct and interpret truth tables for compound statements."
+      ],
+      sections: [
+        { heading: "Sets and notation", body: "A set is a well-defined collection of distinct objects. A set can be described by listing its elements or by stating a rule that identifies them. The universal set U contains all objects being considered. The empty set ∅ has no elements. If every element of A belongs to B, A is a subset of B.", formula: "A ⊆ B;  ∅;  n(A) = number of elements in A" },
+        { heading: "Union, intersection and complement", body: "The union A ∪ B contains elements in A or B or both. The intersection A ∩ B contains elements common to both sets. The complement A′ contains elements in the universal set that are not in A. A clear Venn diagram helps prevent double-counting.", formula: "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)" },
+        { heading: "Venn diagrams and counting elements", body: "In a two-set Venn diagram, place the intersection first, then the elements in only A and only B, and finally those outside both sets. For three sets, carefully account for the central three-way intersection before filling pair-only regions. The total in the universal set includes every region, including the outside region." },
+        { heading: "Addition and multiplication principles", body: "If a task can be completed by one of several mutually exclusive alternatives, add the numbers of ways. If a task consists of successive independent choices, multiply the number of options at each stage. Check whether choices are restricted or repeated before multiplying.", formula: "Successive choices: n₁ × n₂ × … × nₖ" },
+        { heading: "Permutations and combinations", body: "A permutation is an arrangement in which order matters. A combination is a selection in which order does not matter. For n distinct objects chosen r at a time, the number of permutations is n!/(n−r)! and the number of combinations is n!/[r!(n−r)!]. The factorial n! is the product of positive integers from 1 to n, with 0! = 1.", formula: "ⁿPᵣ = n!/(n−r)!;  ⁿCᵣ = n!/[r!(n−r)!]" },
+        { heading: "Mathematical logic and truth tables", body: "A proposition is a statement that is either true or false. The negation ¬p reverses its truth value. The conjunction p ∧ q is true only when both statements are true; the inclusive disjunction p ∨ q is true when at least one is true. The implication p → q is false only when p is true and q is false. A truth table lists all possible truth-value combinations and helps test compound statements. The converse q → p is not generally equivalent to p → q.", formula: "¬p;  p ∧ q;  p ∨ q;  p → q" },
+      ],
+      vocabulary: [
+        { term: "Universal set", meaning: "The complete collection of elements under consideration." },
+        { term: "Subset", meaning: "A set whose every element is also in another set." },
+        { term: "Union", meaning: "Set containing elements in either or both of two sets." },
+        { term: "Intersection", meaning: "Set containing elements common to two or more sets." },
+        { term: "Complement", meaning: "Elements in the universal set that are not in a specified set." },
+        { term: "Permutation", meaning: "An ordered arrangement of selected objects." },
+        { term: "Combination", meaning: "An unordered selection of objects." },
+        { term: "Factorial", meaning: "Product of the positive integers up to a given whole number." },
+        { term: "Proposition", meaning: "A statement that has a definite truth value, true or false." },
+        { term: "Negation", meaning: "Logical operation that reverses the truth value of a proposition." },
+        { term: "Conjunction", meaning: "Compound statement that is true only when both component propositions are true." },
+        { term: "Disjunction", meaning: "Inclusive OR statement that is true when at least one component proposition is true." },
+        { term: "Implication", meaning: "Conditional statement p → q, false only when p is true and q is false." }
+      ],
+      workedExamples: [
+        { title: "Using a two-set Venn diagram", problem: "In a group of 40 learners, 22 study Biology, 18 study Chemistry and 7 study both. How many study at least one subject, and how many study neither?", steps: ["Use n(B ∪ C) = n(B) + n(C) − n(B ∩ C).", "n(B ∪ C) = 22 + 18 − 7 = 33.", "Neither = 40 − 33 = 7."], answer: "33 study at least one subject; 7 study neither." },
+        {
+          title: "Evaluating a logical implication",
+          problem: "Let p mean 'a whole number is divisible by 4' and q mean 'the number is even'. Is p → q true for n = 12 and n = 10?",
+          steps: [
+            "For n = 12, p is true and q is true, so p → q is true.",
+            "For n = 10, p is false and q is true.",
+            "An implication with a false antecedent is true in a truth table."
+          ],
+          answer: "The implication is true for both 12 and 10; 10 does not satisfy p, so it does not disprove p → q."
+        },
+        { title: "Choosing a committee", problem: "How many different committees of 3 learners can be selected from 8 learners if order does not matter?", steps: ["Order does not matter, so use combinations.", "⁸C₃ = 8!/[3!5!].", "Simplify to (8 × 7 × 6)/(3 × 2 × 1) = 56."], answer: "There are 56 possible committees." }
+      ],
+      guidedPractice: [
+        { prompt: "A code consists of one letter chosen from A, B, C, D followed by one digit from 0 to 9. Repetition is allowed. How many codes are possible?", hint: "There are two successive choices; multiply their numbers of options.", solution: "4 × 10 = 40 possible codes." }
+      ],
+      quiz: [
+        { id: "math-sets-1", question: "What does A ∩ B represent?", options: ["Elements in A or B", "Elements common to A and B", "Elements outside A", "All elements in the universal set"], answer: 1, explanation: "The intersection contains elements that belong to both sets." },
+        { id: "math-sets-2", question: "When should a combination be used?", options: ["When order matters", "When selecting without regard to order", "Only when repetition is allowed", "Only for two objects"], answer: 1, explanation: "A combination counts selections where changing the order does not create a new outcome." },
+        { id: "math-sets-3", question: "If two successive choices have 3 and 5 options, how many outcomes are possible when every pairing is allowed?", options: ["8", "15", "2", "35"], answer: 1, explanation: "The multiplication principle gives 3 × 5 = 15 outcomes." },
+        { id: "math-sets-4", question: "When is an implication p → q false?", options: ["When p and q are both true", "When p is false and q is true", "When p is true and q is false", "When both are false"], answer: 2, explanation: "A conditional p → q is false only when its antecedent p is true and its consequent q is false." }
+      ]
+    },
+    {
+      id: "complex-numbers",
+      simulationId: "complex-plane",
+      title: "Complex Numbers and the Argand Plane",
+      level: "Advanced",
+      stage: "S6 Core (REB 2026)",
+      duration: "45 min",
+      summary: "Represent complex numbers algebraically and geometrically, perform operations, calculate modulus and argument, and solve basic quadratic equations with non-real roots.",
+      objectives: [
+        "Define the imaginary unit and express a complex number in a + bi form.",
+        "Add, subtract and multiply complex numbers.",
+        "Divide complex numbers using the complex conjugate.",
+        "Represent complex numbers on an Argand diagram.",
+        "Calculate modulus and argument and interpret them geometrically.",
+        "Solve quadratic equations that have complex roots."
+      ],
+      sections: [
+        { heading: "The imaginary unit and complex-number form", body: "The imaginary unit i is defined by i² = −1. A complex number is written z = a + bi, where a is the real part and b is the imaginary part. Real numbers have b = 0, while purely imaginary numbers have a = 0. Powers of i repeat in a cycle of four.", formula: "i² = −1;  i³ = −i;  i⁴ = 1;  z = a + bi" },
+        { heading: "Operations with complex numbers", body: "Add and subtract complex numbers by collecting real and imaginary parts separately. Multiply by expanding brackets and replacing i² with −1. For division, multiply numerator and denominator by the conjugate of the denominator so the denominator becomes real.", formula: "(a + bi)(c + di) = (ac − bd) + (ad + bc)i" },
+        { heading: "Conjugate and modulus", body: "The complex conjugate of z = a + bi is z̄ = a − bi. The product z z̄ = a² + b² is real and non-negative. The modulus is the distance from the origin to the point representing z on the Argand plane.", formula: "z̄ = a − bi;  |z| = √(a² + b²)" },
+        { heading: "The Argand plane and argument", body: "The Argand plane represents the real part on the horizontal axis and the imaginary part on the vertical axis. The complex number a + bi is plotted as the point (a, b). The argument is the angle measured from the positive real axis to the line joining the origin to the point; choose the correct quadrant rather than relying on the tangent ratio alone.", formula: "arg(z) = θ;  tan θ = b/a (with quadrant considered)" },
+        { heading: "Complex roots of quadratic equations", body: "A quadratic with negative discriminant has no real roots but has a pair of complex conjugate roots when its coefficients are real. Use the quadratic formula and simplify square roots of negative numbers using i. Complex numbers extend the number system so polynomial equations can be solved consistently.", formula: "x = [−b ± √(b² − 4ac)]/(2a)" }
+      ],
+      vocabulary: [
+        { term: "Imaginary unit", meaning: "The number i defined by i² = −1." },
+        { term: "Complex number", meaning: "A number expressible as a + bi with real a and b." },
+        { term: "Conjugate", meaning: "For a + bi, the conjugate is a − bi." },
+        { term: "Modulus", meaning: "Distance of a complex number from the origin on the Argand plane." },
+        { term: "Argument", meaning: "Angle from the positive real axis to the complex number's position vector." },
+        { term: "Argand plane", meaning: "A coordinate plane used to represent real and imaginary parts." }
+      ],
+      workedExamples: [
+        { title: "Multiplying complex numbers", problem: "Calculate (2 + 3i)(1 − 2i).", steps: ["Expand: 2 − 4i + 3i − 6i².", "Use i² = −1, so −6i² = +6.", "Collect real and imaginary parts: 8 − i."], answer: "8 − i." },
+        { title: "Finding modulus and conjugate", problem: "For z = 3 − 4i, find its conjugate and modulus.", steps: ["Change the sign of the imaginary part to get the conjugate: 3 + 4i.", "Use |z| = √(a² + b²).", "|z| = √(3² + (−4)²) = √25 = 5."], answer: "Conjugate = 3 + 4i; modulus = 5." }
+      ],
+      guidedPractice: [
+        { prompt: "Solve x² + 4x + 13 = 0, giving your answers in a + bi form.", hint: "Use the quadratic formula; the discriminant is negative.", solution: "x = [−4 ± √(16 − 52)]/2 = [−4 ± √(−36)]/2 = −2 ± 3i." }
+      ],
+      quiz: [
+        { id: "math-complex-1", question: "What is i²?", options: ["1", "−1", "i", "−i"], answer: 1, explanation: "The imaginary unit is defined by i² = −1." },
+        { id: "math-complex-2", question: "What is the conjugate of 5 + 2i?", options: ["−5 + 2i", "5 − 2i", "−5 − 2i", "2 + 5i"], answer: 1, explanation: "The conjugate keeps the real part and changes the sign of the imaginary part." },
+        { id: "math-complex-3", question: "What is the modulus of 6 + 8i?", options: ["10", "14", "2", "100"], answer: 0, explanation: "|z| = √(6² + 8²) = √100 = 10." }
+      ]
+    },
+    {
+      id: "probability-distributions",
+      title: "Conditional Probability and Random Variables",
+      level: "Advanced",
+      stage: "S5–S6 Core (REB 2026)",
+      duration: "50 min",
+      simulationId: "probability",
+      summary: "Use conditional probability, discrete random variables, expectation and standard probability distributions to model uncertain outcomes.",
+      objectives: [
+        "Distinguish mutually exclusive and independent events.",
+        "Calculate conditional probabilities from tables, tree diagrams and set relationships.",
+        "Use the multiplication rule and recognise when events are dependent.",
+        "Define a discrete random variable and construct its probability distribution.",
+        "Calculate the expectation and variance of a discrete random variable.",
+        "Identify suitable binomial and normal distribution models and state their assumptions."
+      ],
+      sections: [
+        { heading: "Events, independence and conditional probability", body: "The probability of an event A given that B has occurred is written P(A|B). It is calculated by restricting attention to outcomes in B. Events A and B are independent when learning that B occurred does not change the probability of A. Mutually exclusive events cannot occur together; they are not generally independent unless one event has probability zero.", formula: "P(A|B) = P(A ∩ B)/P(B), for P(B) > 0" },
+        { heading: "Multiplication rule and tree diagrams", body: "The multiplication rule connects joint and conditional probabilities. For a sequence of events, multiply along a branch of a probability tree, then add the probabilities of mutually exclusive branches that satisfy the required outcome. For independent events, the conditional probability equals the original probability. For sampling without replacement, probabilities usually change after each selection.", formula: "P(A ∩ B) = P(A)P(B|A)" },
+        { heading: "Discrete random variables", body: "A random variable assigns a numerical value to each outcome of a random process. A discrete random variable takes a countable set of possible values. A probability distribution lists each value and its probability. All probabilities must be between zero and one and their total must equal one.", formula: "ΣP(X = x) = 1" },
+        { heading: "Expectation and variance", body: "The expected value is the long-run average value over many repetitions, not a promise about the next result. For a discrete variable, multiply each possible value by its probability and add. Variance measures spread around the expected value; standard deviation is the square root of variance.", formula: "E(X) = ΣxP(X=x);  Var(X) = E(X²) − [E(X)]²" },
+        { heading: "Binomial distribution", body: "A binomial model counts the number of successes in a fixed number n of independent trials, each with the same success probability p. Each trial has two outcomes for the model, and the trials must satisfy the independence and constant-probability assumptions. If these assumptions do not hold, a binomial model may be inappropriate.", formula: "P(X = r) = ⁿCᵣ pʳ(1−p)ⁿ⁻ʳ;  E(X)=np;  Var(X)=np(1−p)" },
+        { heading: "Normal distribution and model choice", body: "The normal distribution is a continuous, symmetric, bell-shaped model described by its mean μ and standard deviation σ. Standardisation converts a value to a z-score, measuring how many standard deviations it lies from the mean. A model should be chosen because its assumptions fit the context, not simply because it makes a calculation convenient.", formula: "z = (x − μ)/σ" }
+      ],
+      vocabulary: [
+        { term: "Conditional probability", meaning: "Probability of an event when another event is known to have occurred." },
+        { term: "Independent events", meaning: "Events where the occurrence of one does not change the probability of the other." },
+        { term: "Random variable", meaning: "A numerical value assigned to each outcome of a random process." },
+        { term: "Probability distribution", meaning: "A listing or model of the possible values of a random variable and their probabilities." },
+        { term: "Expectation", meaning: "The probability-weighted long-run average value of a random variable." },
+        { term: "Variance", meaning: "A measure of the spread of a random variable around its expected value." },
+        { term: "Binomial distribution", meaning: "Distribution for the number of successes in a fixed number of independent, identical-probability trials." },
+        { term: "Normal distribution", meaning: "A continuous symmetric distribution described by its mean and standard deviation." }
+      ],
+      workedExamples: [
+        { title: "Conditional probability without replacement", problem: "A bag contains 3 red and 2 blue counters. Two counters are selected without replacement. Given that the first is red, what is the probability that the second is red?", steps: ["After a red counter is selected, 2 red and 2 blue counters remain.", "There are 4 counters remaining, of which 2 are red.", "P(second red | first red) = 2/4 = 1/2."], answer: "The conditional probability is 1/2." },
+        { title: "Expected value of a discrete variable", problem: "A random variable X takes values 0, 1 and 2 with probabilities 0.2, 0.5 and 0.3. Find E(X).", steps: ["Use E(X) = ΣxP(X=x).", "E(X) = 0(0.2) + 1(0.5) + 2(0.3).", "E(X) = 0 + 0.5 + 0.6 = 1.1."], answer: "E(X) = 1.1." }
+      ],
+      guidedPractice: [
+        { prompt: "A fair coin is tossed 4 times. Let X be the number of heads. State n and p for a binomial model, then calculate the expected number of heads.", hint: "There are four independent trials, and the probability of a head on each trial is one half.", solution: "n = 4 and p = 0.5. E(X) = np = 4 × 0.5 = 2 heads." }
+      ],
+      quiz: [
+        { id: "math-prob-dist-1", question: "What does P(A|B) mean?", options: ["Probability of A and B both not occurring", "Probability of A given that B has occurred", "Probability of A or B only", "Probability that A and B are mutually exclusive"], answer: 1, explanation: "The vertical bar means 'given'; the sample space is restricted to outcomes where B occurred." },
+        { id: "math-prob-dist-2", question: "Which condition is required for a binomial model?", options: ["The success probability changes every trial", "Trials are independent with a constant success probability", "There must be three outcomes per trial", "The number of trials is unlimited"], answer: 1, explanation: "A binomial model requires a fixed number of independent trials with the same success probability and two model outcomes per trial." },
+        { id: "math-prob-dist-3", question: "What does the expected value represent?", options: ["The guaranteed result of the next trial", "The most likely individual outcome in every distribution", "The long-run probability-weighted average", "The largest possible value"], answer: 2, explanation: "Expectation is the long-run average over repeated trials, not a guaranteed next outcome." }
+      ]
+    },
   ]),
 };

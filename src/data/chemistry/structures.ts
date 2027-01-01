@@ -7,7 +7,7 @@ export type StructureAtom = {
 export type StructureBond = {
   a: string;
   b: string;
-  order: 1 | 2 | 3;
+  order: 1 | 1.25 | 1.33 | 1.5 | 2 | 2.5 | 3;
 };
 
 export type MoleculeStructure = {
@@ -120,7 +120,7 @@ function atom(id: string, element: string, position: V3): StructureAtom {
   return { id, element, position };
 }
 
-function bond(a: string, b: string, order: 1 | 2 | 3 = 1): StructureBond {
+function bond(a: string, b: string, order: 1 | 1.25 | 1.33 | 1.5 | 2 | 2.5 | 3 = 1): StructureBond {
   return { a, b, order };
 }
 
@@ -164,7 +164,7 @@ function bentAX2(
   terminal: string,
   length: number,
   angleDeg: number,
-  order: 1 | 2 = 1
+  order: 1 | 1.25 | 1.33 | 1.5 | 2 = 1
 ): MoleculeStructure {
   const half = (angleDeg / 2) * DEG;
   const x = length * Math.sin(half);
@@ -234,7 +234,7 @@ function benzeneRing(
     atoms.push(atom(ids[i], "C", pos));
   }
   for (let i = 0; i < 6; i += 1) {
-    bonds.push(bond(ids[i], ids[(i + 1) % 6], 1));
+    bonds.push(bond(ids[i], ids[(i + 1) % 6], 1.5));
   }
   // Hydrogen on carbons not substituted by the extra callback.
   const substituted = new Set<number>();
@@ -269,9 +269,9 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "H2",
       shape: "Linear",
       electronGeometry: "Linear",
-      bondAngles: ["H–H 180°"],
+      bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Non-polar",
-      hybridization: "s",
+      hybridization: "Not applicable (1s–1s orbital overlap)",
       notes: "Two hydrogen atoms share a pair of electrons in a single σ bond. Bond length 0.74 Å.",
     },
     "H",
@@ -285,9 +285,9 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "O2",
       shape: "Linear",
       electronGeometry: "Linear",
-      bondAngles: ["O=O 180°"],
+      bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Non-polar",
-      hybridization: "sp²",
+      hybridization: "Molecular orbital description (π* antibonding electrons)",
       notes: "A double bond (one σ and one π) joins the two oxygen atoms; bond length 1.208 Å.",
     },
     "O",
@@ -301,7 +301,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "N2",
       shape: "Linear",
       electronGeometry: "Linear",
-      bondAngles: ["N≡N 180°"],
+      bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Non-polar",
       hybridization: "sp",
       notes: "One σ bond and two π bonds give a very strong triple bond of length 1.098 Å.",
@@ -317,9 +317,9 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "F2",
       shape: "Linear",
       electronGeometry: "Linear",
-      bondAngles: ["F–F 180°"],
+      bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Non-polar",
-      hybridization: "p",
+      hybridization: "Not applicable (p-orbital overlap)",
       notes: "A single covalent bond of length 1.412 Å between two fluorine atoms.",
     },
     "F",
@@ -333,9 +333,9 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "Cl2",
       shape: "Linear",
       electronGeometry: "Linear",
-      bondAngles: ["Cl–Cl 180°"],
+      bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Non-polar",
-      hybridization: "p",
+      hybridization: "Not applicable (p-orbital overlap)",
       notes: "A single covalent bond of length 1.988 Å between two chlorine atoms.",
     },
     "Cl",
@@ -355,7 +355,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       notes: "The two O–O bonds are equivalent in the resonance hybrid (bond order 1.5, length 1.278 Å). One resonance form is drawn.",
     },
     [atom("O1", "O", [0, 0, 0]), atom("O2", "O", [1.278 * Math.sin(58.4 * DEG), 1.278 * Math.cos(58.4 * DEG), 0]), atom("O3", "O", [-1.278 * Math.sin(58.4 * DEG), 1.278 * Math.cos(58.4 * DEG), 0])],
-    [bond("O1", "O2", 2), bond("O1", "O3", 1)]
+    [bond("O1", "O2", 1.5), bond("O1", "O3", 1.5)]
   ),
   bentAX2(
     {
@@ -381,9 +381,9 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "HCl",
       shape: "Linear (diatomic)",
       electronGeometry: "Linear",
-      bondAngles: ["H–Cl 180°"],
+      bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Polar (dipole towards Cl)",
-      hybridization: "s–p σ",
+      hybridization: "Not applicable (1s–3p σ overlap)",
       notes: "A polar single bond of length 1.275 Å between hydrogen and chlorine.",
     },
     [atom("H1", "H", [0, 0, 0]), atom("Cl1", "Cl", [1.275, 0, 0])],
@@ -398,7 +398,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       electronGeometry: "Tetrahedral (two lone pairs on S)",
       bondAngles: ["H–S–H 92.1°"],
       polarity: "Polar",
-      hybridization: "sp³ (bent)",
+      hybridization: "Predominantly p-orbital bonding (simple hybridisation is limited)",
       notes: "S–H bonds are 1.336 Å. The angle is close to 90° because sulfur uses mainly p orbitals.",
     },
     "S",
@@ -454,9 +454,9 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "CO",
       shape: "Linear (diatomic)",
       electronGeometry: "Linear",
-      bondAngles: ["C≡O 180°"],
+      bondAngles: ["Not applicable (diatomic molecule)"],
       polarity: "Polar (small dipole)",
-      hybridization: "sp",
+      hybridization: "Molecular orbital description is preferred for this diatomic molecule",
       notes: "A triple bond of length 1.128 Å with one lone pair on each atom.",
     },
     [atom("C1", "C", [-0.564, 0, 0]), atom("O1", "O", [0.564, 0, 0])],
@@ -493,7 +493,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     "O",
     1.431,
     119.5,
-    2
+    1.5
   ),
   withMeta(
     {
@@ -502,10 +502,10 @@ export const STRUCTURES: MoleculeStructure[] = [
       formula: "SO3",
       shape: "Trigonal planar",
       electronGeometry: "Trigonal planar",
-      bondAngles: ["O=S=O 120°"],
+      bondAngles: ["O–S–O 120°"],
       polarity: "Non-polar (symmetrical)",
       hybridization: "sp²",
-      notes: "Three equivalent S–O bonds of 1.42 Å at 120° in a plane; the dipoles cancel.",
+      notes: "Three equivalent S–O bonds of 1.42 Å at 120° in a plane, represented by resonance contributors; the resonance hybrid has equivalent S–O bonds and the dipoles cancel.",
     },
     [
       atom("S1", "S", [0, 0, 0]),
@@ -513,7 +513,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       atom("O2", "O", [1.42 * Math.cos(120 * DEG), 1.42 * Math.sin(120 * DEG), 0]),
       atom("O3", "O", [1.42 * Math.cos(240 * DEG), 1.42 * Math.sin(240 * DEG), 0]),
     ],
-    [bond("S1", "O1", 2), bond("S1", "O2", 2), bond("S1", "O3", 2)]
+    [bond("S1", "O1", 1.5), bond("S1", "O2", 1.5), bond("S1", "O3", 1.5)]
   ),
   bentAX2(
     {
@@ -531,7 +531,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     "O",
     1.193,
     134.1,
-    2
+    1.5
   ),
   withMeta(
     {
@@ -546,7 +546,7 @@ export const STRUCTURES: MoleculeStructure[] = [
       notes: "Linear N–N–O arrangement (N–N 1.128 Å, N–O 1.184 Å). The bonding is a resonance hybrid of N≡N⁺–O⁻ and N⁻=N⁺=O.",
     },
     [atom("N1", "N", [-1.128, 0, 0]), atom("N2", "N", [0, 0, 0]), atom("O1", "O", [1.184, 0, 0])],
-    [bond("N1", "N2", 3), bond("N2", "O1", 1)]
+    [bond("N1", "N2", 2.5), bond("N2", "O1", 1.5)]
   ),
   (() => {
     // P4O10: tetrahedral P4 cage, six bridging O atoms, four terminal P=O groups.
@@ -639,8 +639,8 @@ export const STRUCTURES: MoleculeStructure[] = [
         electronGeometry: "Octahedral",
         bondAngles: ["F–S–F 90° (adjacent)", "F–S–F 180° (opposite)"],
         polarity: "Non-polar (symmetrical)",
-        hybridization: "sp³d²",
-        notes: "Six equivalent S–F bonds of 1.561 Å point to the corners of an octahedron; all bond dipoles cancel.",
+        hybridization: "Not assigned (octahedral molecular-orbital description)",
+        notes: "Six equivalent S–F bonds of 1.561 Å point to the corners of an octahedron; all bond dipoles cancel. The traditional sp³d² label is a geometrical shorthand, not a literal d-orbital hybridisation model.",
       },
       atoms,
       bonds
@@ -783,7 +783,7 @@ export const STRUCTURES: MoleculeStructure[] = [
         electronGeometry: "Tetrahedral (one lone pair on P)",
         bondAngles: ["H–P–H 93.5°"],
         polarity: "Polar (weakly)",
-        hybridization: "sp³",
+        hybridization: "Predominantly p-orbital bonding (simple hybridisation is limited)",
         notes: "P–H bonds are 1.42 Å. The bond angle is close to 90°, much smaller than ammonia's 107.8°.",
       },
       atoms,
@@ -1286,7 +1286,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     const o2 = v.scale(v.fromAngles(90, 210), 1.21);
     const o3 = v.scale(v.fromAngles(90, 330), 1.41);
     atoms.push(atom("O1", "O", o1), atom("O2", "O", o2), atom("O3", "O", o3));
-    bonds.push(bond("N1", "O1", 2), bond("N1", "O2", 2), bond("N1", "O3"));
+    bonds.push(bond("N1", "O1", 1.5), bond("N1", "O2", 1.5), bond("N1", "O3"));
     const ohDir = bentDirectionInPlane(v.norm(v.sub(n, o3)), 102, 0.97, [0, 0, 1]);
     atoms.push(atom("H1", "H", v.add(o3, ohDir)));
     bonds.push(bond("O3", "H1"));
@@ -1300,7 +1300,7 @@ export const STRUCTURES: MoleculeStructure[] = [
         bondAngles: ["O=N–O 120°", "N–O–H ≈ 102°"],
         polarity: "Polar (strong acid)",
         hybridization: "sp²",
-        notes: "N=O bonds are 1.21 Å and the N–O(H) bond is 1.41 Å in a planar arrangement around nitrogen.",
+        notes: "The two terminal N–O bonds are equivalent in the resonance hybrid (about 1.21 Å; bond order 1.5); the N–O(H) bond is longer (about 1.41 Å).",
       },
       atoms,
       bonds
@@ -1371,7 +1371,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     for (let i = 0; i < 3; i += 1) {
       const id = `O${i + 1}`;
       atoms.push(atom(id, "O", v.fromAngles(90, i * 120, 1.29)));
-      bonds.push(bond("C1", id));
+      bonds.push(bond("C1", id, 1.33));
     }
     return withMeta(
       {
@@ -1397,7 +1397,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     for (let i = 0; i < 3; i += 1) {
       const id = `O${i + 1}`;
       atoms.push(atom(id, "O", v.fromAngles(90, i * 120, 1.24)));
-      bonds.push(bond("N1", id));
+      bonds.push(bond("N1", id, 1.33));
     }
     return withMeta(
       {
@@ -1423,7 +1423,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     TETRA_UNIT.forEach((dir, index) => {
       const id = `O${index + 1}`;
       atoms.push(atom(id, "O", v.scale(dir, 1.49)));
-      bonds.push(bond("S1", id));
+      bonds.push(bond("S1", id, 1.5));
     });
     return withMeta(
       {
@@ -1449,7 +1449,7 @@ export const STRUCTURES: MoleculeStructure[] = [
     TETRA_UNIT.forEach((dir, index) => {
       const id = `O${index + 1}`;
       atoms.push(atom(id, "O", v.scale(dir, 1.54)));
-      bonds.push(bond("P1", id));
+      bonds.push(bond("P1", id, 1.25));
     });
     return withMeta(
       {
@@ -1462,7 +1462,7 @@ export const STRUCTURES: MoleculeStructure[] = [
         polarity: "Charged ion (3−)",
         hybridization: "sp³",
         charge: "3-",
-        notes: "A tetrahedral ion with four equivalent P–O bonds of about 1.54 Å; an important buffer and component of DNA and ATP.",
+        notes: "A tetrahedral ion with four equivalent P–O bonds of about 1.54 Å (average bond order 1.25 in a simple resonance description); an important buffer and component of DNA and ATP.",
       },
       atoms,
       bonds

@@ -94,8 +94,15 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       "Designing protected areas and restoring wetlands for biodiversity and water security.",
       "Sustainable fisheries and farming are guided by energy-flow and nutrient-cycling limits.",
       "Monitoring Lake Kivu and Rwanda's watersheds for nutrient pollution and invasive species.",
+      "Comparing Nyungwe's montane rainforest, Akagera's savannah-wetland mosaic and Volcanoes' high-altitude habitats helps connect biodiversity concepts to Rwanda's protected areas.",
+      "Wetland conservation supports habitat diversity, water storage and flood regulation in catchments.",
     ],
     misconceptions: [
+      {
+        claim: "All of Rwanda's protected areas contain the same habitats and species.",
+        correction:
+          "Rwanda contains distinct montane forests, savannahs, volcanic habitats, lakes and wetlands; each supports different communities and conservation needs.",
+      },
       {
         claim: "Energy cycles through an ecosystem like matter.",
         correction:
@@ -210,6 +217,7 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       "Radiocarbon dating uses radioactive isotopes such as carbon-14.",
       "Medical tracers and radiotherapy use isotopes such as technetium-99m and iodine-131.",
       "Molar calculations are used in laboratories to prepare solutions and measure yields.",
+      "Mass spectrometry supports isotope identification, chemical analysis and quality control in research and industry.",
     ],
     misconceptions: [
       {
@@ -221,6 +229,11 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
         claim: "One mole of any substance has the same mass.",
         correction:
           "One mole always contains 6.02 × 10²³ particles, but its mass equals the molar mass, which differs from substance to substance.",
+      },
+      {
+        claim: "The tallest peak in a mass spectrum always represents the heaviest isotope.",
+        correction:
+          "Peak position indicates mass-to-charge ratio; peak intensity represents relative abundance or signal strength. The most abundant isotope often gives the base peak, not necessarily the heaviest isotope.",
       },
     ],
   },
@@ -459,6 +472,8 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       "Ultrasound imaging uses high-frequency sound reflections to view the body safely.",
       "Seismic monitoring and early warning use wave arrival times and propagation properties.",
       "Telecommunications and radio rely on wave frequency, modulation and propagation.",
+      "Resonance is used in musical instruments, while damping is deliberately introduced in buildings and mechanical systems to control unwanted vibration.",
+      "Sound intensity and its distance dependence matter in acoustic design, environmental noise assessment and public-space planning.",
     ],
     misconceptions: [
       {
@@ -470,6 +485,11 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
         claim: "A wave transports matter along with its energy.",
         correction:
           "Waves transfer energy and momentum without net transport of the medium's particles, which oscillate about equilibrium positions.",
+      },
+      {
+        claim: "Resonance always makes a structure fail.",
+        correction:
+          "Resonance can produce large responses, but the outcome depends on damping, forcing, design and operating conditions; it can be useful or require control.",
       },
     ],
   },
@@ -742,6 +762,79 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
     ],
   },
 
+  thermodynamics: {
+    realWorldApplications: [
+      "Engineers compare energy efficiency and heat losses when designing industrial chemical processes.",
+      "Battery and fuel-cell research uses thermodynamic feasibility alongside kinetic and materials constraints.",
+      "Environmental chemistry uses energy and entropy ideas to understand phase changes and chemical processes.",
+    ],
+    misconceptions: [
+      {
+        claim: "A negative Gibbs free-energy change means a reaction happens quickly.",
+        correction:
+          "ΔG predicts thermodynamic feasibility under stated conditions. Reaction rate depends on kinetics and the activation-energy barrier.",
+      },
+      {
+        claim: "A catalyst makes an endothermic reaction exothermic.",
+        correction:
+          "A catalyst changes the reaction pathway and activation energy, not the enthalpy difference between reactants and products.",
+      },
+      {
+        claim: "Entropy is simply disorder in every everyday sense.",
+        correction:
+          "Entropy is a thermodynamic state function related to energy dispersal and accessible microscopic arrangements; informal disorder analogies have limits.",
+      },
+    ],
+  },
+  "inorganic-salts": {
+    realWorldApplications: [
+      "Water treatment uses precipitation and ion analysis to monitor dissolved minerals and contaminants.",
+      "Agriculture relies on understanding soil nutrients and soluble mineral salts.",
+      "Food and materials testing uses qualitative and quantitative analysis to check composition and quality.",
+    ],
+    misconceptions: [
+      {
+        claim: "Every ionic compound dissolves completely in water.",
+        correction:
+          "Solubility varies with the ions and conditions; many ionic compounds are sparingly soluble or insoluble in water.",
+      },
+      {
+        claim: "A white precipitate uniquely identifies one ion.",
+        correction:
+          "Different ions can form similar-looking precipitates. Identification depends on test conditions, controls and confirmatory evidence.",
+      },
+      {
+        claim: "Spectator ions are absent from the reaction mixture.",
+        correction:
+          "Spectator ions remain in solution; they are omitted only from the net ionic equation because they do not undergo the chemical change.",
+      },
+    ],
+  },
+  "solutions-titration": {
+    realWorldApplications: [
+      "Water-quality laboratories use quantitative analysis to measure acidity and dissolved substances.",
+      "Food and materials laboratories use standard solutions and titration to check product composition.",
+      "Environmental monitoring compares measured concentrations with evidence-based quality limits.",
+    ],
+    misconceptions: [
+      {
+        claim: "The endpoint and equivalence point mean exactly the same thing.",
+        correction:
+          "The equivalence point is defined by the reaction's stoichiometric amounts; the endpoint is the observed indicator change and should be chosen to occur close to it.",
+      },
+      {
+        claim: "Every acid-base titration uses a 1:1 mole ratio.",
+        correction:
+          "The mole ratio comes from the balanced chemical equation. Diprotic and other polyprotic acids may require different ratios.",
+      },
+      {
+        claim: "A larger number of decimal places makes a titre more accurate.",
+        correction:
+          "Precision is limited by the measuring instrument and technique. Extra decimal places do not remove systematic error or justify unsupported significant figures.",
+      },
+    ],
+  },
+
   /* ----------------------------- AI Science ----------------------------- */
   "ai-foundations": {
     realWorldApplications: [
@@ -895,6 +988,226 @@ export const LESSON_ENRICHMENT: Record<string, LessonEnrichment> = {
       },
     ],
   },
+
+  "transition-metals": {
+    realWorldApplications: [
+      "Iron-based catalysts support large-scale ammonia production for fertilisers.",
+      "Nickel-containing alloys are used where strength and corrosion resistance are important.",
+      "Copper compounds and complex ions are studied in analytical chemistry and materials science."
+    ],
+    misconceptions: [
+      {
+        claim: "Every d-block element is a transition element.",
+        correction: "Under the common school definition, a transition element must form at least one stable ion with an incomplete d subshell; zinc is a standard borderline example."
+      },
+      {
+        claim: "The colour of a transition-metal ion uniquely identifies it.",
+        correction: "Colour depends on oxidation state, ligand, geometry and conditions; it is supporting evidence, not a unique identification."
+      },
+      {
+        claim: "A catalyst changes the equilibrium position.",
+        correction: "A catalyst speeds both forward and reverse reactions and helps equilibrium be reached sooner without changing the equilibrium constant at fixed temperature."
+      }
+    ]
+  },
+  "radioactivity": {
+    realWorldApplications: [
+      "Medical imaging and carefully planned radiotherapy use selected radioisotopes under clinical controls.",
+      "Industrial gauges can monitor material thickness without direct contact.",
+      "Radiometric methods help estimate the age of suitable geological and archaeological materials."
+    ],
+    misconceptions: [
+      {
+        claim: "Radioactive decay can be switched off by ordinary heating or cooling.",
+        correction: "Ordinary physical and chemical conditions do not meaningfully change the nuclear decay rate of a given nuclide."
+      },
+      {
+        claim: "Half-life means half of every individual atom decays at one exact moment.",
+        correction: "Individual decay is random; half-life describes the expected statistical reduction in a large population."
+      },
+      {
+        claim: "All radiation has the same penetrating ability and biological effect.",
+        correction: "Alpha, beta and gamma radiation differ in charge, mass, interaction with matter and shielding requirements; risk also depends on exposure circumstances."
+      }
+    ]
+  },
+
+  "cosmology": {
+    realWorldApplications: [
+      "Astronomers use galaxy redshifts and distance estimates to study large-scale cosmic expansion.",
+      "Satellite and ground-based observatories measure the cosmic microwave background and map its small temperature variations.",
+      "Stellar-evolution models help interpret the ages and populations of stars in galaxies."
+    ],
+    misconceptions: [
+      {
+        claim: "The Big Bang was an explosion from one point into empty space.",
+        correction: "The Big Bang model describes the expansion of space from an earlier hot, dense state; it is not an ordinary explosion into pre-existing space."
+      },
+      {
+        claim: "Every galaxy is moving away from the Milky Way because the Milky Way is at the centre.",
+        correction: "Large-scale expansion is seen throughout the universe; there is no special central location implied by Hubble's law."
+      },
+      {
+        claim: "Hubble's law gives the exact velocity of every nearby galaxy.",
+        correction: "Local gravitational and peculiar motions can be significant, so the simple relation is most useful for large-scale cosmic expansion."
+      }
+    ]
+  },
+  "metal-extraction": {
+    realWorldApplications: [
+      "Tin from cassiterite, tantalum-bearing minerals and tungsten ores are important examples in Rwanda's mineral-resource context.",
+      "Metal recycling supports circular-material systems by reducing demand for newly mined resources.",
+      "Environmental monitoring and rehabilitation are part of responsible mining and metal processing."
+    ],
+    misconceptions: [
+      {
+        claim: "Every metal can be extracted by heating its ore with carbon.",
+        correction: "The suitable method depends on reactivity and ore chemistry. Highly reactive metals generally require electrolysis of suitable molten compounds."
+      },
+      {
+        claim: "An ore is simply any rock that contains a metal.",
+        correction: "An ore is a naturally occurring source from which a useful metal can be extracted economically under relevant technical, economic and environmental conditions."
+      },
+      {
+        claim: "Recycling has no environmental cost.",
+        correction: "Recycling can reduce primary extraction and energy demand, but collection, sorting, transport and processing still require resources and controls."
+      }
+    ]
+  },
+
+  "circular-motion-equilibrium": {
+    realWorldApplications: [
+      "Satellite and planetary orbits are analysed using circular-motion and gravitational models, with real orbits often being elliptical.",
+      "Turning effects and equilibrium are used when analysing bridges, cranes, seesaws and other structures.",
+      "Vehicle cornering illustrates how friction can provide the inward resultant force required for a turn."
+    ],
+    misconceptions: [
+      { claim: "Centripetal force is an extra force that must be added to a free-body diagram.", correction: "Centripetal force is the name for the net inward resultant; it is provided by existing interactions such as tension, friction or gravity." },
+      { claim: "An object moving at constant speed in a circle has zero acceleration.", correction: "Its velocity direction changes continuously, so it has centripetal acceleration even when its speed is constant." },
+      { claim: "Any force acting on a beam produces a moment equal to force times the beam length.", correction: "Moment uses the perpendicular distance from the pivot to the force's line of action." }
+    ]
+  },
+  "shm-wave-interference": {
+    realWorldApplications: [
+      "Musical instruments use resonances and standing waves to produce characteristic frequencies.",
+      "Interference is used in optical measurement, noise-control systems and wave-based sensing.",
+      "Diffraction limits the resolution of optical instruments and is used to understand wave behaviour."
+    ],
+    misconceptions: [
+      { claim: "An oscillator in SHM has its greatest speed at the turning points.", correction: "Speed is zero at the turning points and greatest at equilibrium; acceleration magnitude is greatest at the turning points." },
+      { claim: "Destructive interference destroys wave energy.", correction: "Interference redistributes energy in space; reduced amplitude at one location is balanced by the overall wave pattern." },
+      { claim: "Diffraction occurs only for water waves.", correction: "All types of waves can diffract, including sound, light and water waves; the effect depends on wavelength relative to the opening or obstacle." }
+    ]
+  },
+
+
+  "sets-counting": {
+    realWorldApplications: [
+      "Set theory is used to organise databases, classify survey responses and reason about overlapping groups.",
+      "Counting principles support scheduling, code-space estimation, probability and the analysis of possible outcomes.",
+      "Combinations are used when selecting teams or committees where order does not matter."
+    ],
+    misconceptions: [
+      { claim: "The union A ∪ B contains only elements that are in both sets.", correction: "The union contains elements in A or B or both; the intersection contains elements common to both." },
+      { claim: "A permutation and a combination count the same thing.", correction: "Permutations count ordered arrangements; combinations count selections where order does not matter." },
+      { claim: "The intersection should be counted twice when adding set sizes.", correction: "The intersection is subtracted once in the union formula because it was included in both individual set totals." }
+    ]
+  },
+  "complex-numbers": {
+    realWorldApplications: [
+      "Complex numbers provide a compact mathematical representation for alternating-current circuit analysis.",
+      "Complex numbers are used in signal processing, control systems and the study of oscillations.",
+      "The Argand plane gives a geometric way to interpret magnitude and phase."
+    ],
+    misconceptions: [
+      { claim: "A complex number is not a valid number because it contains i.", correction: "Complex numbers form a consistent number system that extends the real numbers and supports algebraic operations." },
+      { claim: "The modulus of a complex number can be negative.", correction: "The modulus is a distance from the origin and is therefore always non-negative." },
+      { claim: "The argument can always be found from arctan(b/a) without checking the quadrant.", correction: "The signs of the real and imaginary parts determine the quadrant, so the angle must be adjusted accordingly." }
+    ]
+  },
+
+
+  "classification-biodiversity": {
+    realWorldApplications: [
+      "Biodiversity surveys use identification keys and consistent scientific names to record species distributions.",
+      "Protected areas, habitat restoration and seed banks contribute to conservation at different biological levels.",
+      "Molecular evidence helps researchers refine classification and investigate evolutionary relationships."
+    ],
+    misconceptions: [
+      { claim: "Classification groups organisms only by where they live.", correction: "Classification uses shared characteristics and evolutionary evidence; habitat alone does not establish close relationship." },
+      { claim: "A dichotomous key should use vague descriptions such as looks unusual.", correction: "A reliable key uses observable, clearly contrasting features that different observers can assess consistently." },
+      { claim: "A seed bank protects an organism in its natural habitat.", correction: "Seed banks are ex situ conservation; protecting organisms in their natural habitats is in situ conservation." }
+    ]
+  },
+
+
+  "probability-distributions": {
+    realWorldApplications: [
+      "Conditional probability is used in medical screening, quality control and risk assessment, where new evidence changes estimated likelihoods.",
+      "Expected values and probability distributions support insurance, logistics, forecasting and decision analysis.",
+      "Binomial and normal models are used in suitable quality-control and sampling contexts when their assumptions are reasonable."
+    ],
+    misconceptions: [
+      { claim: "Mutually exclusive events are always independent.", correction: "Mutually exclusive events with non-zero probabilities are dependent: if one occurs, the other cannot occur." },
+      { claim: "The expected value is the result that must occur in the next trial.", correction: "Expectation is a probability-weighted long-run average; an individual outcome may be different." },
+      { claim: "Every repeated experiment can be modelled by a binomial distribution.", correction: "A binomial model requires a fixed number of independent trials with the same success probability and two outcomes per trial." }
+    ]
+  },
+
+
+  "wiring-electronics": {
+    realWorldApplications: [
+      "Parallel circuits allow lighting and appliances in buildings to operate independently.",
+      "Fuses, circuit breakers and residual-current devices provide different forms of electrical fault protection.",
+      "Diodes, LEDs, capacitors and transistors are building blocks in power supplies, sensors and digital electronics."
+    ],
+    misconceptions: [
+      { claim: "A fuse makes any electrical circuit safe to touch after it operates.", correction: "A fuse interrupts overcurrent, but equipment may still be connected to a dangerous supply or contain stored energy; faults must be handled by qualified people." },
+      { claim: "The protective earth conductor carries the normal operating current of an appliance.", correction: "In a correctly functioning conventional system, protective earth is a safety path for certain fault conditions, not the normal load return path." },
+      { claim: "A circuit breaker and a residual-current device detect exactly the same fault.", correction: "An overcurrent breaker responds to specified current overloads or short circuits; an RCD detects an imbalance that may indicate current taking an unintended path." }
+    ]
+  },
+
+
+  "chemistry-society-waste": {
+    realWorldApplications: [
+      "Community composting can return suitable organic matter to soils when managed to avoid contamination.",
+      "Separate collection of batteries and electronic waste supports specialist material recovery and reduces inappropriate disposal.",
+      "Material-life-cycle comparisons help schools and communities choose durable, reusable products."
+    ],
+    misconceptions: [
+      { claim: "Everything labelled recyclable is recycled in every community.", correction: "Actual recycling depends on local collection, sorting, processing capacity and market demand; check local arrangements." },
+      { claim: "Recycling is always the best first action.", correction: "Preventing unnecessary material use and reusing products can avoid more impacts than processing waste after it is created." },
+      { claim: "All waste can safely be placed in one bin if it is later sorted.", correction: "Batteries, electronic waste, oils and healthcare waste may require separate collection to protect people, workers and the environment." }
+    ]
+  },
+  "carbon-inorganic-compounds": {
+    realWorldApplications: [
+      "Graphite is used in electrodes and some battery technologies because its layers conduct electricity.",
+      "Limestone and lime are important raw materials in construction, agriculture and water treatment.",
+      "Carbon dioxide is monitored in climate science and is used in some controlled industrial and food processes."
+    ],
+    misconceptions: [
+      { claim: "Carbon dioxide and carbon monoxide have the same hazard profile.", correction: "Carbon dioxide is a greenhouse gas and can be hazardous at high concentrations, while carbon monoxide is acutely toxic because it interferes with oxygen transport." },
+      { claim: "Diamond and graphite have different chemical elements.", correction: "Both are allotropes made only of carbon; their different structures produce different physical properties." },
+      { claim: "Every carbonate is insoluble in water.", correction: "Solubility depends on the cation and conditions; many carbonates are sparingly soluble, while alkali-metal and ammonium carbonates are generally soluble." }
+    ]
+  },
+
+
+  "acid-base-equilibria": {
+    realWorldApplications: [
+      "Blood and other biological fluids use buffer systems to limit pH changes within narrow operating ranges.",
+      "Industrial and environmental water treatment uses acid-base equilibria to control corrosion, precipitation and water quality.",
+      "Buffer solutions are used in analytical chemistry and laboratory calibration."
+    ],
+    misconceptions: [
+      { claim: "A buffer keeps pH perfectly constant no matter how much acid or base is added.", correction: "Buffer capacity is finite; sufficiently large additions overwhelm the conjugate acid-base pair and cause substantial pH change." },
+      { claim: "Every salt dissolves to produce a neutral solution.", correction: "Ions from salts of weak acids or weak bases can react with water and make the solution acidic or alkaline." },
+      { claim: "A lower pKa means a weaker acid.", correction: "A lower pKa corresponds to a larger Ka and a stronger acid under the same conditions." }
+    ]
+  },
+
 };
 
 export function enrichLessons(lessons: LessonDraft[]): Lesson[] {

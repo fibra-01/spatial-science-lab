@@ -28,6 +28,7 @@ export const chemistryLab: LabData = {
         "Use atomic number and mass number to determine particle numbers and isotopes.",
         "Write electron configurations for the first 20 elements.",
         "Calculate amounts in moles using mass and molar mass.",
+        "Interpret a simple mass spectrum to identify isotopes and estimate relative atomic mass.",
       ],
       sections: [
         {
@@ -49,6 +50,11 @@ export const chemistryLab: LabData = {
           heading: "Ions and electronic stability",
           body: "Atoms tend to react to achieve stable outer electron arrangements, often resembling a noble gas. Metals lose electrons to form positive ions (cations), while non-metals gain or share electrons. For example, sodium loses one electron to form Na⁺ with a stable 2,8 arrangement.",
         },
+        {
+          heading: "Mass spectrometry and isotopic abundance",
+          body: "A mass spectrometer can separate and detect positive ions according to their mass-to-charge ratio (m/z). In a simplified time-of-flight or magnetic-sector account, ions are formed, accelerated and separated according to m/z before detection. A mass spectrum plots relative signal intensity against m/z. Isotopes of the same element produce peaks at different mass values; for singly charged ions, m/z is approximately the isotope mass. Relative peak intensities can be used as relative isotopic abundances, and a weighted mean gives the relative atomic mass.",
+          formula: "Relative atomic mass = Σ(isotope mass × fractional abundance)",
+        },
       ],
       vocabulary: [
         { term: "Atomic number", meaning: "The number of protons in the nucleus of an atom." },
@@ -57,6 +63,8 @@ export const chemistryLab: LabData = {
         { term: "Mole", meaning: "The amount of substance containing 6.02 × 10²³ particles." },
         { term: "Molar mass", meaning: "The mass of one mole of a substance, measured in g/mol." },
         { term: "Ion", meaning: "A charged particle formed when an atom gains or loses electrons." },
+        { term: "Mass-to-charge ratio", meaning: "The ratio of an ion mass to its charge, commonly written m/z." },
+        { term: "Mass spectrum", meaning: "A plot of detected relative ion intensity against mass-to-charge ratio." },
       ],
       workedExamples: [
         {
@@ -109,6 +117,13 @@ export const chemistryLab: LabData = {
           answer: 1,
           explanation:
             "Atomic number is defined as the number of protons in the nucleus, which identifies the element.",
+        },
+        {
+          id: "chem-atom-3",
+          question: "What information is plotted on the horizontal axis of a mass spectrum?",
+          options: ["Temperature", "Mass-to-charge ratio (m/z)", "Time only", "Atomic radius"],
+          answer: 1,
+          explanation: "A mass spectrum plots detected relative intensity against the ion mass-to-charge ratio, m/z."
         },
         {
           id: "chem-atom-2",
@@ -841,6 +856,835 @@ export const chemistryLab: LabData = {
             "Excess nutrients such as nitrates and phosphates cause rapid algal growth; when algae decay, bacteria use up dissolved oxygen, harming aquatic life.",
         },
       ],
+    },
+    {
+      id: "solutions-titration",
+      title: "Solutions, Concentration and Acid–Base Titration",
+      level: "Advanced",
+      stage: "S5 (REB 2026)",
+      duration: "40 min",
+      simulationId: "ph-lab",
+      summary:
+        "Describe solution concentration, prepare and interpret standard solutions conceptually, and use titration data to determine an unknown concentration with balanced equations and mole ratios.",
+      objectives: [
+        "Define solute, solvent, solution, concentration and a standard solution.",
+        "Calculate concentration in mol dm⁻³ from amount and volume, using consistent units.",
+        "Explain the purpose of an indicator, endpoint and concordant titres in an acid–base titration.",
+        "Use a balanced equation and titre data to calculate an unknown concentration.",
+        "Identify common sources of measurement uncertainty and explain how repeated measurements improve reliability.",
+      ],
+      sections: [
+        {
+          heading: "Solutions and concentration",
+          body: "A solution is a homogeneous mixture in which a solute is dispersed in a solvent. Amount concentration c is the amount of solute n divided by the solution volume V in dm³. A standard solution has a known concentration and is used as a reference in quantitative analysis. Convert cm³ to dm³ by dividing by 1000 before using c = n/V. For a solution made by dissolving a known mass m, first calculate n = m/M using molar mass M.",
+          formula: "c = n ÷ V; n = m ÷ M; 1000 cm³ = 1 dm³",
+        },
+        {
+          heading: "What a titration measures",
+          body: "In an acid–base titration, a solution of known concentration is added in measured portions to a measured volume of another solution until the reaction reaches its stoichiometric endpoint. An indicator changes colour over a suitable pH range close to the equivalence point. The endpoint is the observed indicator change; the equivalence point is the theoretical point at which reactants have combined in the exact mole ratio from the balanced equation. They are related but are not identical definitions.",
+        },
+        {
+          heading: "Calculating an unknown concentration",
+          body: "Write and balance the reaction first. Calculate the amount of the known solution using n = cV, with V in dm³. Use the coefficients in the balanced equation to obtain the amount of the unknown reactant, then divide by its measured volume in dm³ to obtain its concentration. Do not assume a 1:1 mole ratio unless the balanced equation shows one. A virtual titration can let learners inspect burette readings and compare repeat titres without handling laboratory chemicals.",
+          formula: "For aA + bB → products: n(A)/a = n(B)/b at the equivalence point",
+        },
+        {
+          heading: "Reliability, uncertainty and reporting",
+          body: "A rough trial helps locate the endpoint region; subsequent careful runs aim for concordant titres, which are close to one another within the tolerance specified by the teacher or examination. Read a burette at eye level, record initial and final readings with the instrument's precision, and calculate titre as final minus initial reading. Overshooting the endpoint, parallax, air bubbles and contaminated glassware can affect results. Report the mean of suitable concordant titres and retain sensible significant figures.",
+        },
+        {
+          heading: "Laboratory safety and responsible practice",
+          body: "Titration is a supervised laboratory technique, not a home experiment. Real practical work requires a qualified teacher, approved school procedures, suitable protective equipment, labelled materials and proper waste handling. This lesson's worked examples and any associated virtual investigation are mathematical models; they are not instructions to obtain or handle chemicals independently.",
+        },
+      ],
+      vocabulary: [
+        { term: "Solute", meaning: "The substance dissolved in a solvent to form a solution." },
+        { term: "Concentration", meaning: "Amount of solute per unit volume of solution; commonly mol dm⁻³." },
+        { term: "Standard solution", meaning: "A solution whose concentration is known accurately." },
+        { term: "Titre", meaning: "The measured volume delivered from a burette during a titration." },
+        { term: "Endpoint", meaning: "The observed indicator change used to signal completion of a titration." },
+        { term: "Equivalence point", meaning: "The point at which reactants have combined in the exact stoichiometric ratio." },
+        { term: "Concordant titres", meaning: "Repeat titre values that agree closely within an accepted tolerance." },
+      ],
+      workedExamples: [
+        {
+          title: "Calculating concentration from mass",
+          problem: "A solution contains 0.0500 mol of solute in 250 cm³ of solution. Calculate its concentration in mol dm⁻³.",
+          steps: [
+            "Convert volume: 250 cm³ ÷ 1000 = 0.250 dm³.",
+            "Use c = n/V.",
+            "c = 0.0500 ÷ 0.250 = 0.200 mol dm⁻³.",
+          ],
+          answer: "The concentration is 0.200 mol dm⁻³.",
+        },
+        {
+          title: "A 1:2 titration calculation",
+          problem: "A 25.0 cm³ sample of an unknown acid reacts with 20.0 cm³ of 0.100 mol dm⁻³ sodium hydroxide. The balanced equation is H₂A + 2NaOH → Na₂A + 2H₂O. Calculate the acid concentration.",
+          steps: [
+            "Known amount of NaOH: n = cV = 0.100 × 0.0200 = 0.00200 mol.",
+            "The equation shows 2 mol NaOH react with 1 mol H₂A, so n(H₂A) = 0.00200 ÷ 2 = 0.00100 mol.",
+            "Acid volume = 25.0 cm³ = 0.0250 dm³.",
+            "Acid concentration = 0.00100 ÷ 0.0250 = 0.0400 mol dm⁻³.",
+          ],
+          answer: "The acid concentration is 0.0400 mol dm⁻³.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "A 20.0 cm³ sample of monoprotic acid reacts exactly with 16.0 cm³ of 0.125 mol dm⁻³ alkali in a 1:1 reaction. Find the acid concentration.",
+          hint: "Calculate the alkali amount in moles, use the 1:1 ratio, then divide by the acid volume in dm³.",
+          solution: "n(alkali) = 0.125 × 0.0160 = 0.00200 mol. The acid amount is also 0.00200 mol. Its volume is 0.0200 dm³, so c = 0.00200 ÷ 0.0200 = 0.100 mol dm⁻³.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-titration-1",
+          question: "Which volume unit must be used in c = n/V when concentration is expressed in mol dm⁻³?",
+          options: ["cm³", "dm³", "mm³", "mL only"],
+          answer: 1,
+          explanation: "The volume must be in dm³ so that amount in moles divided by volume gives mol dm⁻³.",
+        },
+        {
+          id: "chem-titration-2",
+          question: "A balanced equation has 2 mol of base reacting with 1 mol of acid. If 0.0040 mol of base reacts completely, how much acid reacted?",
+          options: ["0.0080 mol", "0.0040 mol", "0.0020 mol", "0.0010 mol"],
+          answer: 2,
+          explanation: "The mole ratio acid:base is 1:2, so the acid amount is half the base amount: 0.0040 ÷ 2 = 0.0020 mol.",
+        },
+        {
+          id: "chem-titration-3",
+          question: "What is the best reason for repeating a titration to obtain concordant titres?",
+          options: [
+            "To make the solution more concentrated",
+            "To reduce the effect of random measurement variation",
+            "To change the balanced equation",
+            "To make the indicator unnecessary",
+          ],
+          answer: 1,
+          explanation: "Close repeat values improve the reliability of the measured titre and help reduce the influence of random variation.",
+        },
+      ],
+    },
+    {
+      id: "inorganic-salts",
+      title: "Inorganic Salts, Solubility and Ion Identification",
+      level: "Intermediate",
+      stage: "S2–S3 (REB 2026)",
+      duration: "40 min",
+      summary:
+        "Classify common inorganic salts, relate their properties to ionic structure and solubility, and interpret qualitative evidence used to identify ions in an unknown sample.",
+      objectives: [
+        "Define salts and distinguish normal, acidic and basic salts at the introductory level.",
+        "Explain how ionic lattices, hydration and solubility affect the properties and uses of salts.",
+        "Use solubility rules to predict whether a precipitate forms when ionic solutions are mixed.",
+        "Interpret qualitative observations for common anions and cations without treating a single observation as conclusive proof.",
+        "Write balanced formula, complete ionic and net ionic equations for precipitation reactions.",
+        "Evaluate the limits of qualitative tests and the importance of controls, repeat observations and safe teacher supervision.",
+      ],
+      sections: [
+        {
+          heading: "What salts are and how they are classified",
+          body: "A salt is an ionic compound made of cations and anions. Many salts form when the replaceable hydrogen ion(s) of an acid are replaced by metal or ammonium ions. A normal salt contains no replaceable hydrogen in its formula; an acid salt retains hydrogen from partial neutralisation of a polyprotic acid; a basic salt contains hydroxide alongside another anion. Names and formulae must balance total positive and negative charge.",
+        },
+        {
+          heading: "Ionic structure, hydration and solubility",
+          body: "Ions are held in a crystal lattice by electrostatic attraction. When a soluble ionic solid dissolves, polar water molecules surround and stabilise separated ions; this is hydration. Solubility depends on the balance between lattice enthalpy and hydration effects, not simply on whether a compound contains a metal. Common introductory patterns include most nitrates being soluble, while many carbonates and hydroxides are sparingly soluble except for important Group 1 and ammonium exceptions. Always apply the stated solubility table rather than relying on a memorised absolute rule.",
+        },
+        {
+          heading: "Precipitation reactions and ionic equations",
+          body: "A precipitation reaction occurs when dissolved ions combine to form a solid with low solubility. To predict the outcome, identify the ions present, exchange partners, write correct formulae using charge balance, and consult solubility rules. A complete ionic equation separates strong aqueous electrolytes into ions. Spectator ions appear unchanged on both sides and are cancelled to give the net ionic equation. Atom count and total charge must balance.",
+          formula: "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",
+        },
+        {
+          heading: "Qualitative ion analysis as evidence",
+          body: "Qualitative analysis identifies possible ions from a pattern of observations such as a precipitate, colour change or gas test result. In the REB context, learners interpret the characteristic outcomes for common ions including carbonate, sulfate, chloride, nitrate and ammonium, and compare possible cations. A test result is evidence, not a complete identification by itself: sample contamination, concentration, interfering ions and ambiguous observations can produce false conclusions. Confirmatory tests and controls matter.",
+        },
+        {
+          heading: "From observation to a defensible conclusion",
+          body: "A good analysis records the sample label, the observation, the inference and any limitation separately. For example, 'a white precipitate formed' is an observation; naming a specific ion is an inference that requires the relevant test conditions and confirmatory evidence. In a virtual exercise, learners can select an unknown and compare simulated observation sets. Real practical tests must follow the school's approved risk assessment and be performed only under qualified teacher supervision; this lesson does not provide a procedure for independently handling chemicals.",
+        },
+      ],
+      vocabulary: [
+        { term: "Salt", meaning: "An ionic compound containing cations and anions, often formed by replacing acid hydrogen ions." },
+        { term: "Solubility", meaning: "The amount of a substance that can dissolve in a specified solvent under stated conditions." },
+        { term: "Hydration", meaning: "The surrounding and stabilisation of dissolved ions by water molecules." },
+        { term: "Precipitate", meaning: "An insoluble or sparingly soluble solid formed from a solution during a reaction." },
+        { term: "Spectator ion", meaning: "An ion that remains unchanged and appears on both sides of a complete ionic equation." },
+        { term: "Net ionic equation", meaning: "An equation showing only the species that take part in the chemical change." },
+        { term: "Qualitative analysis", meaning: "The identification of substances or ions from characteristic observations." },
+      ],
+      workedExamples: [
+        {
+          title: "Predicting a precipitate",
+          problem: "Aqueous silver ions and chloride ions are mixed. Predict the solid formed and write the net ionic equation.",
+          steps: [
+            "The ions are Ag⁺ and Cl⁻.",
+            "Their charges combine in a 1:1 ratio to form neutral AgCl.",
+            "Silver chloride is sparingly soluble, so it forms a precipitate.",
+            "The net ionic equation is Ag⁺(aq) + Cl⁻(aq) → AgCl(s).",
+          ],
+          answer: "A silver chloride precipitate forms: Ag⁺(aq) + Cl⁻(aq) → AgCl(s).",
+        },
+        {
+          title: "Cancelling spectator ions",
+          problem: "For AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq), identify the spectator ions and write the net ionic equation.",
+          steps: [
+            "Write the aqueous ions: Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → AgCl(s) + Na⁺ + NO₃⁻.",
+            "Na⁺ and NO₃⁻ are unchanged on both sides.",
+            "Cancel the spectator ions.",
+            "The remaining equation is Ag⁺ + Cl⁻ → AgCl(s).",
+          ],
+          answer: "The spectator ions are Na⁺ and NO₃⁻. Net ionic equation: Ag⁺(aq) + Cl⁻(aq) → AgCl(s).",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "A learner reports only that an unknown solution produced a white precipitate. Explain why this observation alone is not enough to identify a particular ion.",
+          hint: "Consider how several different ions can form white precipitates and why confirmatory evidence is needed.",
+          solution: "Several different ions can produce white precipitates with suitable reagents. The observation must be interpreted with the test conditions, possible interfering ions, controls and a confirmatory test before identifying the unknown.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-salts-1",
+          question: "What is a precipitate?",
+          options: ["A gas dissolved in water", "A solid formed from a solution during a reaction", "An ion that never reacts", "A liquid solvent"],
+          answer: 1,
+          explanation: "A precipitate is a solid product that forms when dissolved ions combine to make a compound with low solubility.",
+        },
+        {
+          id: "chem-salts-2",
+          question: "Which ions are spectators in the complete ionic equation for AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)?",
+          options: ["Ag⁺ and Cl⁻", "Na⁺ and NO₃⁻", "Ag⁺ and NO₃⁻", "Na⁺ and Cl⁻"],
+          answer: 1,
+          explanation: "Na⁺ and NO₃⁻ remain dissolved and unchanged on both sides, so they are cancelled from the net ionic equation.",
+        },
+        {
+          id: "chem-salts-3",
+          question: "Why should a qualitative ion test be confirmed with additional evidence?",
+          options: [
+            "All precipitates have the same composition",
+            "A single observation can be ambiguous or affected by interfering ions",
+            "Observations are never useful",
+            "The charge of an ion changes during every test",
+          ],
+          answer: 1,
+          explanation: "A visible result may be shared by several ions or affected by sample conditions, so controls and confirmatory evidence are needed.",
+        },
+      ],
+    },
+    {
+      id: "thermodynamics",
+      title: "Chemical Energetics, Entropy and Free Energy",
+      level: "Advanced",
+      stage: "S4–S5 (REB 2026)",
+      duration: "45 min",
+      simulationId: "reaction-energy",
+      summary:
+        "Interpret exothermic and endothermic energy profiles, calculate enthalpy changes, distinguish enthalpy from entropy, and use Gibbs free energy to discuss thermodynamic feasibility.",
+      objectives: [
+        "Distinguish exothermic and endothermic reactions using the sign of enthalpy change.",
+        "Interpret reaction energy profile diagrams, activation energy and catalyst effects.",
+        "Use bond enthalpies and calorimetry data to estimate enthalpy changes with units and sign conventions.",
+        "Explain entropy as a measure of energy dispersal and the number of accessible microscopic arrangements.",
+        "Calculate Gibbs free-energy change using consistent units and interpret its sign at a stated temperature.",
+        "Explain why thermodynamic feasibility does not determine reaction rate.",
+      ],
+      sections: [
+        {
+          heading: "Enthalpy changes and energy profiles",
+          body: "Enthalpy change ΔH is the heat transferred at constant pressure. An exothermic reaction releases heat and has ΔH < 0; an endothermic reaction absorbs heat and has ΔH > 0. An energy profile shows reactant and product energy levels, the activation-energy barrier and the overall enthalpy change. A catalyst provides an alternative pathway with lower activation energy but does not change ΔH or the energies of reactants and products.",
+          formula: "ΔH = H(products) − H(reactants)",
+        },
+        {
+          heading: "Estimating enthalpy changes",
+          body: "For a reaction estimated from average bond enthalpies, energy is absorbed to break bonds and released when new bonds form. The estimate is therefore the total energy of bonds broken minus the total energy of bonds formed. Average bond enthalpies are approximate gas-phase values, so this method gives an estimate rather than an exact experimental value. Calorimetry estimates heat transfer from q = mcΔT; the reaction enthalpy sign is opposite to the temperature change of the surroundings under the stated simple assumptions.",
+          formula: "ΔH ≈ Σ(bond enthalpies broken) − Σ(bond enthalpies formed); q = mcΔT",
+        },
+        {
+          heading: "Entropy and energy dispersal",
+          body: "Entropy S is a thermodynamic state function associated with the dispersal of energy and the number of accessible microscopic arrangements. Entropy often increases when a solid becomes a liquid or gas, when a gas is produced, or when the number of independently moving particles increases. These are useful trends, not universal rules: compare the actual initial and final states and conditions. For a system and surroundings considered together, spontaneous change corresponds to an increase in total entropy.",
+        },
+        {
+          heading: "Gibbs free energy and feasibility",
+          body: "At constant temperature and pressure, Gibbs free-energy change combines enthalpy and entropy contributions. A negative ΔG indicates a thermodynamically feasible forward change under the stated conditions; a positive ΔG indicates the forward change is not feasible as written under those conditions; ΔG = 0 corresponds to equilibrium. Temperature can change the balance between ΔH and TΔS, so the sign may depend on temperature. Entropy must be expressed in energy units consistent with enthalpy before calculation.",
+          formula: "ΔG = ΔH − TΔS  (T in K; use consistent energy units)",
+        },
+        {
+          heading: "Feasibility is not reaction speed",
+          body: "Thermodynamics predicts the direction of spontaneous change and the equilibrium condition, not how quickly a reaction occurs. A reaction can have ΔG < 0 and still be extremely slow because its activation-energy barrier is large. Kinetics, catalysts, concentration, temperature and mechanism affect rate. A catalyst can increase the rate without changing the equilibrium constant or the sign of ΔG for the same initial and final states.",
+        },
+      ],
+      vocabulary: [
+        { term: "Enthalpy change", meaning: "Heat transferred by a process at constant pressure, represented by ΔH." },
+        { term: "Activation energy", meaning: "The energy barrier that reactants must overcome to reach the transition state." },
+        { term: "Bond enthalpy", meaning: "The average enthalpy required to break one mole of a specified bond in gaseous molecules." },
+        { term: "Entropy", meaning: "A thermodynamic state function related to energy dispersal and accessible microscopic arrangements." },
+        { term: "Gibbs free energy", meaning: "A state function combining enthalpy and entropy contributions at constant temperature and pressure." },
+        { term: "Thermodynamic feasibility", meaning: "Whether a change is spontaneous in the stated direction under specified conditions." },
+      ],
+      workedExamples: [
+        {
+          title: "Bond-enthalpy estimate",
+          problem: "For H₂(g) + Cl₂(g) → 2HCl(g), use H–H = 436, Cl–Cl = 243 and H–Cl = 431 kJ mol⁻¹ to estimate ΔH.",
+          steps: [
+            "Energy absorbed to break bonds = 436 + 243 = 679 kJ mol⁻¹.",
+            "Energy released forming two H–Cl bonds = 2 × 431 = 862 kJ mol⁻¹.",
+            "ΔH ≈ bonds broken − bonds formed = 679 − 862.",
+            "ΔH ≈ −183 kJ mol⁻¹.",
+          ],
+          answer: "Estimated ΔH = −183 kJ mol⁻¹, so the reaction is exothermic.",
+        },
+        {
+          title: "Gibbs free-energy calculation",
+          problem: "At 298 K, a process has ΔH = −40.0 kJ mol⁻¹ and ΔS = −100 J K⁻¹ mol⁻¹. Calculate ΔG and interpret its sign.",
+          steps: [
+            "Convert entropy to kJ: −100 J K⁻¹ mol⁻¹ = −0.100 kJ K⁻¹ mol⁻¹.",
+            "ΔG = ΔH − TΔS.",
+            "ΔG = −40.0 − [298 × (−0.100)] = −40.0 + 29.8.",
+            "ΔG = −10.2 kJ mol⁻¹.",
+          ],
+          answer: "ΔG = −10.2 kJ mol⁻¹; the forward process is thermodynamically feasible at 298 K, but this does not say how fast it occurs.",
+        },
+      ],
+      guidedPractice: [
+        {
+          prompt: "A reaction has ΔH = +25 kJ mol⁻¹ and ΔS = +100 J K⁻¹ mol⁻¹. Calculate ΔG at 400 K and state whether the forward process is thermodynamically feasible.",
+          hint: "Convert ΔS to kJ K⁻¹ mol⁻¹ before using ΔG = ΔH − TΔS.",
+          solution: "ΔS = +0.100 kJ K⁻¹ mol⁻¹. ΔG = 25 − (400 × 0.100) = −15 kJ mol⁻¹. The forward process is thermodynamically feasible at 400 K.",
+        },
+      ],
+      quiz: [
+        {
+          id: "chem-thermo-1",
+          question: "What is the sign of ΔH for an exothermic reaction?",
+          options: ["Positive", "Negative", "Always zero", "It has no sign"],
+          answer: 1,
+          explanation: "An exothermic reaction releases heat to the surroundings, so products have lower enthalpy than reactants and ΔH is negative.",
+        },
+        {
+          id: "chem-thermo-2",
+          question: "What does a catalyst change on a reaction energy profile?",
+          options: [
+            "The overall enthalpy change",
+            "The energy levels of reactants and products",
+            "The activation-energy pathway",
+            "The equilibrium constant",
+          ],
+          answer: 2,
+          explanation: "A catalyst provides an alternative pathway with lower activation energy; it does not change ΔH or the equilibrium constant.",
+        },
+        {
+          id: "chem-thermo-3",
+          question: "A negative ΔG at constant temperature and pressure indicates what?",
+          options: [
+            "The reaction must be fast",
+            "The forward change is thermodynamically feasible under those conditions",
+            "The activation energy is zero",
+            "The reaction is complete",
+          ],
+          answer: 1,
+          explanation: "Negative ΔG indicates thermodynamic feasibility in the forward direction, but kinetics determines how quickly the change occurs.",
+        },
+      ],
+    },
+
+    {
+      id: "transition-metals",
+      title: "Transition Metals, Complex Ions and Catalysis",
+      level: "Advanced",
+      stage: "S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Explain characteristic transition-metal behaviour through partially filled d subshells, variable oxidation states, coloured ions, complex formation and catalytic activity.",
+      objectives: [
+        "Locate the d-block and distinguish transition elements from the wider set of d-block elements.",
+        "Explain variable oxidation states using the similar energies of the 3d and 4s electrons in transition-metal ions.",
+        "Relate colour in many transition-metal compounds to electronic transitions in partially filled d subshells.",
+        "Describe ligands, coordinate bonds and complex ions using appropriate formulae and charges.",
+        "Explain ligand exchange and use standard naming rules for common complex ions.",
+        "Interpret qualitative confirmatory evidence for selected transition-metal ions in a supervised school context.",
+        "Describe common complex-ion shapes and recognise simple geometrical stereoisomerism.",
+        "Relate unpaired d electrons to the magnetic behaviour of transition-metal ions.",
+        "Explain how transition metals and their compounds can act as catalysts.",
+        "Compare characteristic properties with those of typical s-block metals without treating every trend as universal."
+      ],
+      sections: [
+        {
+          heading: "Where transition metals are found",
+          body: "Transition elements are found in the central d-block of the periodic table. In the usual school-level definition, a transition element forms at least one stable ion with an incomplete d subshell; this is why zinc, whose common Zn²⁺ ion has a full 3d¹⁰ subshell, is often excluded from the strict definition even though it is in the d-block. Transition metals commonly have high densities, high melting points, good electrical conductivity and form alloys, although there are exceptions."
+        },
+        {
+          heading: "Electronic configuration and comparison with s-block metals",
+          body: "The first transition series runs from scandium to zinc. Their electrons are added mainly to the 3d subshell, and the 4s electrons are generally removed first when common cations form. Compare their properties with a typical s-block metal such as calcium: transition metals often have higher densities and melting points, variable oxidation states, coloured compounds, complex formation, catalytic behaviour and magnetic properties. These are broad patterns with exceptions, not rules that apply identically to every element."
+        },
+        {
+          heading: "Variable oxidation states",
+          body: "The 3d and 4s electrons are close in energy, so transition elements can lose different numbers of electrons in reactions. Iron commonly forms Fe²⁺ and Fe³⁺; copper commonly forms Cu⁺ and Cu²⁺. Oxidation state is a formal accounting charge, not always the actual charge concentrated on one atom in a covalent complex. Balance total charge when writing formulae and equations.",
+          formula: "Fe²⁺ / Fe³⁺; Cu⁺ / Cu²⁺"
+        },
+        {
+          heading: "Colour and electronic transitions",
+          body: "Many transition-metal ions form coloured solutions because visible light can promote electrons between split d-energy levels. The energy difference depends on the metal ion, oxidation state, ligand and geometry, so colour is not a unique identification test. Ions with d⁰ or d¹⁰ configurations often lack these d–d transitions and are commonly colourless, though other processes can produce colour in some compounds."
+        },
+        {
+          heading: "Ligands and complex ions",
+          body: "A ligand is an ion or molecule that donates a lone pair of electrons to a central metal ion, forming a coordinate bond (also called a dative covalent bond). A complex ion contains a central metal ion surrounded by ligands. Examples include [Cu(H₂O)₆]²⁺ and [Fe(CN)₆]⁴⁻. Coordination number counts the donor atoms bonded to the central metal; it is not necessarily the number of ligand molecules when a ligand has more than one donor atom.",
+          formula: "[Cu(H₂O)₆]²⁺; [Fe(CN)₆]⁴⁻"
+        },
+        {
+          heading: "Ligand exchange, complex names and shapes",
+          body: "Ligand exchange occurs when one ligand is replaced by another around a central metal ion. For example, ammonia can replace some water ligands in a hexaaquacopper(II) complex. Complex names identify the ligands and central metal, with the oxidation state written in Roman numerals; [Cu(H₂O)₆]²⁺ is the hexaaquacopper(II) ion and [Cu(NH₃)₄]²⁺ is the tetraamminecopper(II) ion. Common coordination geometries include octahedral (six donor atoms), tetrahedral (four) and square planar (four). Some complexes show geometrical isomerism, such as cis/trans arrangements, because ligands can occupy different relative positions."
+        },
+        {
+          heading: "Magnetic properties",
+          body: "Many transition-metal ions have unpaired d electrons and are paramagnetic, meaning they are attracted to a magnetic field. Species with all electrons paired are diamagnetic and are weakly repelled by a magnetic field. The number of unpaired electrons depends on the metal, oxidation state, ligand field and geometry, so electronic configuration must be considered rather than assuming every transition-metal ion is magnetic."
+        },
+        {
+          heading: "Reactions, uses and identifying evidence",
+          body: "Transition metals take part in reactions with oxygen, halogens and selected acids, but their behaviour varies by metal and reaction conditions. Copper is widely used in electrical wiring because of its conductivity and ductility; iron is important in construction and steel; nickel-containing materials are used in alloys and catalysis. In qualitative analysis, characteristic precipitate or colour observations can support the identification of metal ions, but results depend on conditions and possible interfering ions. Interpret test records and confirmatory evidence rather than treating a colour alone as proof; real practical tests belong in approved, teacher-supervised laboratories."
+        },
+        {
+          heading: "Catalysis and applications",
+          body: "Some transition metals and their compounds catalyse reactions by providing an alternative pathway, often involving temporary adsorption or intermediate complexes. Iron is used as a catalyst in the Haber process, while nickel can catalyse hydrogenation and vanadium(V) oxide is used in the Contact process. A catalyst changes reaction rate by lowering the activation-energy barrier; it is regenerated overall and does not change the equilibrium position."
+        }
+      ],
+      vocabulary: [
+        { term: "Transition element", meaning: "An element that forms at least one stable ion with an incomplete d subshell, under the common school-level definition." },
+        { term: "Oxidation state", meaning: "The formal charge assigned to an atom when bonding electrons are allocated by agreed rules." },
+        { term: "Ligand", meaning: "An ion or molecule that donates a lone pair to a central metal ion." },
+        { term: "Complex ion", meaning: "A charged species containing a central metal ion bonded to surrounding ligands." },
+        { term: "Coordination number", meaning: "The number of ligand donor atoms directly bonded to the central metal." },
+        { term: "Ligand exchange", meaning: "A reaction in which one or more ligands around a central metal ion are replaced by other ligands." },
+        { term: "Geometrical isomerism", meaning: "Different spatial arrangements of the same ligands around a central metal ion, such as cis and trans forms." },
+        { term: "Catalyst", meaning: "A substance that increases reaction rate by providing an alternative pathway and is regenerated overall." }
+      ],
+      workedExamples: [
+        {
+          title: "Oxidation state in a complex ion",
+          problem: "Determine the oxidation state of iron in [Fe(CN)₆]⁴⁻, given that each cyanide ligand has charge −1.",
+          steps: [
+            "Let the oxidation state of iron be x.",
+            "Six cyanide ligands contribute a total charge of 6 × (−1) = −6.",
+            "The total complex charge is −4, so x − 6 = −4.",
+            "Therefore x = +2."
+          ],
+          answer: "Iron has oxidation state +2."
+        },
+        {
+          title: "Explaining catalytic action",
+          problem: "Explain why a transition-metal catalyst can increase reaction rate without changing the equilibrium position.",
+          steps: [
+            "A catalyst provides an alternative reaction pathway with a lower activation-energy barrier.",
+            "It increases the rates of both forward and reverse reactions.",
+            "The equilibrium constant at a fixed temperature is unchanged, so the equilibrium position is not shifted."
+          ],
+          answer: "The catalyst helps equilibrium be reached faster but does not change the equilibrium composition."
+        }
+      ],
+      guidedPractice: [
+        {
+          prompt: "Find the oxidation state of copper in [Cu(NH₃)₄]²⁺. Ammonia is a neutral ligand.",
+          hint: "The total charge is +2 and the four ammonia ligands each contribute zero formal charge.",
+          solution: "Let copper's oxidation state be x. Since ammonia is neutral, x + 4(0) = +2, so copper is +2."
+        }
+      ],
+      quiz: [
+        {
+          id: "chem-transition-1",
+          question: "Why can many transition elements form ions with different oxidation states?",
+          options: ["They have no valence electrons", "The 3d and 4s electrons are close in energy", "They always gain six electrons", "Their nuclei change proton number"],
+          answer: 1,
+          explanation: "The 3d and 4s electrons are close in energy, allowing different numbers to participate in ion formation and bonding."
+        },
+        {
+          id: "chem-transition-2",
+          question: "What is a ligand?",
+          options: ["A substance that always removes oxygen", "An electron-pair donor bonded to a central metal ion", "A type of isotope", "A spectator ion in every reaction"],
+          answer: 1,
+          explanation: "A ligand donates a lone pair to a central metal ion to form a coordinate bond."
+        },
+        {
+          id: "chem-transition-3",
+          question: "Which geometry has six ligand donor atoms around the central metal?",
+          options: ["Linear", "Tetrahedral", "Octahedral", "Square planar"],
+          answer: 2,
+          explanation: "An octahedral complex has six donor atoms arranged around its central metal ion."
+        },
+        {
+          id: "chem-transition-4",
+          question: "What does a catalyst change?",
+          options: ["The equilibrium constant at fixed temperature", "The overall enthalpy change", "The reaction pathway and activation energy", "The formula of the products"],
+          answer: 2,
+          explanation: "A catalyst provides an alternative pathway with a lower activation-energy barrier; it does not change the equilibrium constant."
+        }
+      ]
+    },
+    {
+      id: "radioactivity",
+      title: "Radioactivity, Nuclear Equations and Half-Life",
+      level: "Advanced",
+      stage: "S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Understand nuclear stability, alpha, beta and gamma radiation, balance nuclear equations and calculate half-life while evaluating safe applications and limitations.",
+      objectives: [
+        "Distinguish nuclear changes from ordinary chemical reactions.",
+        "Describe alpha, beta-minus and gamma emissions using changes in nucleon and proton numbers.",
+        "Balance nuclear equations by conserving nucleon number and proton number.",
+        "Calculate remaining activity or undecayed nuclei using half-life relationships.",
+        "Interpret radioactive decay as a random process for individual nuclei but predictable for large populations.",
+        "Explain radioactive decay series and distinguish nuclear fission from nuclear fusion at a conceptual level.",
+        "Apply half-life calculations to suitable age-dating examples.",
+        "Discuss beneficial applications, ionising-radiation risks and the principles of safe, professionally controlled use."
+      ],
+      sections: [
+        {
+          heading: "The nucleus and radioactive decay",
+          body: "The nucleus contains protons and neutrons, collectively called nucleons. Some nuclei are unstable and may spontaneously emit radiation as they move towards a more stable arrangement. This is a nuclear change: the identity of the element can change, unlike an ordinary chemical reaction where nuclei remain unchanged. Decay of an individual nucleus is random, but the behaviour of a large sample is statistically predictable."
+        },
+        {
+          heading: "Alpha, beta-minus and gamma emissions",
+          body: "An alpha particle is a helium-4 nucleus, so alpha emission reduces the parent nucleon's number by 4 and proton number by 2. In beta-minus decay, a neutron changes into a proton and an electron is emitted; the nucleon number is unchanged and proton number increases by 1. Gamma radiation is high-energy electromagnetic radiation emitted by an excited nucleus; it changes neither nucleon number nor proton number. These descriptions are conceptual and do not provide instructions for obtaining or handling radioactive sources.",
+          formula: "α: A → A − 4, Z → Z − 2; β⁻: A unchanged, Z → Z + 1; γ: A and Z unchanged"
+        },
+        {
+          heading: "Comparing the properties of nuclear emissions",
+          body: "Alpha particles are relatively massive, carry a +2 charge and are strongly ionising but have low penetrating power. Beta-minus particles are much lighter, carry a −1 charge and have intermediate ionising and penetrating behaviour. Gamma rays have no rest mass and no electric charge; they are weakly ionising compared with alpha particles but highly penetrating. Electric and magnetic fields deflect charged alpha and beta particles in opposite directions, while gamma radiation is not deflected. These are comparative properties; actual shielding and exposure controls are determined by radiation-protection professionals."
+        },
+        {
+          heading: "Balancing nuclear equations",
+          body: "A nuclear equation must conserve total nucleon number and total proton number on both sides. Write each nuclide with its mass number above and atomic number below the element symbol. For alpha emission, subtract 4 from the mass number and 2 from the atomic number; for beta-minus emission, keep the mass number and increase the atomic number by 1. Identify the resulting element from its atomic number."
+        },
+        {
+          heading: "Half-life and activity",
+          body: "Half-life is the time taken for the number of undecayed nuclei, or the activity of a sample, to fall to half its initial value. It is a property of a particular radioactive nuclide and is not changed by ordinary temperature, pressure or chemical conditions. After each half-life, the expected remaining amount is halved. Real measurements fluctuate because decay is random, especially when few nuclei remain.",
+          formula: "N = N₀(1/2)ⁿ, where n = t / T₁/₂"
+        },
+        {
+          heading: "Decay series, fission and fusion",
+          body: "A radioactive decay series is a sequence of nuclear transformations in which an unstable parent nuclide changes through daughter nuclides until a stable nuclide is reached. Nuclear fission splits a heavy nucleus into smaller nuclei and can release energy and additional neutrons; controlled fission is used in some electricity-generation systems. Nuclear fusion joins light nuclei and releases energy when the products are more tightly bound. Both are nuclear processes, not chemical reactions, and their engineering and safety considerations are complex."
+        },
+        {
+          heading: "Using half-life in age estimation",
+          body: "If the initial activity or parent-to-daughter information is known or can be estimated, half-life calculations can help estimate the age of suitable materials. The method depends on assumptions such as a known starting condition, a closed system and reliable measurements. Carbon-14 dating is used for once-living material over an appropriate age range; other isotope systems are used for much older geological samples. The result is an estimate with uncertainty, not an exact calendar date."
+        },
+        {
+          heading: "Applications, risks and responsible use",
+          body: "Radioisotopes have carefully controlled uses in medical diagnosis and treatment, industrial thickness monitoring, scientific research and dating materials. Ionising radiation can damage living tissue and DNA; risk depends on radiation type, exposure, activity, time, distance and shielding. Radiation work is governed by trained professionals, regulation, monitoring and engineered controls. Students should study these principles through approved teaching materials and simulations, never by seeking or handling radioactive sources."
+        }
+      ],
+      vocabulary: [
+        { term: "Nuclide", meaning: "A species of atom defined by its proton number and nucleon number." },
+        { term: "Radioactive decay", meaning: "The spontaneous transformation of an unstable nucleus with emission of radiation." },
+        { term: "Alpha particle", meaning: "A helium-4 nucleus containing two protons and two neutrons." },
+        { term: "Beta-minus particle", meaning: "An electron emitted when a neutron in a nucleus changes into a proton." },
+        { term: "Gamma radiation", meaning: "High-energy electromagnetic radiation emitted by an excited nucleus." },
+        { term: "Half-life", meaning: "The time required for the number of undecayed nuclei or activity to fall to half its value." },
+        { term: "Activity", meaning: "The number of nuclear decays per second, measured in becquerels (Bq)." }
+      ],
+      workedExamples: [
+        {
+          title: "Alpha decay equation",
+          problem: "A polonium-210 nucleus emits an alpha particle. Identify the daughter nuclide.",
+          steps: [
+            "An alpha particle has nucleon number 4 and proton number 2.",
+            "The daughter nucleon number is 210 − 4 = 206.",
+            "Polonium has proton number 84, so the daughter proton number is 84 − 2 = 82.",
+            "Element 82 is lead."
+          ],
+          answer: "²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ⁴₂He."
+        },
+        {
+          title: "Half-life calculation",
+          problem: "A sample has an initial activity of 800 Bq. What activity is expected after three half-lives?",
+          steps: [
+            "After one half-life: 800 ÷ 2 = 400 Bq.",
+            "After two half-lives: 400 ÷ 2 = 200 Bq.",
+            "After three half-lives: 200 ÷ 2 = 100 Bq."
+          ],
+          answer: "100 Bq remains after three half-lives."
+        }
+      ],
+      guidedPractice: [
+        {
+          prompt: "A nuclide has a half-life of 6 hours. What fraction of its original undecayed nuclei is expected after 18 hours?",
+          hint: "First calculate how many half-life intervals fit into 18 hours.",
+          solution: "18 ÷ 6 = 3 half-lives. The remaining fraction is (1/2)³ = 1/8."
+        }
+      ],
+      quiz: [
+        {
+          id: "chem-radio-1",
+          question: "What happens to the proton number during beta-minus decay?",
+          options: ["It decreases by 2", "It increases by 1", "It stays unchanged", "It increases by 4"],
+          answer: 1,
+          explanation: "A neutron changes into a proton and an electron is emitted, so proton number increases by one while nucleon number stays the same."
+        },
+        {
+          id: "chem-radio-2",
+          question: "A radioactive sample has a half-life of 5 days. What fraction remains after 10 days?",
+          options: ["One half", "One quarter", "One eighth", "All of it"],
+          answer: 1,
+          explanation: "Ten days is two half-lives, so the remaining fraction is (1/2)² = 1/4."
+        },
+        {
+          id: "chem-radio-3",
+          question: "Which statement about an individual radioactive nucleus is correct?",
+          options: ["Its exact decay time can be predicted", "It decays at a fixed daily schedule", "Its decay is random, while large samples show predictable statistics", "Chemical reactions determine its decay time"],
+          answer: 2,
+          explanation: "The decay of one nucleus is random; the statistical behaviour of a large population is described by the decay law."
+        },
+        {
+          id: "chem-radio-4",
+          question: "Which statement correctly compares alpha, beta-minus and gamma radiation?",
+          options: ["Gamma is electrically charged", "Alpha has the greatest penetrating power", "Beta-minus is negatively charged and gamma is uncharged", "All three are deflected equally by electric fields"],
+          answer: 2,
+          explanation: "Beta-minus particles are electrons with negative charge; gamma rays are uncharged electromagnetic radiation, while alpha particles carry +2 charge."
+        }
+      ]
+    },
+
+    {
+      id: "metal-extraction",
+      title: "Metal Extraction, Resources and Environmental Impact",
+      level: "Advanced",
+      stage: "S6 (REB 2026)",
+      duration: "45 min",
+      summary: "Relate metal reactivity and ore chemistry to industrial extraction choices, uses, resource economics and environmental protection, with examples relevant to Rwanda.",
+      objectives: [
+        "Distinguish minerals, ores, gangue, native metals and metallurgy.",
+        "Explain how the reactivity series helps predict whether reduction or electrolysis is used to obtain a metal.",
+        "Compare the broad principles of extracting iron, aluminium, copper, sodium, zinc, tantalum and tungsten.",
+        "Relate the physical and chemical properties of metals to their uses.",
+        "Identify environmental and community impacts associated with mining and metal processing.",
+        "Evaluate prevention, pollution-control, rehabilitation and recycling measures using evidence."
+      ],
+      sections: [
+        {
+          heading: "Minerals, ores and metallurgy",
+          body: "A mineral is a naturally occurring substance with a characteristic composition and structure. An ore is a mineral or rock from which a metal or useful material can be extracted economically. Gangue is unwanted material associated with an ore, while a native metal occurs naturally in an uncombined metallic form. Metallurgy is the broad science and technology of obtaining and processing metals. Whether an ore is economically useful depends on concentration, extraction costs, energy, infrastructure, purity requirements and environmental responsibilities."
+        },
+        {
+          heading: "Reactivity determines the extraction route",
+          body: "Metal ions in ores must gain electrons to become neutral metal atoms; this is reduction. Metals below carbon in the reactivity series can often be obtained by reducing suitable compounds with carbon or carbon monoxide. Very reactive metals, such as aluminium and sodium, are too difficult to obtain by ordinary carbon reduction and are produced using electrolysis of suitable molten compounds in industrial systems. Some metals, including tungsten, can be obtained through specialised reduction routes. The chosen method depends on chemistry, energy demand, purity, cost and environmental impact.",
+          formula: "Metal ion + electrons → metal atom (reduction)"
+        },
+        {
+          heading: "Comparing industrial extraction examples",
+          body: "Iron is produced from iron oxides through reduction in a large industrial furnace; carbon monoxide is an important reducing species. Aluminium is obtained by electrolysis because aluminium is highly reactive. Copper can be produced from oxide or sulfide ores through routes that include chemical reduction and electrochemical refining. Sodium is obtained by electrolysis rather than reduction with carbon. Zinc, tantalum and tungsten require routes matched to their ore chemistry and reactivity. These are process comparisons for learning, not instructions for carrying out extraction."
+        },
+        {
+          heading: "Metal resources and uses in Rwanda",
+          body: "Rwanda is associated with mineral resources that include cassiterite (a tin ore), tantalum-bearing coltan ores and wolframite (a tungsten ore). Tin is used in coatings and alloys; tantalum is valued in specialised electronic components; tungsten is used in hard, wear-resistant materials. Iron and steel support construction, while copper is widely used in electrical systems because of its conductivity. A resource becomes valuable through responsible exploration, processing, quality control, safe employment and transparent supply chains."
+        },
+        {
+          heading: "Environmental and social impacts",
+          body: "Mining and metal processing can disturb landscapes, generate dust and other air emissions, consume energy and water, and create waste that may contaminate soil or water if poorly managed. Processing some sulfide ores can release sulfur dioxide, which contributes to air pollution and acid deposition. Impacts depend on the ore, process, site and controls. Responsible operations plan for waste containment, emissions capture, water treatment, monitoring, worker protection, community engagement and rehabilitation of disturbed land."
+        },
+        {
+          heading: "Prevention, recycling and sustainable decisions",
+          body: "Prevention begins during project planning: choose suitable technology, minimise waste and energy use, control emissions, protect water systems and monitor impacts. Reuse and recycling reduce demand for newly mined ore, although collection, separation and recovery also require energy and good systems. Compare extraction methods using recovery, purity, cost, energy demand, emissions, waste, resource availability and long-term community and ecosystem effects. No single method is best for every metal or location."
+        }
+      ],
+      vocabulary: [
+        { term: "Mineral", meaning: "A naturally occurring substance with a characteristic chemical composition and structure." },
+        { term: "Ore", meaning: "A mineral or rock from which a useful metal can be extracted economically." },
+        { term: "Gangue", meaning: "Unwanted material associated with an ore." },
+        { term: "Metallurgy", meaning: "The science and technology of extracting, refining and processing metals." },
+        { term: "Reduction", meaning: "Gain of electrons; in metal extraction, metal ions are converted into metal atoms." },
+        { term: "Electrolysis", meaning: "A process in which electrical energy drives a non-spontaneous chemical change." },
+        { term: "Rehabilitation", meaning: "Actions to restore or stabilise land and ecosystems affected by mining or processing." }
+      ],
+      workedExamples: [
+        {
+          title: "Choosing an extraction principle",
+          problem: "Metal A is less reactive than carbon, while Metal B is more reactive than carbon. Which broad extraction principles are suitable?",
+          steps: [
+            "Compare each metal's position with carbon in the reactivity series.",
+            "Metal A can, in principle, be obtained by reduction of a suitable compound using carbon or carbon monoxide.",
+            "Metal B is too reactive for ordinary carbon reduction and generally requires electrolysis of a suitable molten compound.",
+            "The final industrial choice must also consider ore chemistry, energy, purity, cost and environmental controls."
+          ],
+          answer: "Metal A may be extracted by chemical reduction; Metal B generally requires electrolysis."
+        },
+        {
+          title: "Understanding an environmental trade-off",
+          problem: "A sulfide ore process recovers a useful metal but also produces sulfur dioxide. Explain one impact and two responsible controls.",
+          steps: [
+            "Sulfur dioxide is an air pollutant and can contribute to acid deposition.",
+            "Industrial systems can capture and treat process gases rather than releasing them untreated.",
+            "Continuous emissions monitoring and process optimisation help verify and reduce environmental impact."
+          ],
+          answer: "The gas can contribute to air pollution and acid deposition; capture/treatment and monitoring are two important controls."
+        }
+      ],
+      guidedPractice: [
+        {
+          prompt: "Explain why recycling aluminium can reduce the environmental burden compared with obtaining all aluminium from newly mined ore.",
+          hint: "Consider energy demand, mining, waste and the need to maintain material quality.",
+          solution: "Recycling can reduce demand for new ore and often uses substantially less energy than primary aluminium production. It can also reduce mining waste and land disturbance, although collection, sorting and remelting still require energy and pollution controls."
+        }
+      ],
+      quiz: [
+        {
+          id: "chem-extraction-1",
+          question: "What is gangue?",
+          options: ["The pure metal in an ore", "Unwanted material associated with an ore", "The electrical current used in electrolysis", "A naturally occurring alloy"],
+          answer: 1,
+          explanation: "Gangue is the unwanted material mixed with or associated with an ore."
+        },
+        {
+          id: "chem-extraction-2",
+          question: "Why is electrolysis used to obtain highly reactive metals such as aluminium?",
+          options: ["They are less reactive than carbon", "Their compounds are always soluble in water", "They cannot usually be obtained by ordinary carbon reduction", "They do not form ions"],
+          answer: 2,
+          explanation: "Highly reactive metals are difficult to reduce with carbon, so industrial extraction uses electrolysis of suitable molten compounds."
+        },
+        {
+          id: "chem-extraction-3",
+          question: "Which is an important environmental concern when processing some sulfide ores?",
+          options: ["Formation of pure oxygen", "Release of sulfur dioxide", "Creation of renewable ore", "Removal of all waste automatically"],
+          answer: 1,
+          explanation: "Some sulfide-ore processes can release sulfur dioxide, an air pollutant that can contribute to acid deposition."
+        }
+      ]
+    },
+    {
+      id: "chemistry-society-waste",
+      title: "Chemistry in Society, Materials and Waste Management",
+      level: "Foundation",
+      stage: "S1–S3 (REB 2026)",
+      duration: "40 min",
+      simulationId: "carbon",
+      summary: "Connect chemistry to everyday materials, public health, resource use and responsible waste management through evidence-based examples.",
+      objectives: [
+        "Describe how chemistry supports health, agriculture, construction, energy and manufacturing.",
+        "Classify common waste streams by material and potential environmental risk.",
+        "Apply the waste hierarchy of prevention, reduction, reuse, recycling, recovery and responsible disposal.",
+        "Explain why some waste streams require specialist collection and treatment.",
+        "Compare the environmental trade-offs of materials using evidence about production, use and end of life.",
+        "Suggest practical community-level approaches that reduce waste without transferring harm elsewhere."
+      ],
+      sections: [
+        { heading: "Chemistry in everyday life and society", body: "Chemistry helps explain food preservation, medicines, fertilisers, clean water, construction materials, batteries, fuels and manufactured products. Chemical knowledge supports safer material selection, quality control and pollution prevention. Benefits must be considered alongside resource extraction, energy use, emissions and waste produced during manufacture and disposal." },
+        { heading: "Materials and waste streams", body: "Waste can include biodegradable organic matter, paper and cardboard, glass, metals, plastics, textiles, electronic waste, batteries, oils and healthcare waste. These streams differ in composition, recoverability and potential hazard. A material's appearance alone does not establish whether it is safe or recyclable; local collection rules and specialist guidance matter. Batteries, electronic components, oils and healthcare waste should not be mixed with ordinary household waste." },
+        { heading: "The waste hierarchy", body: "The preferred approach is to prevent unnecessary material use first, then reduce consumption, reuse products, recycle suitable materials and recover value where appropriate. Disposal is the last option when better alternatives are not feasible. Recycling is useful but still requires collection, sorting, transport and processing, so preventing waste and extending product life can provide additional benefits." },
+        { heading: "Environmental and health considerations", body: "Poorly managed waste can contaminate water and soil, create smoke and harmful emissions when burned, block drainage and expose people and wildlife to hazardous substances. Plastic litter can persist and fragment into smaller particles. Safe waste management separates streams, uses appropriate collection systems and sends hazardous or specialist waste to approved treatment routes. Students should not handle unknown chemicals, damaged batteries or medical waste." },
+        { heading: "Comparing materials and making responsible choices", body: "A fair comparison considers raw materials, manufacturing energy, durability, transport, reuse potential, recyclability and end-of-life impacts. A reusable item may have a higher production footprint but lower impact over many uses if it is actually reused. No material is automatically sustainable in every context; evidence and local infrastructure determine the better choice." },
+        { heading: "Community action and circular materials", body: "Community approaches can include reducing single-use items, repairing products, separating recyclable materials, composting suitable organic waste and supporting responsible collection of electronic waste and batteries. A circular-material approach keeps resources in use for longer through repair, reuse and recovery, while protecting workers, communities and ecosystems." }
+      ],
+      vocabulary: [
+        { term: "Biodegradable", meaning: "Able to be broken down by biological processes under suitable conditions." },
+        { term: "Waste hierarchy", meaning: "A preferred order of waste actions from prevention and reuse through recycling to recovery and disposal." },
+        { term: "Recycling", meaning: "Processing suitable discarded materials into materials that can be used again." },
+        { term: "Resource recovery", meaning: "Recovering useful materials or energy from waste through controlled processes." },
+        { term: "Hazardous waste", meaning: "Waste that can pose risks to health or the environment and requires appropriate handling and treatment." },
+        { term: "Circular economy", meaning: "An approach that keeps products and materials in use and reduces waste and resource demand." }
+      ],
+      workedExamples: [
+        { title: "Applying the waste hierarchy", problem: "A school regularly discards single-use drink containers. Give two actions higher in the waste hierarchy than disposal and explain why they are preferred.", steps: ["Prevent waste by providing access to refill stations and reducing unnecessary single-use packaging.", "Support durable reusable containers where they can be cleaned and reused safely.", "Separate suitable recyclable materials as a further option, while recognising that recycling still requires resources."], answer: "Waste prevention and reuse are preferred because they avoid or delay the need to process and replace materials." },
+        { title: "Evaluating a material choice", problem: "A reusable container has a larger manufacturing impact than a disposable one. Explain why it may still have a lower impact over its useful life.", steps: ["The initial production impact is spread over multiple uses.", "Each reuse can avoid demand for another disposable container.", "The comparison depends on how many times it is reused, cleaning, transport and end-of-life recovery."], answer: "If reused sufficiently often and managed well, the reusable container can reduce total material and production demand over its life." }
+      ],
+      guidedPractice: [
+        { prompt: "A community has organic food scraps, clean cardboard, used batteries and broken electronic devices. Explain why these should not all be placed in one mixed waste stream.", hint: "Consider biological decomposition, material recovery and specialist hazards.", solution: "Organic scraps may be suitable for controlled composting; clean cardboard can be recovered for recycling; batteries and electronic devices may contain hazardous or valuable materials and need specialist collection. Mixing them can contaminate recoverable material and increase risk." }
+      ],
+      quiz: [
+        { id: "chem-society-1", question: "Which action is highest in the waste hierarchy?", options: ["Preventing waste before it is created", "Landfill disposal", "Burning mixed waste", "Sorting waste after contamination"], answer: 0, explanation: "Prevention avoids the material and environmental costs of producing waste in the first place." },
+        { id: "chem-society-2", question: "Why should batteries be collected separately from ordinary household waste?", options: ["They are always biodegradable", "They may contain materials that require specialist recovery or treatment", "They can be safely burned", "They improve compost quality"], answer: 1, explanation: "Batteries can contain reactive or hazardous materials and should follow appropriate collection and treatment routes." },
+        { id: "chem-society-3", question: "Which statement about recycling is most accurate?", options: ["It has no energy or resource cost", "It is always better than preventing waste", "It can recover materials but still requires collection and processing", "It makes all materials infinitely recyclable"], answer: 2, explanation: "Recycling conserves resources but still requires infrastructure, energy and processing; prevention and reuse can avoid more impacts." }
+      ]
+    },
+    {
+      id: "carbon-inorganic-compounds",
+      title: "Carbon, Oxides, Carbonates and Inorganic Carbon Chemistry",
+      level: "Intermediate",
+      stage: "S3–S4 (REB 2026)",
+      duration: "45 min",
+      simulationId: "reaction-library",
+      summary: "Compare carbon allotropes and explain the properties, reactions and environmental roles of carbon oxides, carbonates and hydrogencarbonates.",
+      objectives: [
+        "Relate the structures of diamond, graphite and graphene to their properties and uses.",
+        "Compare the formation and properties of carbon dioxide and carbon monoxide.",
+        "Explain why carbon monoxide is hazardous and why incomplete combustion should be prevented.",
+        "Describe carbon dioxide as an acidic oxide and write representative reactions.",
+        "Write balanced equations for carbonate reactions with acids and thermal decomposition.",
+        "Explain the role of carbonates in limestone, construction materials and the carbon cycle."
+      ],
+      sections: [
+        { heading: "Carbon allotropes and structure-property relationships", body: "Diamond has a three-dimensional network in which each carbon atom forms four covalent bonds; this makes it very hard and prevents it from conducting electricity. Graphite has layers of carbon atoms, each bonded to three neighbours, with delocalised electrons that allow electrical conduction and layers that can slide. Graphene is a single layer of graphite with exceptional strength and electrical properties. Different structures of the same element are allotropes." },
+        { heading: "Carbon dioxide and carbon monoxide", body: "Complete combustion of carbon in sufficient oxygen produces carbon dioxide. Incomplete combustion when oxygen is limited can produce carbon monoxide. Carbon dioxide is a colourless gas involved in photosynthesis and the carbon cycle; increased atmospheric concentration contributes to the enhanced greenhouse effect. Carbon monoxide is highly toxic because it interferes with oxygen transport in the blood. It is colourless and odourless, so prevention, ventilation and functioning safety systems matter; never create or test for it yourself.", formula: "C + O₂ → CO₂;  2C + O₂ → 2CO" },
+        { heading: "Carbon dioxide as an acidic oxide", body: "Carbon dioxide dissolves in water to form a weakly acidic solution containing carbonic acid species. It reacts with alkalis such as calcium hydroxide to form carbonates. In a standard qualitative test described in school chemistry, carbon dioxide turns limewater cloudy because insoluble calcium carbonate forms. The test is a classroom concept and should only be performed under teacher supervision using approved procedures.", formula: "CO₂ + H₂O ⇌ H₂CO₃;  CO₂ + Ca(OH)₂ → CaCO₃ + H₂O" },
+        { heading: "Carbonates and hydrogencarbonates", body: "Many metal carbonates react with acids to form a salt, water and carbon dioxide. Some carbonates decompose on heating to form a metal oxide and carbon dioxide. Hydrogencarbonates contain the HCO₃⁻ ion and can also release carbon dioxide when treated with acids. These reactions are important in mineral chemistry, construction and natural carbon cycling.", formula: "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂;  CaCO₃ → CaO + CO₂" },
+        { heading: "Limestone, construction and the carbon cycle", body: "Limestone is mainly calcium carbonate and is used as a building material and as a raw material in cement and lime production. Heating limestone to form calcium oxide releases carbon dioxide, while calcium oxide reacts with water to form calcium hydroxide. Carbon dioxide moves between the atmosphere, oceans, living organisms and rocks through natural processes. Human activities such as fossil-fuel combustion and cement manufacture add carbon dioxide to the atmosphere.", formula: "CaO + H₂O → Ca(OH)₂" },
+        { heading: "Environmental decisions and responsible chemistry", body: "Carbon compounds are essential to life and industry, but their effects depend on chemical form and context. Carbon dioxide is a greenhouse gas, carbon monoxide is acutely toxic, and carbonate minerals help buffer natural waters and store carbon. Evaluate claims using balanced equations, measured evidence and an understanding of scale; do not confuse the hazards of carbon monoxide with the climate role of carbon dioxide." }
+      ],
+      vocabulary: [
+        { term: "Allotrope", meaning: "A different structural form of the same element in the same physical state." },
+        { term: "Complete combustion", meaning: "Combustion in sufficient oxygen to produce the most oxidised products, such as carbon dioxide from carbon." },
+        { term: "Incomplete combustion", meaning: "Combustion with insufficient oxygen, which can produce carbon monoxide or soot." },
+        { term: "Acidic oxide", meaning: "An oxide that reacts with water to form an acidic solution or reacts with bases to form salts." },
+        { term: "Carbonate", meaning: "A compound containing the CO₃²⁻ ion." },
+        { term: "Hydrogencarbonate", meaning: "A compound containing the HCO₃⁻ ion." },
+        { term: "Limestone", meaning: "A sedimentary rock composed mainly of calcium carbonate." }
+      ],
+      workedExamples: [
+        { title: "Carbonate and acid reaction", problem: "Write a balanced equation for calcium carbonate reacting with hydrochloric acid.", steps: ["The products are calcium chloride, water and carbon dioxide.", "Write the skeleton equation: CaCO₃ + HCl → CaCl₂ + H₂O + CO₂.", "Balance chlorine and hydrogen by placing 2 before HCl.", "Check atoms on both sides: Ca 1, C 1, O 3, H 2, Cl 2."], answer: "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂." },
+        { title: "Thermal decomposition of limestone", problem: "A sample contains 100 g of pure calcium carbonate. Using M(CaCO₃) = 100 g/mol, calculate the amount of CO₂ formed if the decomposition is complete.", steps: ["Use CaCO₃ → CaO + CO₂; the mole ratio is 1:1.", "n(CaCO₃) = m/M = 100/100 = 1 mol.", "Therefore 1 mol of CO₂ is formed.", "Using M(CO₂) = 44 g/mol, the mass of CO₂ is 44 g."], answer: "1 mol of CO₂, equivalent to 44 g." }
+      ],
+      guidedPractice: [
+        { prompt: "Explain why graphite conducts electricity but diamond does not, even though both are forms of carbon.", hint: "Compare the number of covalent bonds made by each carbon atom and the availability of delocalised electrons.", solution: "In graphite each carbon forms three covalent bonds, leaving one electron delocalised within the layers and able to carry charge. In diamond each carbon forms four covalent bonds, so there are no delocalised electrons available for electrical conduction." }
+      ],
+      quiz: [
+        { id: "chem-carbon-1", question: "Which carbon allotrope has layers with delocalised electrons that allow electrical conduction?", options: ["Diamond", "Graphite", "Calcium carbonate", "Carbon monoxide"], answer: 1, explanation: "Graphite has layered sheets with delocalised electrons that can move and carry charge." },
+        { id: "chem-carbon-2", question: "Which gas can form during incomplete combustion and is highly toxic?", options: ["Carbon dioxide", "Oxygen", "Carbon monoxide", "Nitrogen"], answer: 2, explanation: "Carbon monoxide can form when combustion is incomplete and is dangerous because it interferes with oxygen transport in the body." },
+        { id: "chem-carbon-3", question: "What are the products when calcium carbonate reacts with hydrochloric acid?", options: ["Calcium chloride, water and carbon dioxide", "Calcium oxide and hydrogen", "Calcium metal and chlorine", "Calcium hydroxide and oxygen"], answer: 0, explanation: "A carbonate reacting with an acid forms a salt, water and carbon dioxide." }
+      ]
+    },
+    {
+      id: "acid-base-equilibria",
+      title: "Acid–Base Equilibria, Buffers and Salt Hydrolysis",
+      level: "Advanced",
+      stage: "S6 (REB 2026)",
+      duration: "50 min",
+      simulationId: "ph-lab",
+      summary: "Extend acid-base theory to weak-acid equilibria, conjugate pairs, buffer action, salt hydrolysis and quantitative pH models.",
+      objectives: [
+        "Compare Brønsted–Lowry and Lewis definitions of acids and bases.",
+        "Explain weak-acid and weak-base dissociation using equilibrium constants.",
+        "Relate Ka, Kb, pKa and conjugate acid-base pairs.",
+        "Explain how buffer solutions resist pH changes when small amounts of acid or base are added.",
+        "Use the Henderson–Hasselbalch relationship for suitable buffer calculations.",
+        "Predict whether salts of weak acids or weak bases produce acidic or alkaline solutions through hydrolysis."
+      ],
+      sections: [
+        { heading: "Brønsted–Lowry and Lewis acid-base theories", body: "The Brønsted–Lowry model defines an acid as a proton donor and a base as a proton acceptor. Conjugate acid-base pairs differ by one proton. The Lewis model is broader: a Lewis acid accepts an electron pair and a Lewis base donates an electron pair to form a coordinate bond. These models describe different but related ways to understand acid-base reactions." },
+        { heading: "Weak-acid and weak-base equilibria", body: "Weak acids and bases ionise only partially in water and establish dynamic equilibria. The acid dissociation constant Ka measures the extent of acid ionisation; a larger Ka means a stronger weak acid. pKa = −log₁₀Ka, so a smaller pKa corresponds to a stronger acid. Similar ideas apply to Kb for weak bases. For a conjugate acid-base pair at a fixed temperature, Ka × Kb = Kw.", formula: "HA ⇌ H⁺ + A⁻;  Ka = [H⁺][A⁻]/[HA];  pKa = −log₁₀Ka" },
+        { heading: "Buffer solutions and buffer action", body: "A buffer resists large changes in pH when small amounts of acid or base are added. An acidic buffer commonly contains a weak acid and its conjugate base, such as ethanoic acid and ethanoate ions. Added H⁺ is consumed by the conjugate base; added OH⁻ is neutralised by the weak acid. Buffer capacity is finite and depends on concentrations and the ratio of the pair.", formula: "pH = pKa + log₁₀([A⁻]/[HA])" },
+        { heading: "Using the Henderson–Hasselbalch relationship", body: "For a suitable buffer, the Henderson–Hasselbalch equation relates pH to pKa and the ratio of conjugate base to weak acid concentrations. It is most useful when both components are present in appreciable amounts and the equilibrium assumptions are appropriate. When the ratio is one, pH equals pKa. Always use consistent concentration units and state the assumptions of the model." },
+        { heading: "Salt hydrolysis and solution pH", body: "Some ions from dissolved salts react with water and alter pH. A salt formed from a strong acid and strong base is approximately neutral at 25°C. A salt containing the conjugate acid of a weak base can produce an acidic solution; a salt containing the conjugate base of a weak acid can produce an alkaline solution. Salts from a weak acid and weak base depend on the relative Ka and Kb values. These are equilibrium effects, not simply the presence of the word acid or base in a salt's name." },
+        { heading: "Titration curves and indicator choice", body: "A titration curve plots pH against the volume of titrant added. Its shape depends on the strengths of the acid and base and their concentrations. Strong acid–strong base titrations have a steep pH change around the equivalence point; weak-acid/strong-base curves have a buffer region and an equivalence pH above 7 at 25°C. An indicator is suitable when its colour-change interval lies within the steep region. The linked virtual pH bench includes strong-acid/strong-base titration, a simplified acidic-buffer capacity model and simplified salt-hydrolysis models; weak-acid/weak-base titration curves, activity corrections and every salt system are not yet represented." }
+      ],
+      vocabulary: [
+        { term: "Lewis acid", meaning: "An electron-pair acceptor." },
+        { term: "Lewis base", meaning: "An electron-pair donor." },
+        { term: "Acid dissociation constant (Ka)", meaning: "Equilibrium constant describing the ionisation of a weak acid in water." },
+        { term: "pKa", meaning: "Negative base-ten logarithm of Ka; lower pKa indicates a stronger acid." },
+        { term: "Buffer", meaning: "Solution that resists large pH changes when small amounts of acid or base are added." },
+        { term: "Conjugate pair", meaning: "Acid and base species that differ by one proton." },
+        { term: "Hydrolysis", meaning: "Reaction of an ion with water that can alter solution pH." },
+        { term: "Equivalence point", meaning: "Point in a titration where reacting amounts are in the stoichiometric ratio." }
+      ],
+      workedExamples: [
+        { title: "Buffer pH from a conjugate-pair ratio", problem: "An acidic buffer has pKa = 4.76 and equal concentrations of ethanoate and ethanoic acid. Estimate its pH.", steps: ["Use pH = pKa + log₁₀([A⁻]/[HA]).", "The concentration ratio is 1, and log₁₀(1) = 0.", "Therefore pH = 4.76 + 0."], answer: "The estimated buffer pH is 4.76." },
+        { title: "Classifying salt hydrolysis", problem: "Predict whether an aqueous solution of ammonium chloride is acidic, neutral or alkaline. Explain.", steps: ["Ammonium chloride is formed from the weak base ammonia and the strong acid hydrochloric acid.", "The ammonium ion is the conjugate acid of a weak base and can donate a proton to water.", "This produces hydronium ions, so the solution is acidic."], answer: "The solution is acidic because NH₄⁺ hydrolyses water to produce H₃O⁺." }
+      ],
+      guidedPractice: [
+        { prompt: "A buffer has pKa = 5.00 and [A⁻]/[HA] = 10. Estimate its pH.", hint: "Use pH = pKa + log₁₀([A⁻]/[HA]).", solution: "pH = 5.00 + log₁₀(10) = 6.00." }
+      ],
+      quiz: [
+        { id: "chem-buffer-1", question: "What is a Lewis acid?", options: ["A proton donor only", "An electron-pair acceptor", "An electron-pair donor", "A substance with pH exactly 7"], answer: 1, explanation: "A Lewis acid accepts an electron pair to form a coordinate bond." },
+        { id: "chem-buffer-2", question: "What happens to pH when [A⁻] and [HA] are equal in a suitable buffer?", options: ["pH = 0", "pH = pKa", "pH = 14", "pH is undefined"], answer: 1, explanation: "The ratio is one, so log₁₀(1) = 0 and the Henderson–Hasselbalch equation gives pH = pKa." },
+        { id: "chem-buffer-3", question: "Why is an ammonium chloride solution acidic?", options: ["Cl⁻ is a strong base", "NH₄⁺ can donate a proton to water", "The salt contains no ions", "All salts are acidic"], answer: 1, explanation: "NH₄⁺ is the conjugate acid of the weak base ammonia and hydrolyses water, increasing hydronium concentration." }
+      ]
     },
   ]),
 };

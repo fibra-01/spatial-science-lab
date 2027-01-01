@@ -584,6 +584,10 @@ export function UnitsLab() {
   const [value, setValue] = useState(2.5);
   const [fromUnit, setFromUnit] = useState("kilometre");
   const [toUnit, setToUnit] = useState("metre");
+  const [measuredLength, setMeasuredLength] = useState(10);
+  const [absoluteUncertainty, setAbsoluteUncertainty] = useState(0.1);
+  const [graphRise, setGraphRise] = useState(5);
+  const [graphRun, setGraphRun] = useState(2);
 
   const group = UNIT_GROUPS[groupKey] ?? UNIT_GROUPS.length;
   const fromKeys = Object.keys(group.units);
@@ -668,6 +672,43 @@ export function UnitsLab() {
             <Thermometer size={15} />
             <Waves size={15} />
             <span className="text-xs">Use consistent SI units before substituting into equations.</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 border-t border-[#eee9df] pt-5">
+        <h3 className="text-sm font-semibold text-[#41443e]">Measurement uncertainty bench</h3>
+        <p className="mt-1 text-xs leading-5 text-[#77776f]">Explore a measured value with an absolute uncertainty, then estimate a graph gradient and its units.</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="space-y-3">
+            <Control label="Measured length" value={measuredLength} display={measuredLength.toFixed(1) + " cm"} min={1} max={100} step={0.5} onChange={setMeasuredLength} accent={accent} />
+            <Control label="Absolute uncertainty" value={absoluteUncertainty} display={"±" + absoluteUncertainty.toFixed(2) + " cm"} min={0.01} max={1} step={0.01} onChange={setAbsoluteUncertainty} accent={accent} />
+            <FormulaBox>
+              Percentage uncertainty = (Δx ÷ x) × 100%
+              <br />
+              = ({absoluteUncertainty.toFixed(2)} ÷ {measuredLength.toFixed(1)}) × 100%
+              <br />
+              = {(absoluteUncertainty / measuredLength * 100).toFixed(2)}%
+            </FormulaBox>
+          </div>
+          <div className="space-y-3">
+            <Stat label="Measured interval" value={`${(measuredLength - absoluteUncertainty).toFixed(2)}–${(measuredLength + absoluteUncertainty).toFixed(2)} cm`} accent={accent} />
+            <Stat label="Percentage uncertainty" value={(absoluteUncertainty / measuredLength * 100).toFixed(2) + "%"} accent={accent} />
+            <Note tone="sage">Repeated readings help estimate random variation. A consistent calibration offset is a systematic error and is not removed simply by averaging.</Note>
+          </div>
+        </div>
+        <div className="mt-5 border-t border-[#eee9df] pt-4">
+          <h4 className="text-sm font-semibold text-[#41443e]">Graph gradient explorer</h4>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <Control label="Rise (change in y)" value={graphRise} display={graphRise.toFixed(1)} min={0.5} max={20} step={0.5} onChange={setGraphRise} accent={accent} />
+            <Control label="Run (change in x)" value={graphRun} display={graphRun.toFixed(1)} min={0.5} max={10} step={0.5} onChange={setGraphRun} accent={accent} />
+          </div>
+          <div className="mt-3">
+            <FormulaBox>
+              Gradient = Δy ÷ Δx = {graphRise.toFixed(1)} ÷ {graphRun.toFixed(1)} = {(graphRise / graphRun).toFixed(3)}
+              <br />
+              Units = (vertical-axis unit) ÷ (horizontal-axis unit)
+            </FormulaBox>
           </div>
         </div>
       </div>

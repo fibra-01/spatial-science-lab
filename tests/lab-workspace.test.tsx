@@ -20,13 +20,13 @@ const LABS = [biologyLab, chemistryLab, physicsLab, mathematicsLab, aiLab];
 
 const EXPECTED_COUNTS = {
   chemistry: 11,
-  biology: 8,
-  physics: 12,
-  mathematics: 10,
+  biology: 9,
+  physics: 14,
+  mathematics: 11,
   ai: 8,
 } as const;
 
-const EXPECTED_TOTAL = 49;
+const EXPECTED_TOTAL = 53;
 
 const benchItems: SimulationItem[] = [
   {

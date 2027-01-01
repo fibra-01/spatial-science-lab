@@ -426,6 +426,8 @@ export const biologyLab: LabData = {
         "Construct and interpret food chains, food webs and trophic pyramids.",
         "Explain carbon and nitrogen cycling and factors affecting population size.",
         "Discuss conservation challenges and opportunities in Rwanda and beyond.",
+        "Compare Rwanda's montane rainforest, savannah, volcanic and wetland ecosystems using habitat and conservation evidence.",
+        "Use quadrat sampling and transects to estimate abundance and describe distribution while reducing sampling bias.",
       ],
       sections: [
         {
@@ -442,6 +444,14 @@ export const biologyLab: LabData = {
           body: "The carbon cycle involves photosynthesis, respiration, combustion and decomposition. Nitrogen is fixed by lightning and nitrogen-fixing bacteria, converted to nitrates, assimilated by plants, and returned to the atmosphere by denitrifying bacteria. Population size is affected by births, deaths, immigration, emigration and limiting factors such as food, space and disease.",
         },
         {
+          heading: "Rwanda ecosystem case studies",
+          body: "Nyungwe National Park is a montane rainforest in the Albertine Rift with rich plant, bird and primate diversity; its forest and wetland habitats also contribute to important water catchments. Akagera National Park contains a mosaic of savannah, lakes and wetlands that supports savannah-adapted mammals and diverse birdlife. Volcanoes National Park protects high-altitude volcanic habitats, including forest and bamboo zones that support mountain gorillas and other wildlife. Wetlands such as Rugezi and those around lakes provide habitat, store water and help regulate floods. These examples show why conservation must protect different habitats rather than treating Rwanda as one uniform ecosystem."
+        },
+        {
+          heading: "Field sampling and biodiversity measurement",
+          body: "A quadrat is a square frame used to sample plants or other organisms that do not move far. Place quadrats at random locations to reduce selection bias, repeat the sample and calculate a mean abundance or percentage cover. A line or belt transect records organisms along a defined path and is useful for studying changes across an environmental gradient, such as from a river edge to drier ground. Species richness is the number of different species recorded; it does not by itself describe how evenly individuals are distributed. Sampling effort, season, habitat and detection limits affect comparisons. Field investigations require teacher guidance and appropriate permissions; observe without damaging habitats or disturbing wildlife.",
+        },
+        {
           heading: "Biodiversity and conservation",
           body: "Biodiversity includes genetic, species and ecosystem diversity. Conservation protects habitats, maintains genetic variation and supports ecosystem services such as clean water, pollination and climate regulation. Threats include habitat loss, pollution, invasive species, overexploitation and climate change. Sustainable practices balance human needs with long-term ecosystem health.",
         },
@@ -452,6 +462,12 @@ export const biologyLab: LabData = {
         { term: "Biodiversity", meaning: "The variety of genes, species and ecosystems in an area." },
         { term: "Biomass", meaning: "The total mass of living material in organisms at a trophic level." },
         { term: "Nitrogen fixation", meaning: "Conversion of atmospheric nitrogen into compounds that plants can use." },
+        { term: "Montane rainforest", meaning: "A high-elevation forest ecosystem with cool, often humid conditions and distinctive species communities." },
+        { term: "Wetland", meaning: "An ecosystem where water covers or saturates the soil for part or all of the year." },
+        { term: "Quadrat", meaning: "A frame of known area used to sample the abundance or cover of organisms in a habitat." },
+        { term: "Transect", meaning: "A line or strip along which organisms and environmental conditions are recorded." },
+        { term: "Species richness", meaning: "The number of different species recorded in a sample or area." },
+        { term: "Sampling bias", meaning: "A systematic tendency for a sampling method or location to over-represent some parts of a population." },
       ],
       workedExamples: [
         {
@@ -464,6 +480,17 @@ export const biologyLab: LabData = {
             "Only 1% of producer energy reaches secondary consumers overall.",
           ],
           answer: "About 500 kJ reaches secondary consumers.",
+        },
+        {
+          title: "Estimating plant abundance from quadrats",
+          problem: "Five 1 m² quadrats contain 4, 6, 5, 3 and 7 plants of a species. Estimate the mean density and the number expected in a 100 m² habitat if the sample is representative.",
+          steps: [
+            "Add the counts: 4 + 6 + 5 + 3 + 7 = 25 plants.",
+            "Divide by five quadrats: mean = 25 ÷ 5 = 5 plants per 1 m².",
+            "Estimate the 100 m² habitat total: 5 × 100 = 500 plants.",
+            "State the assumption: the sampled quadrats represent the wider habitat."
+          ],
+          answer: "The estimated mean density is 5 plants/m² and the estimated total is 500 plants, subject to sampling uncertainty and representativeness."
         },
         {
           title: "Predicting population change",
@@ -500,6 +527,20 @@ export const biologyLab: LabData = {
           answer: 1,
           explanation:
             "At each trophic level most energy is lost as heat, used for movement and maintenance, or excreted, so only around 10% is available to the next level.",
+        },
+        {
+          id: "bio-ecology-3",
+          question: "Which pairing correctly matches a Rwandan protected area with a broad ecosystem type?",
+          options: ["Nyungwe — montane rainforest", "Akagera — alpine glacier", "Volcanoes — open ocean reef", "Rugezi — desert dune system"],
+          answer: 0,
+          explanation: "Nyungwe protects a major montane rainforest; Akagera includes savannah and wetlands, while Volcanoes protects high-altitude volcanic habitats."
+        },
+        {
+          id: "bio-ecology-4",
+          question: "Why are quadrats often placed at random locations when estimating plant abundance?",
+          options: ["To guarantee the highest plant count", "To reduce selection bias and make the sample more representative", "To avoid recording the sample area", "To ensure every quadrat has the same species"],
+          answer: 1,
+          explanation: "Random placement reduces the risk of choosing only unusually dense or sparse patches, although adequate repeats are still needed."
         },
         {
           id: "bio-ecology-2",
@@ -937,6 +978,7 @@ export const biologyLab: LabData = {
         "Select appropriate biological measurement and microscopy techniques while following safety rules.",
         "Record and analyse data using tables, means, anomalies and simple graphs.",
         "Evaluate reliability, validity and bias, then communicate conclusions supported by evidence.",
+        "Apply a structured practical-investigation rubric covering planning, safe method, data handling, analysis and evaluation.",
       ],
       sections: [
         {
@@ -958,6 +1000,10 @@ export const biologyLab: LabData = {
           heading: "Evaluating evidence and communicating findings",
           body: "Reliability describes how consistent repeated measurements are; validity describes whether the experiment actually measures what it claims to measure. Accuracy is closeness to the true value, while precision is how closely repeated values agree. Scientists evaluate sample size, bias, control of variables and uncertainty before trusting a conclusion. A scientific report includes the aim, hypothesis, method, results, analysis, conclusion and evaluation. Responsible research also considers ethics, safety, consent and who benefits from the knowledge produced.",
         },
+        {
+          heading: "Practical investigation skills and assessment rubric",
+          body: "A strong practical investigation can be assessed against six linked criteria: (1) question and hypothesis are clear and testable; (2) variables, controls, sample choice and repeats are justified; (3) the method and equipment are appropriate and safety risks are considered with teacher guidance; (4) observations and measurements are recorded in labelled tables with units and suitable precision; (5) calculations, graphs and patterns are analysed using evidence and uncertainty; and (6) conclusions answer the question while evaluation identifies limitations and realistic improvements. A report should allow another learner to understand what was done and how the evidence supports the conclusion. The rubric assesses the quality of scientific reasoning, not whether the result matches a predicted outcome.",
+        },
       ],
       vocabulary: [
         { term: "Hypothesis", meaning: "A testable proposed explanation that leads to a prediction." },
@@ -967,6 +1013,8 @@ export const biologyLab: LabData = {
         { term: "Reliability", meaning: "How consistent a measurement is when the procedure is repeated." },
         { term: "Validity", meaning: "Whether an experiment or measurement truly tests what it is intended to test." },
         { term: "Magnification", meaning: "How many times larger an image appears compared with the actual object." },
+        { term: "Anomaly", meaning: "A result that differs noticeably from the pattern of other measurements and needs investigation." },
+        { term: "Systematic error", meaning: "A consistent bias that shifts measurements in the same direction." },
       ],
       workedExamples: [
         {
@@ -1020,6 +1068,13 @@ export const biologyLab: LabData = {
             "The independent variable is the factor the investigator deliberately changes—here, light intensity. Oxygen production is the dependent variable and temperature is a controlled variable.",
         },
         {
+          id: "bio-research-3",
+          question: "Which feature makes a practical report most useful to another learner?",
+          options: ["A conclusion without recorded data", "A method, labelled results, analysis and evaluation that can be followed", "Changing results to match a prediction", "Removing all unexpected measurements"],
+          answer: 1,
+          explanation: "A clear method and traceable data, analysis and evaluation allow others to understand and assess the investigation."
+        },
+        {
           id: "bio-research-2",
           question:
             "A specimen is viewed with a ×10 eyepiece and a ×10 objective lens. What is the total magnification?",
@@ -1029,6 +1084,51 @@ export const biologyLab: LabData = {
             "Total magnification is the eyepiece magnification multiplied by the objective magnification: 10 × 10 = ×100.",
         },
       ],
+    },
+    {
+      id: "classification-biodiversity",
+      simulationId: "classification-key",
+      title: "Classification, Biodiversity and Identification",
+      level: "Foundation",
+      stage: "S1–S3 (REB 2026)",
+      duration: "40 min",
+      summary: "Classify living organisms using shared characteristics, interpret taxonomic ranks and identification keys, and explain the value of biodiversity and conservation.",
+      objectives: [
+        "Explain why biologists classify organisms and how classification systems support communication.",
+        "Distinguish the major taxonomic ranks and use binomial naming conventions.",
+        "Compare broad characteristics of prokaryotes, protists, fungi, plants and animals.",
+        "Use a simple dichotomous key to identify an unfamiliar organism from observable features.",
+        "Explain biodiversity at genetic, species and ecosystem levels.",
+        "Identify threats to biodiversity and compare conservation approaches."
+      ],
+      sections: [
+        { heading: "Why classify living organisms?", body: "Classification organises the diversity of life into groups based on shared characteristics and evolutionary relationships. A useful system helps scientists identify organisms, communicate consistently and investigate patterns of relatedness. Classification systems can change when new evidence from cell biology, anatomy, fossils and molecular comparisons becomes available." },
+        { heading: "Taxonomic ranks and scientific names", body: "A common hierarchy is domain, kingdom, phylum, class, order, family, genus and species. Each lower rank generally groups organisms with more shared characteristics. Binomial nomenclature gives each species a two-part scientific name: the genus begins with a capital letter and the specific epithet begins with a lowercase letter; both are conventionally italicised when typed." },
+        { heading: "Broad groups of organisms", body: "Bacteria and Archaea are prokaryotes whose cells lack a membrane-bound nucleus. Eukaryotes include diverse groups such as protists, fungi, plants and animals. Fungi absorb nutrients and have cell walls containing chitin; plants generally photosynthesise and have cellulose cell walls; animals ingest food and lack cell walls. These broad characteristics are useful for introductory comparison, while modern classification is more detailed." },
+        { heading: "Identification keys", body: "A dichotomous key identifies an organism through a sequence of paired, contrasting statements. At each step, choose the statement that best matches an observable feature and follow its direction. Good keys use clear, observable features and avoid assumptions based on habitat or common names. If the specimen does not fit either statement, reconsider the observation rather than forcing a choice." },
+        { heading: "Biodiversity and conservation", body: "Biodiversity exists at genetic, species and ecosystem levels. It supports ecosystem processes, food systems, livelihoods and resilience. Threats include habitat loss and fragmentation, pollution, overexploitation, invasive species and climate change. Conservation can be in situ, protecting organisms in their natural habitats, or ex situ, such as seed banks and carefully managed breeding programmes. Effective decisions use evidence and consider local communities and long-term ecosystem health." }
+      ],
+      vocabulary: [
+        { term: "Classification", meaning: "Organising organisms into groups based on shared characteristics and relationships." },
+        { term: "Taxonomy", meaning: "The science of naming, describing and classifying organisms." },
+        { term: "Binomial nomenclature", meaning: "A two-part scientific naming system using genus and specific epithet." },
+        { term: "Dichotomous key", meaning: "An identification tool that uses successive pairs of contrasting statements." },
+        { term: "Biodiversity", meaning: "Variety of life at genetic, species and ecosystem levels." },
+        { term: "In situ conservation", meaning: "Protecting organisms within their natural habitats." },
+        { term: "Ex situ conservation", meaning: "Conserving organisms outside their natural habitats, such as in seed banks." }
+      ],
+      workedExamples: [
+        { title: "Reading a scientific name", problem: "A species is written as Panthera leo. Identify its genus and explain how the name should be formatted.", steps: ["The first word is the genus: Panthera.", "The second word is the specific epithet: leo.", "When typed, both words are italicised; the genus starts with a capital letter and the epithet with a lowercase letter."], answer: "Genus: Panthera; specific epithet: leo; formatted as *Panthera leo*." },
+        { title: "Choosing a conservation strategy", problem: "A threatened plant survives in a small natural habitat and seeds are also stored in a seed bank. Identify the two conservation approaches.", steps: ["Protection in the natural habitat is in situ conservation.", "Storing seeds outside the habitat is ex situ conservation.", "The approaches can complement each other but do not replace habitat protection."], answer: "Natural habitat protection is in situ; seed storage is ex situ." }
+      ],
+      guidedPractice: [
+        { prompt: "A simple key separates organisms first by whether they have a backbone, then by whether they have feathers. Explain why each step should use an observable, clearly defined feature.", hint: "Think about repeatability and whether different observers can make the same decision.", solution: "Observable, clearly defined features reduce subjective judgement and make identification repeatable. A good key uses contrasting statements that can be checked directly on the specimen." }
+      ],
+      quiz: [
+        { id: "bio-classification-1", question: "Which taxonomic rank is immediately below genus?", options: ["Family", "Species", "Order", "Class"], answer: 1, explanation: "Species is the next rank below genus in the standard hierarchy." },
+        { id: "bio-classification-2", question: "What is the main purpose of a dichotomous key?", options: ["To measure population size", "To identify organisms using paired choices", "To determine an organism's age", "To measure photosynthesis"], answer: 1, explanation: "A dichotomous key guides identification through successive pairs of contrasting statements." },
+        { id: "bio-classification-3", question: "Which is an example of ex situ conservation?", options: ["Protecting a forest reserve", "Restoring a wetland", "Storing seeds in a seed bank", "Protecting a natural breeding site"], answer: 2, explanation: "A seed bank conserves plant genetic material outside its natural habitat." }
+      ]
     },
   ]),
 };

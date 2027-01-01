@@ -15,6 +15,7 @@ export type SimulationItem = {
 export type SimulationSelectionProps = {
   selectedSimulationId?: string | null;
   onSimulationSelect?: (simulationId: string) => void;
+  hiddenSimulationIds?: string[];
 };
 
 export default function SimulationWorkbench({

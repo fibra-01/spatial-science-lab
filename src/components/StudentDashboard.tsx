@@ -29,6 +29,7 @@ import {
   getResumeTarget,
 } from "@/lib/progress";
 import { useProgress } from "@/lib/progress-store";
+import ProgressExportButton from "@/components/ProgressExportButton";
 
 const LABS: { data: LabData; icon: typeof Dna; href: string }[] = [
   { data: biologyLab, icon: Dna, href: "/labs/biology" },
@@ -118,12 +119,15 @@ export default function StudentDashboard() {
               browser. Nothing is estimated when you have not started a topic.
             </p>
           </div>
-          <Link
-            href="/labs"
-            className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#242722] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3d443b]"
-          >
-            <BookOpen size={16} /> Browse laboratories
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <ProgressExportButton progress={progress} labs={LABS.map((item) => item.data)} />
+            <Link
+              href="/labs"
+              className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#242722] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#3d443b]"
+            >
+              <BookOpen size={16} /> Browse laboratories
+            </Link>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
